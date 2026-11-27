@@ -72,13 +72,18 @@
 <p>A three-node Java messaging cluster with configurable read and write consistency.</p>
 <p>I contributed MySQL persistence, asynchronous read repair, and idempotency handling for retried writes. The cluster supports ONE, QUORUM, and ALL consistency levels.</p>
 <ul class="tags"><li>Java</li><li>gRPC</li><li>MySQL</li><li>HikariCP</li></ul>
-<div class="actions"><a class="button" href="https://github.com/aruns-ue25/DS-Messaging-System">GitHub</a></div>
+<div class="actions"><a class="button primary" href="https://ds-messaging-system.onrender.com/" target="_blank" rel="noopener">Live demo</a><a class="button" href="https://github.com/aruns-ue25/DS-Messaging-System">GitHub</a></div>
 </div>
 <div class="feature-art cluster">
+<div class="cluster-screen demo" data-video="media/demos/ds-messaging-demo.mp4">
+<div class="cluster-fallback fallback">
 <p class="eyebrow">QUORUM READ SIMULATION</p>
 <div class="nodes"><div><b>A</b><small>v12</small></div><div><b>B</b><small>v12</small></div><div id="stale"><b>C</b><small id="version">v11</small></div></div>
 <p id="cluster-status" role="status">A and B have v12. Replica C is one version behind.</p>
 <button class="button" type="button" id="repair">Run quorum read</button>
+</div>
+<video controls muted playsinline hidden aria-label="Distributed Messaging demo"></video>
+</div>
 </div>
 </article>
 <article class="feature reverse reveal" id="override">
