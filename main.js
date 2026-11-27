@@ -31,13 +31,51 @@ document.querySelectorAll('.reveal').forEach((element) => reveal.observe(element
 const videoVisibility = new IntersectionObserver((entries) => {
   for (const entry of entries) {
     const video = entry.target
-    if (entry.isIntersecting) {
+    const stage = video.closest('.media-stage')
+    const showingArch = stage?.classList.contains('show-arch')
+    if (entry.isIntersecting && !showingArch) {
       if (!reducedMotion.matches) video.play().catch(() => {})
     } else if (!video.paused) {
       video.pause()
     }
   }
 }, { threshold: 0.4 })
+
+for (const pill of document.querySelectorAll('.mode-pill')) {
+  const stage = pill.previousElementSibling
+  const video = stage.querySelector('video')
+  for (const btn of pill.querySelectorAll('button[data-mode]')) {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode
+      const isArch = mode === 'arch'
+      pill.dataset.active = mode
+      stage.classList.toggle('show-arch', isArch)
+      for (const tab of pill.querySelectorAll('button[data-mode]')) {
+        tab.setAttribute('aria-selected', String(tab === btn))
+      }
+      if (!video || video.hidden) return
+      if (isArch) {
+        if (!video.paused) video.pause()
+      } else if (!reducedMotion.matches) {
+        video.play().catch(() => {})
+      }
+    })
+  }
+}
+
+for (const arch of document.querySelectorAll('.arch-layer')) {
+  const link = arch.querySelector('.arch-link')
+  const img = link?.querySelector('img')
+  const placeholder = arch.querySelector('.arch-placeholder')
+  if (!img || !placeholder) continue
+  const sync = (ok) => {
+    link.hidden = !ok
+    placeholder.hidden = ok
+  }
+  img.addEventListener('load', () => sync(true))
+  img.addEventListener('error', () => sync(false))
+  if (img.complete && img.naturalWidth === 0) sync(false)
+}
 
 for (const slot of document.querySelectorAll('[data-video]')) {
   const video = slot.querySelector('video')
