@@ -171,6 +171,10 @@ h1 em { color: var(--accent); font-weight: 400; }
   background: rgba(23, 34, 29, .92);
   transform: translateY(-50%) scale(1.06);
 }
+.stack-arrow:disabled {
+  opacity: .28;
+  pointer-events: none;
+}
 .tech-stack-marquee {
   overflow-x: auto;
   overflow-y: visible;
@@ -516,5 +520,4 @@ footer { margin-top: 5rem; background: #14221b; border-top: 1px solid var(--line
   .hero-art,.button:hover,.diagram:hover img { transform: none; }
   .edu-item { opacity: 1; transform: none; }
   .tech-stack-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .tech-stack-group[aria-hidden="true"] { display: none; }
 }

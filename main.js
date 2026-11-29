@@ -114,49 +114,62 @@ const stackNext = document.querySelector('.stack-next')
 if (stackMarquee && stackGroup) {
   let paused = false
   let resumeTimer = 0
+  let holdUntil = 0
+  let autoDir = 1
   let lastTs = 0
   let carry = 0
+
+  const syncArrows = () => {
+    const maxScroll = Math.max(0, stackMarquee.scrollWidth - stackMarquee.clientWidth)
+    if (stackPrev) stackPrev.disabled = stackMarquee.scrollLeft <= 2
+    if (stackNext) stackNext.disabled = stackMarquee.scrollLeft >= maxScroll - 2
+  }
 
   const pauseBriefly = () => {
     paused = true
     clearTimeout(resumeTimer)
-    resumeTimer = setTimeout(() => { paused = false }, 2200)
-  }
-
-  const wrapScroll = () => {
-    const half = stackGroup.offsetWidth
-    if (half <= 0) return
-    if (stackMarquee.scrollLeft >= half) stackMarquee.scrollLeft -= half
-    else if (stackMarquee.scrollLeft < 0) stackMarquee.scrollLeft += half
+    resumeTimer = setTimeout(() => { paused = false }, 2400)
   }
 
   const stepMarquee = (ts) => {
-    if (!paused && !reducedMotion.matches) {
+    const maxScroll = Math.max(0, stackMarquee.scrollWidth - stackMarquee.clientWidth)
+    if (!paused && !reducedMotion.matches && maxScroll > 2) {
       if (!lastTs) lastTs = ts
       const dt = Math.min(ts - lastTs, 64)
       lastTs = ts
-      carry += (dt * 34) / 1000
-      if (carry >= 1) {
-        const px = Math.floor(carry)
-        carry -= px
-        stackMarquee.scrollLeft += px
-        wrapScroll()
+      if (ts >= holdUntil) {
+        carry += (dt * 30) / 1000
+        if (carry >= 1) {
+          const px = Math.floor(carry)
+          carry -= px
+          const next = stackMarquee.scrollLeft + autoDir * px
+          if (next >= maxScroll) {
+            stackMarquee.scrollLeft = maxScroll
+            autoDir = -1
+            holdUntil = ts + 1800
+          } else if (next <= 0) {
+            stackMarquee.scrollLeft = 0
+            autoDir = 1
+            holdUntil = ts + 1800
+          } else {
+            stackMarquee.scrollLeft = next
+          }
+          syncArrows()
+        }
       }
     } else {
       lastTs = 0
     }
     requestAnimationFrame(stepMarquee)
   }
+  syncArrows()
   requestAnimationFrame(stepMarquee)
 
   const nudge = (dir) => {
     pauseBriefly()
+    autoDir = dir
     const card = stackGroup.querySelector('.tech-stack-card')
     const step = (card?.offsetWidth || 320) + 16
-    const half = stackGroup.offsetWidth
-    if (dir < 0 && stackMarquee.scrollLeft < step && half > 0) {
-      stackMarquee.scrollLeft += half
-    }
     stackMarquee.scrollBy({ left: dir * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
   }
 
@@ -166,7 +179,8 @@ if (stackMarquee && stackGroup) {
   stackMarquee.addEventListener('pointerleave', () => { paused = false })
   stackMarquee.addEventListener('touchstart', pauseBriefly, { passive: true })
   stackMarquee.addEventListener('wheel', pauseBriefly, { passive: true })
-  stackMarquee.addEventListener('scroll', wrapScroll, { passive: true })
+  stackMarquee.addEventListener('scroll', syncArrows, { passive: true })
+  window.addEventListener('resize', syncArrows)
 }
 
 const custodianDetails = document.querySelector('.custodian-details')
