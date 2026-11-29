@@ -21,3 +21,24 @@ corresponding video element.
 `index.html` contains the content and links, `style.css` contains design and
 motion, and `main.js` contains interactions. The downloadable résumé is
 `media/resume.pdf`. The phone number was removed for public use.
+
+## AI portfolio guide
+
+The branch prototype answers Custodian questions using curated public project
+notes. It sends the current question and recent topic to the `/api/ask`
+Vercel Function. The function retrieves up to three passages and asks Gemini
+for a short first-person answer and passage IDs. The server matches the IDs to
+public source links.
+
+- Add `GEMINI_API_KEY` to this Vercel project's Preview environment, scoped
+  to `feat/ai` if available, and redeploy the branch preview. The optional `GEMINI_MODEL` variable overrides
+  the default Gemini 3.1 Flash-Lite model.
+- Edit `portfolio-guide/custodian.md` to update the public cases. Keep each
+  second-level heading followed by an HTTPS source and its passage.
+- Run `node scripts/index-portfolio.mjs` to rebuild the keyword index. To
+  enable semantic ranking, run `node --env-file=.env.local
+  scripts/index-portfolio.mjs --semantic` with a local Gemini key, then
+  commit the resulting index. Keep `.env.local` local.
+
+The preview has a per-instance request cap. A public rollout should use a
+shared quota limit. The chat keeps the active topic in the page session.

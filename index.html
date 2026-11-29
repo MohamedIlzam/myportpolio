@@ -10,6 +10,8 @@
     <title>Mohamed Ilzam — Engineering Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <script defer src="main.js"></script>
+    <link rel="stylesheet" href="portfolio-chat.css">
+    <script defer src="portfolio-chat.js"></script>
 </head>
 
 <body id="top">
@@ -442,6 +444,31 @@
                     download>Résumé</a></div>
         </div>
     </footer>
+    <button class="portfolio-chat-launcher" type="button" aria-haspopup="dialog" aria-controls="portfolio-chat" hidden>
+        <span class="portfolio-mascot" aria-hidden="true"></span>
+        <span>Ask about my work</span>
+    </button>
+    <dialog class="portfolio-chat" id="portfolio-chat" aria-labelledby="portfolio-chat-title">
+        <header class="portfolio-chat-header">
+            <h2 id="portfolio-chat-title">AI portfolio guide</h2>
+            <form method="dialog"><button class="portfolio-chat-close" type="submit" aria-label="Close guide">×</button></form>
+        </header>
+        <div class="portfolio-chat-body" aria-label="Conversation" role="log" aria-relevant="additions text">
+            <p>Hi! I can tell you about my work on Custodian.</p>
+        </div>
+        <div class="portfolio-chat-starters" aria-label="Suggested questions">
+            <button type="button">What did you build on Custodian?</button>
+            <button type="button">How did you verify the audit trail?</button>
+        </div>
+        <form class="portfolio-chat-form">
+            <label for="portfolio-question">Your question</label>
+            <div>
+                <input id="portfolio-question" type="text" maxlength="300" required autocomplete="off"
+                    placeholder="Ask about Custodian" autofocus>
+                <button type="submit">Send</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 
 </html>
