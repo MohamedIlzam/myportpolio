@@ -106,6 +106,69 @@ button.addEventListener('click', () => {
   button.textContent = repaired ? 'Reset simulation' : 'Run quorum read'
 })
 
+const stackMarquee = document.querySelector('.tech-stack-marquee')
+const stackGroup = document.querySelector('.tech-stack-group')
+const stackPrev = document.querySelector('.stack-prev')
+const stackNext = document.querySelector('.stack-next')
+
+if (stackMarquee && stackGroup) {
+  let paused = false
+  let resumeTimer = 0
+  let lastTs = 0
+  let carry = 0
+
+  const pauseBriefly = () => {
+    paused = true
+    clearTimeout(resumeTimer)
+    resumeTimer = setTimeout(() => { paused = false }, 2200)
+  }
+
+  const wrapScroll = () => {
+    const half = stackGroup.offsetWidth
+    if (half <= 0) return
+    if (stackMarquee.scrollLeft >= half) stackMarquee.scrollLeft -= half
+    else if (stackMarquee.scrollLeft < 0) stackMarquee.scrollLeft += half
+  }
+
+  const stepMarquee = (ts) => {
+    if (!paused && !reducedMotion.matches) {
+      if (!lastTs) lastTs = ts
+      const dt = Math.min(ts - lastTs, 64)
+      lastTs = ts
+      carry += (dt * 34) / 1000
+      if (carry >= 1) {
+        const px = Math.floor(carry)
+        carry -= px
+        stackMarquee.scrollLeft += px
+        wrapScroll()
+      }
+    } else {
+      lastTs = 0
+    }
+    requestAnimationFrame(stepMarquee)
+  }
+  requestAnimationFrame(stepMarquee)
+
+  const nudge = (dir) => {
+    pauseBriefly()
+    const card = stackGroup.querySelector('.tech-stack-card')
+    const step = (card?.offsetWidth || 320) + 16
+    const half = stackGroup.offsetWidth
+    if (dir < 0 && stackMarquee.scrollLeft < step && half > 0) {
+      stackMarquee.scrollLeft += half
+    }
+    stackMarquee.scrollBy({ left: dir * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+  }
+
+  stackPrev?.addEventListener('click', () => nudge(-1))
+  stackNext?.addEventListener('click', () => nudge(1))
+  stackMarquee.addEventListener('pointerenter', () => { paused = true; clearTimeout(resumeTimer) })
+  stackMarquee.addEventListener('pointerleave', () => { paused = false })
+  stackMarquee.addEventListener('touchstart', pauseBriefly, { passive: true })
+  stackMarquee.addEventListener('wheel', pauseBriefly, { passive: true })
+  stackMarquee.addEventListener('scroll', wrapScroll, { passive: true })
+}
+
 const custodianDetails = document.querySelector('.custodian-details')
 const custodianCopy = custodianDetails.closest('.custodian-copy')
 const custodianSummary = custodianDetails.querySelector('summary')
