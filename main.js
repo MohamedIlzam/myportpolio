@@ -77,10 +77,7 @@ for (const arch of document.querySelectorAll('.arch-layer')) {
   if (img.complete && img.naturalWidth === 0) sync(false)
 }
 
-const videoSlots = [...document.querySelectorAll('[data-video]')]
-const loadVideoSlot = (slot) => {
-  if (slot.dataset.loaded) return
-  slot.dataset.loaded = '1'
+for (const slot of document.querySelectorAll('[data-video]')) {
   const video = slot.querySelector('video')
   const fallback = slot.querySelector('.fallback')
   const setAvailable = (available) => {
@@ -89,25 +86,12 @@ const loadVideoSlot = (slot) => {
     if (available) videoVisibility.observe(video)
     else videoVisibility.unobserve(video)
   }
-  video.addEventListener('loadeddata', () => setAvailable(true), { once: true })
-  video.addEventListener('error', () => setAvailable(false), { once: true })
+  video.addEventListener('loadedmetadata', () => setAvailable(true))
+  video.addEventListener('error', () => setAvailable(false))
   video.muted = true
-  video.preload = 'auto'
+  video.preload = 'metadata'
   video.src = slot.dataset.video
 }
-
-const videoPreloader = new IntersectionObserver((entries) => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue
-    loadVideoSlot(entry.target)
-    videoPreloader.unobserve(entry.target)
-  }
-}, { rootMargin: '700px 0px' })
-
-videoSlots.forEach((slot, index) => {
-  if (index === 0) loadVideoSlot(slot)
-  else videoPreloader.observe(slot)
-})
 
 const button = document.querySelector('#repair')
 const replica = document.querySelector('#stale')
