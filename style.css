@@ -111,7 +111,34 @@ h1 em { color: var(--accent); font-weight: 400; }
 @keyframes flow { 0% {left: 0; opacity: 0;} 20%,80% {opacity: 1;} 100% {left: calc(100% - 6px); opacity: 0;} }
 .diagram { display: grid; gap: .5rem; color: var(--accent); text-align: center; }
 .custodian-screen { width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; background: #101815; }
-.custodian-screen .diagram { height: 100%; place-content: center; }
+.custodian-video-fallback { margin: 0; padding: 1rem; height: 100%; display: grid; place-content: center; text-align: center; }
+.custodian-video-fallback a { color: var(--accent); }
+.custodian-details { margin-top: 1rem; }
+.custodian-details summary { gap: .55rem; list-style: none; }
+.custodian-details summary::-webkit-details-marker { display: none; }
+.custodian-details summary span { transition: transform .2s ease; }
+.custodian-details summary:hover span { transform: translateY(3px); }
+.custodian-details[open] summary span { transform: rotate(180deg); }
+.custodian-details-content { margin-top: 1.25rem; padding-top: 1.05rem; border-top: 1px solid var(--line); color: var(--muted); }
+.custodian-details[open] .custodian-details-content { animation: custodian-details-in .25s ease-out both; }
+.custodian-details-content h4 { margin: 0 0 .55rem; color: var(--text); font: 1.6rem/1.2 var(--serif); }
+.custodian-details-content p { margin: 0 0 .85rem; }
+.custodian-details-content .custodian-diagram { margin-top: 1.1rem; }
+.custodian-diagram img { height: auto; }
+.custodian-back { margin-top: 1rem; }
+@keyframes custodian-details-in { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 56rem) {
+  html:has(.custodian-details[open]) { overflow-anchor: none; }
+  .custodian-copy {
+    block-size: 36rem;
+    min-width: 0;
+    padding: 1.5rem clamp(1.5rem, 3vw, 3rem);
+    overflow-y: auto;
+    overflow-anchor: none;
+    scrollbar-gutter: stable;
+    align-self: start;
+  }
+}
 .diagram img { width: 100%; max-height: 350px; object-fit: contain; border-radius: .5rem; transition: transform .3s; }
 .diagram:hover img { transform: scale(1.025); }
 .cal-art { background: radial-gradient(ellipse,#3e6041,#182a20 67%,#142019); }

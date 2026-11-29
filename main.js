@@ -105,3 +105,29 @@ button.addEventListener('click', () => {
     : 'A and B have v12. Replica C is one version behind.'
   button.textContent = repaired ? 'Reset simulation' : 'Run quorum read'
 })
+
+const custodianDetails = document.querySelector('.custodian-details')
+const custodianCopy = custodianDetails.closest('.custodian-copy')
+const custodianSummary = custodianDetails.querySelector('summary')
+const custodianHeading = custodianDetails.querySelector('h4')
+const custodianBack = custodianDetails.querySelector('.custodian-back')
+const custodianDesktop = matchMedia('(min-width: 56rem)')
+
+custodianDetails.addEventListener('toggle', () => {
+  if (!custodianDetails.open || !custodianDesktop.matches) return
+
+  const panelTop = custodianCopy.getBoundingClientRect().top
+  const headingTop = custodianHeading.getBoundingClientRect().top
+  custodianHeading.focus({ preventScroll: true })
+  custodianCopy.scrollTo({
+    top: custodianCopy.scrollTop + headingTop - panelTop - 24,
+    behavior: reducedMotion.matches ? 'instant' : 'smooth'
+  })
+})
+
+custodianBack.addEventListener('click', () => {
+  custodianDetails.open = false
+  if (custodianDesktop.matches) custodianCopy.scrollTop = 0
+  custodianSummary.focus({ preventScroll: custodianDesktop.matches })
+})
+custodianBack.hidden = false

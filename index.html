@@ -31,27 +31,32 @@
 <section class="wrap work" id="work" aria-labelledby="work-title">
 <div class="section-head"><h2 id="work-title">Selected work<span>.</span></h2><p>Distributed systems, AI products,<br class="desktop"> and game development.</p></div>
 <article class="feature reveal" id="custodian">
-<div class="feature-copy">
+<div class="feature-copy custodian-copy">
 <p class="eyebrow">DISTRIBUTED SYSTEMS</p>
 <h3>Custodian</h3>
 <p>A client lifecycle platform with tenant-scoped approvals and a verifiable audit trail across four microservices.</p>
 <p>I built hash-verified PDF reporting and audit workflows, authored 11 Selenium end-to-end scenarios, and contributed to deployment validation across QA, staging, and production.</p>
 <ul class="tags"><li>.NET 9</li><li>React</li><li>Kafka</li><li>MySQL</li><li>Azure</li></ul>
 <div class="actions"><a class="button primary" href="https://custodian-blue.vercel.app">Live demo</a><a class="button" href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform">GitHub</a></div>
+<details class="custodian-details">
+<summary class="button">Explore the build <span aria-hidden="true">↓</span></summary>
+<div class="custodian-details-content">
+<h4 tabindex="-1">From approval to audit</h4>
+<p>The workflow service handles tenant-scoped approvals. Kafka-compatible events carry workflow updates to downstream services, while the audit trail records actions for later review.</p>
+<p>I built PDF reporting with SHA-256 hash-chain verification so reviewers can check whether audit entries have been altered.</p>
+<a class="diagram custodian-diagram" href="media/custodian-architecture.webp" target="_blank" rel="noopener"><img src="media/custodian-architecture.webp" alt="Custodian architecture showing the four services, their data stores, and Azure infrastructure" width="1672" height="941" loading="lazy"><span>Open full architecture diagram ↗</span></a>
+<button class="button custodian-back" type="button" hidden>Back to overview</button>
+</div>
+</details>
 </div>
 <div class="feature-art custodian-art">
 <div class="flow" aria-label="Illustrative workflow across four microservices: Workflow, Event, Document, and Audit"><span>Workflow</span><i></i><span>Event</span><i></i><span>Document</span><i></i><span>Audit</span></div>
 <div class="media-stage">
 <div class="custodian-screen demo" data-video="media/demos/custodian-demo.mp4">
-<a class="diagram fallback" href="media/custodian-architecture.webp" target="_blank" rel="noopener"><img src="media/custodian-architecture.webp" alt="Custodian architecture diagram showing the platform’s services and infrastructure" loading="lazy"><span>Open architecture diagram</span></a>
+<p class="fallback custodian-video-fallback">The walkthrough is unavailable. <a href="https://custodian-blue.vercel.app">Open the live demo</a>.</p>
 <video controls muted playsinline hidden aria-label="Custodian platform demo"></video>
 </div>
-<div class="arch-layer">
-<a class="arch-link" href="media/custodian-architecture.webp" target="_blank" rel="noopener"><img src="media/custodian-architecture.webp" alt="Custodian architecture diagram showing the platform’s services and infrastructure" loading="lazy"><span>Open full diagram</span></a>
-<div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop <code>media/custodian-architecture.webp</code> to display</small></div>
 </div>
-</div>
-<div class="mode-pill" data-active="demo" role="tablist" aria-label="Custodian view mode"><span class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab" aria-selected="false" data-mode="arch">Architecture</button></div>
 </div>
 </article>
 <article class="feature reverse reveal" id="caltrack">
