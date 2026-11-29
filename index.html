@@ -1,160 +1,448 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mohamed Ilzam — computer science undergraduate working across backend systems and applied AI. Explore projects, open-source contributions, and contact details.">
-<meta name="theme-color" content="#101413">
-<title>Mohamed Ilzam — Engineering Portfolio</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="main.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Mohamed Ilzam — computer science undergraduate working across backend systems and applied AI. Explore projects, open-source contributions, and contact details.">
+    <meta name="theme-color" content="#101413">
+    <title>Mohamed Ilzam — Engineering Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="main.js"></script>
 </head>
+
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap nav">
-<a href="#top" class="brand" aria-label="Mohamed Ilzam, home">MI<span>.</span></a>
-<nav aria-label="Main"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#about">About</a></nav>
-<a class="nav-contact" href="#contact">Contact</a>
-</div></header>
-<main id="main">
-<section class="hero wrap" aria-labelledby="name">
-<div class="hero-copy">
-<p class="eyebrow">ENGINEERING PORTFOLIO <span></span> SRI LANKA</p>
-<h1 id="name">Mohamed<br><em>Ilzam.</em></h1>
-<p class="intro">Computer science undergraduate building backend systems and applied AI.</p>
-<div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button" href="media/resume.pdf" download>Download résumé</a></div>
-</div>
-<div class="hero-art" aria-hidden="true">
-<div class="art-grid"></div><div class="orbit one"></div><div class="orbit two"></div><div class="orbit three"></div><div class="orbit four"></div><div class="core"></div><span class="cross a">+</span><span class="cross b">+</span><span class="cross c">+</span>
-</div>
-</section>
-<section class="wrap work" id="work" aria-labelledby="work-title">
-<div class="section-head"><h2 id="work-title">Selected work<span>.</span></h2><p>Distributed systems, AI products,<br class="desktop"> and game development.</p></div>
-<article class="feature reveal" id="custodian">
-<div class="feature-copy custodian-copy">
-<p class="eyebrow">DISTRIBUTED SYSTEMS</p>
-<h3>Custodian</h3>
-<p>A client lifecycle platform with tenant-scoped approvals and a verifiable audit trail across four microservices.</p>
-<p>I built hash-verified PDF reporting and audit workflows, authored 11 Selenium end-to-end scenarios, and contributed to deployment validation across QA, staging, and production.</p>
-<ul class="tags"><li>.NET 9</li><li>React</li><li>Kafka</li><li>MySQL</li><li>Azure</li></ul>
-<div class="actions"><a class="button primary" href="https://custodian-blue.vercel.app">Live demo</a><a class="button" href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform">GitHub</a></div>
-<details class="custodian-details">
-<summary class="button">Explore the build <span aria-hidden="true">↓</span></summary>
-<div class="custodian-details-content">
-<h4 tabindex="-1">From approval to audit</h4>
-<p>The workflow service handles tenant-scoped approvals. Kafka-compatible events carry workflow updates to downstream services, while the audit trail records actions for later review.</p>
-<p>I built PDF reporting with SHA-256 hash-chain verification so reviewers can check whether audit entries have been altered.</p>
-<a class="diagram custodian-diagram" href="media/custodian-architecture.webp" target="_blank" rel="noopener"><img src="media/custodian-architecture.webp" alt="Custodian architecture showing the four services, their data stores, and Azure infrastructure" width="1672" height="941" loading="lazy"><span>Open full architecture diagram ↗</span></a>
-<button class="button custodian-back" type="button" hidden>Back to overview</button>
-</div>
-</details>
-</div>
-<div class="feature-art custodian-art">
-<div class="flow" aria-label="Illustrative workflow across four microservices: Workflow, Event, Document, and Audit"><span>Workflow</span><i></i><span>Event</span><i></i><span>Document</span><i></i><span>Audit</span></div>
-<div class="media-stage">
-<div class="custodian-screen demo" data-video="media/demos/custodian-demo.mp4">
-<p class="fallback custodian-video-fallback">The walkthrough is unavailable. <a href="https://custodian-blue.vercel.app">Open the live demo</a>.</p>
-<video controls muted playsinline hidden aria-label="Custodian platform demo"></video>
-</div>
-</div>
-</div>
-</article>
-<article class="feature reverse reveal" id="caltrack">
-<div class="feature-copy">
-<p class="eyebrow">APPLIED AI</p><h3>CalTrack</h3>
-<p>A mobile-first nutrition tracker for Sri Lankan food, with local serving sizes, a food diary, and an AI coach.</p>
-<p>I built server-side meal calculations and grounded Gemini’s coaching and ingredient estimation in authenticated tools and knowledge retrieved with pgvector.</p>
-<ul class="tags"><li>Next.js</li><li>NestJS</li><li>Gemini</li><li>pgvector</li><li>Redis</li></ul>
-<div class="actions"><a class="button primary" href="https://caltrack-staging-web.vercel.app">Live staging</a><a class="button" href="https://github.com/MohamedIlzam/CalTrack">GitHub</a></div>
-</div>
-<div class="feature-art cal-art">
-<div class="media-stage">
-<div class="phone demo" data-video="media/demos/caltrack-mobile.mp4">
-<div class="phone-fallback fallback" aria-label="Illustrative CalTrack mobile preview">
-<div class="phone-status">CalTrack <span>✳</span></div>
-<p class="phone-kicker">FOOD DIARY</p><strong>Today’s<br>meals.</strong>
-<div class="meal"><span>01</span> String hoppers</div><div class="meal"><span>02</span> Dhal curry</div><div class="meal"><span>03</span> Coconut sambol</div>
-<div class="coach">✳ &nbsp; AI Coach</div>
-</div>
-<video controls muted playsinline hidden aria-label="CalTrack mobile demo"></video>
-</div>
-<div class="arch-layer">
-<a class="arch-link" href="media/caltrack-architecture.png" target="_blank" rel="noopener"><img src="media/caltrack-architecture.png" alt="CalTrack system and Gemini RAG architecture diagram" loading="lazy"><span>Open full diagram</span></a>
-<div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop <code>media/caltrack-architecture.png</code> to display</small></div>
-</div>
-</div>
-<div class="mode-pill" data-active="demo" role="tablist" aria-label="CalTrack view mode"><span class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab" aria-selected="false" data-mode="arch">Architecture</button></div>
-<p class="visual-caption">CALTRACK MOBILE PREVIEW</p></div>
-</article>
-<article class="feature reveal" id="messaging">
-<div class="feature-copy">
-<p class="eyebrow">REPLICATION & CONSISTENCY</p><h3>Distributed<br>Messaging</h3>
-<p>A three-node Java messaging cluster with configurable read and write consistency.</p>
-<p>I contributed MySQL persistence, asynchronous read repair, and idempotency handling for retried writes. The cluster supports ONE, QUORUM, and ALL consistency levels.</p>
-<ul class="tags"><li>Java</li><li>gRPC</li><li>MySQL</li><li>HikariCP</li></ul>
-<div class="actions"><a class="button primary" href="https://ds-messaging-system.onrender.com/" target="_blank" rel="noopener">Live demo</a><a class="button" href="https://github.com/aruns-ue25/DS-Messaging-System">GitHub</a></div>
-</div>
-<div class="feature-art cluster">
-<div class="media-stage">
-<div class="cluster-screen demo" data-video="media/demos/ds-messaging-demo.mp4">
-<div class="cluster-fallback fallback">
-<p class="eyebrow">QUORUM READ SIMULATION</p>
-<div class="nodes"><div><b>A</b><small>v12</small></div><div><b>B</b><small>v12</small></div><div id="stale"><b>C</b><small id="version">v11</small></div></div>
-<p id="cluster-status" role="status">A and B have v12. Replica C is one version behind.</p>
-<button class="button" type="button" id="repair">Run quorum read</button>
-</div>
-<video controls muted playsinline hidden aria-label="Distributed Messaging demo"></video>
-</div>
-<div class="arch-layer">
-<a class="arch-link" href="media/ds-messaging-architecture.png" target="_blank" rel="noopener"><img src="media/ds-messaging-architecture.png" alt="Distributed Messaging cluster replication and read-repair architecture diagram" loading="lazy"><span>Open full diagram</span></a>
-<div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop <code>media/ds-messaging-architecture.png</code> to display</small></div>
-</div>
-</div>
-<div class="mode-pill" data-active="demo" role="tablist" aria-label="Distributed Messaging view mode"><span class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab" aria-selected="false" data-mode="arch">Architecture</button></div>
-</div>
-</article>
-<article class="feature reverse reveal" id="override">
-<div class="feature-copy">
-<p class="eyebrow">GAME DEVELOPMENT & AI</p><h3>OVERRIDE</h3>
-<p>A team-built sci-fi FPS in Unity. I modeled the Warden, Wisp drone, Seeker, gun, and terminal in Blender.</p>
-<p>I implemented the Warden’s depth-2 Expectimax AI. It scores candidate moves across probable player responses such as peeking, pushing, or hiding. I playtested its behavior and weak points in-game.</p>
-<ul class="tags"><li>Unity</li><li>C#</li><li>Blender</li><li>Expectimax</li></ul>
-<div class="actions"><a class="button" href="https://github.com/Shajeeve567/OVERRIDE">GitHub</a></div>
-</div>
-<div class="feature-art game-art">
-<div class="media-stage">
-<div class="game-screen demo" data-video="media/demos/override-gameplay.mp4">
-<div class="game-fallback fallback"><div class="reticle" aria-hidden="true"></div><strong>OVERRIDE</strong><span>GAMEPLAY PREVIEW</span></div>
-<video controls muted playsinline hidden aria-label="OVERRIDE gameplay demo"></video></div>
-<div class="arch-layer">
-<a class="arch-link" href="media/override-architecture.png" target="_blank" rel="noopener"><img src="media/override-architecture.png" alt="OVERRIDE Expectimax AI and sensor architecture diagram" loading="lazy"><span>Open full diagram</span></a>
-<div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop <code>media/override-architecture.png</code> to display</small></div>
-</div>
-</div>
-<div class="mode-pill" data-active="demo" role="tablist" aria-label="OVERRIDE view mode"><span class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab" aria-selected="false" data-mode="arch">Architecture</button></div>
-<div class="decision" aria-label="Illustrative Warden decision model"><span>Warden evaluates</span><div><b>Peek</b><b>Push</b><b>Hide</b></div></div>
-</div>
-</article>
-<div class="section-head secondary"><h2>More projects<span>.</span></h2></div>
-<div class="cards reveal">
-<article><p class="eyebrow">SPRING BOOT · REACT</p><h3>Kodikara Bake House</h3><p>Bakery operations platform. I built management APIs and interfaces, added Cypress coverage, and deployed the Dockerized backend.</p><a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project">GitHub</a> <a href="https://bakery-management-system-project.vercel.app">Live demo</a></article>
-<article><p class="eyebrow">REACT · TYPESCRIPT</p><h3>BrandForge 2.0</h3><p>A brand strategy workspace with a resizable split pane, conversational tools, and a live concept canvas.</p><a href="https://github.com/MohamedIlzam/BrandForge-app">GitHub</a> <a href="https://brand-forge-app.vercel.app">Live demo</a></article>
-<article><p class="eyebrow">JAVA · SPRING DATA JPA</p><h3>SkillShare</h3><p>A peer-to-peer skill exchange. I built the multi-criteria search with composable JPA Specifications.</p><a href="https://github.com/MohamedIlzam/Skill-Share-personal">GitHub</a></article>
-<article><p class="eyebrow">C · LEX/YACC</p><h3>TaskLang++</h3><p>A domain-specific language for describing task schedules and automation pipelines.</p><a href="https://github.com/MohamedIlzam/TaskLang-Assignment">GitHub</a></article>
-</div>
-<details class="experiments"><summary>Experiments</summary><ul><li><a href="https://github.com/MohamedIlzam/phone-transfer">Phone Transfer</a> — browser-based file sharing over a local network.</li><li><a href="https://github.com/MohamedIlzam/pod-phrase-check">POD Phrase Risk Checker</a> — a rules engine with AI-assisted phrase rewrites.</li></ul></details>
-</section>
-<section class="wrap section" id="open-source">
-<div class="section-head"><h2>Open source<span>.</span></h2></div>
-<div class="cards reveal">
-<article><p class="eyebrow">COGNEE COMMUNITY · PR #196</p><h3>Nuclino connector</h3><p>Added workspace discovery, incremental content synchronization, and deletion propagation for a Nuclino data source.</p><a href="https://github.com/topoteretes/cognee-community/pull/196">View pull request</a></article>
-<article><p class="eyebrow">PYLINT · PR #11834</p><h3>Pyreverse class diagrams</h3><p>Added a CLI flag and reverse-inheritance indexing to include direct and indirect subclasses, with regression tests.</p><a href="https://github.com/pylint-dev/pylint/pull/11834">View pull request</a></article>
-</div>
-</section>
-<section class="wrap section about" id="about"><div><h2>About me<span>.</span></h2><p>I’m Mohamed Ilzam, a computer science undergraduate in Sri Lanka. My projects span event-driven backend services, AI features grounded in application data, and interactive systems in Unity. I’m interested in software engineering and applied AI internships.</p></div>
-<div class="education"><p class="eyebrow">EDUCATION</p><h3>SLIIT</h3><p>BSc (Hons) in Computer Science<br>Expected 2028</p><p class="eyebrow">CERTIFICATIONS</p><ul><li>ASP.NET Core Web Development · Edureka</li><li>Generative AI for Everyone · DeepLearning.AI</li><li>Python for Data Science &amp; AI · IBM</li></ul></div>
-</section>
-</main>
-<footer id="contact"><div class="wrap foot"><div><p class="eyebrow">CONTACT</p><h2>Let’s connect<span>.</span></h2></div><div class="actions"><a class="button primary" href="https://www.linkedin.com/in/ilzam-ibrahim">LinkedIn</a><a class="button" href="https://mail.google.com/mail/?view=cm&fs=1&to=mohammedilzam0@gmail.com&su=Software%20Engineering%20%2F%20AI%20Opportunity%20%E2%80%94%20Portfolio%20Inquiry&body=Hi%20Mohamed%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity.%0A%0ACompany%20%2F%20Team%3A%20%0ARole%3A%20%0ABest%20time%20to%20chat%3A%20%0A%0ABest%20regards%2C" target="_blank" rel="noopener">Gmail</a><a class="button" href="https://github.com/MohamedIlzam">GitHub</a><a class="button" href="media/resume.pdf" download>Résumé</a></div></div></footer>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+        <div class="top-bar wrap">
+            <a class="nav-social nav-linkedin" href="https://www.linkedin.com/in/ilzam-ibrahim" target="_blank"
+                rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                <span>LinkedIn</span>
+            </a>
+            <div class="nav">
+                <a href="#top" class="brand" aria-label="Mohamed Ilzam, home">MI<span>.</span></a>
+                <nav aria-label="Main"><a href="#projects">Projects</a><a href="#open-source">Open source</a><a
+                        href="#about">About</a></nav>
+                <a class="nav-contact" href="#contact">Contact</a>
+            </div>
+            <a class="nav-social nav-github" href="https://github.com/MohamedIlzam" target="_blank" rel="noopener"
+                aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+                </svg>
+                <span>GitHub</span>
+            </a>
+        </div>
+    </header>
+    <main id="main">
+        <section class="hero wrap" aria-labelledby="name">
+            <div class="hero-copy">
+                <p class="eyebrow">ENGINEERING PORTFOLIO <span></span> SRI LANKA</p>
+                <h1 id="name">Mohamed<br><em>Ilzam.</em></h1>
+                <p class="intro">Computer science undergraduate building backend systems and applied AI.</p>
+                <div class="actions"><a class="button primary resume-cta" href="media/resume.pdf" download><svg
+                            viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12" />
+                            <path d="m7 11 5 5 5-5" />
+                            <path d="M5 21h14" />
+                        </svg><span>Download résumé</span></a><a class="button" href="#projects">Explore my projects</a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-grid"></div>
+                <div class="orbit one"></div>
+                <div class="orbit two"></div>
+                <div class="orbit three"></div>
+                <div class="orbit four"></div>
+                <div class="core"></div><span class="cross a">+</span><span class="cross b">+</span><span
+                    class="cross c">+</span>
+            </div>
+        </section>
+        <section class="wrap work" id="projects" aria-labelledby="projects-title">
+            <div class="section-head">
+                <h2 id="projects-title">Selected projects<span>.</span></h2>
+                <p>Distributed systems, AI products,<br class="desktop"> and game development.</p>
+            </div>
+            <article class="feature reveal" id="custodian">
+                <div class="feature-copy">
+                    <p class="eyebrow">DISTRIBUTED SYSTEMS</p>
+                    <h3>Custodian</h3>
+                    <div class="feature-scroll">
+                        <p>A distributed client lifecycle platform with tenant-scoped approvals and tamper-evident audit
+                            trails across 4 microservices and 4 isolated MySQL databases.</p>
+                        <ul class="feature-points">
+                            <li><strong>4 microservices:</strong> Built tenant-scoped engagement and approval workflows
+                                across Identity, Workflow, Documents, and Audit services.</li>
+                            <li><strong>Security &amp; eventing:</strong> Implemented SHA-256 hash-chained audit
+                                verification, PDF reporting, and Kafka-compatible Azure Event Hubs integration.</li>
+                            <li><strong>QA &amp; CI/CD:</strong> Authored 11 Selenium E2E tests (auth, RBAC, documents,
+                                approvals, audit integrity) with GitHub Actions across QA, staging, and production.</li>
+                        </ul>
+                    </div>
+                    <ul class="tags">
+                        <li>.NET 9</li>
+                        <li>React</li>
+                        <li>Kafka</li>
+                        <li>MySQL</li>
+                        <li>Azure</li>
+                        <li>Selenium</li>
+                    </ul>
+                    <div class="actions"><a class="button primary"
+                            href="https://custodian-client-life-cycle-managem.vercel.app/" target="_blank"
+                            rel="noopener">Live demo</a><a class="button"
+                            href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform"
+                            target="_blank" rel="noopener">GitHub</a></div>
+                </div>
+                <div class="feature-art custodian-art">
+                    <div class="flow"
+                        aria-label="Illustrative workflow across four microservices: Workflow, Event, Document, and Audit">
+                        <span>Workflow</span><i></i><span>Event</span><i></i><span>Document</span><i></i><span>Audit</span>
+                    </div>
+                    <div class="media-stage">
+                        <div class="custodian-screen demo" data-video="media/demos/custodian-demo.mp4">
+                            <a class="diagram fallback" href="media/custodian-architecture.webp" target="_blank"
+                                rel="noopener"><img src="media/custodian-architecture.webp"
+                                    alt="Custodian architecture diagram showing the platform’s services and infrastructure"
+                                    loading="lazy"><span>Open architecture diagram</span></a>
+                            <video controls muted playsinline hidden aria-label="Custodian platform demo"></video>
+                        </div>
+                        <div class="arch-layer">
+                            <a class="arch-link" href="media/custodian-architecture.webp" target="_blank"
+                                rel="noopener"><img src="media/custodian-architecture.webp"
+                                    alt="Custodian architecture diagram showing the platform’s services and infrastructure"
+                                    loading="lazy"><span>Open full diagram</span></a>
+                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
+                                    <code>media/custodian-architecture.webp</code> to display</small></div>
+                        </div>
+                    </div>
+                    <div class="mode-pill" data-active="demo" role="tablist" aria-label="Custodian view mode"><span
+                            class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab"
+                            aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab"
+                            aria-selected="false" data-mode="arch">Architecture</button></div>
+                </div>
+            </article>
+            <article class="feature reverse reveal" id="caltrack">
+                <div class="feature-copy">
+                    <p class="eyebrow">APPLIED AI</p>
+                    <h3>CalTrack</h3>
+                    <div class="feature-scroll">
+                        <p>A mobile-first Sri Lankan nutrition tracker with composite meal aggregation, local serving
+                            conversions, and a grounded AI coach.</p>
+                        <ul class="feature-points">
+                            <li><strong>Deterministic meal math:</strong> Engineered multi-item nutritional aggregation,
+                                gram-based local serving conversions, and server-side calorie/macro calculations.</li>
+                            <li><strong>Grounded Gemini RAG:</strong> Architected function-calling workflows with
+                                authenticated backend tools, MiniLM embeddings, and pgvector retrieval.</li>
+                            <li><strong>Cloud &amp; testing:</strong> Deployed across Vercel, Render, Neon PostgreSQL,
+                                and Upstash Redis with JWT auth, Redis rate limiting, CI/CD, and 38+ test suites.</li>
+                        </ul>
+                    </div>
+                    <ul class="tags">
+                        <li>Next.js</li>
+                        <li>NestJS</li>
+                        <li>Gemini</li>
+                        <li>pgvector</li>
+                        <li>Redis</li>
+                    </ul>
+                    <div class="actions"><a class="button primary" href="https://caltrack-staging-web.vercel.app"
+                            target="_blank" rel="noopener">Live staging</a><a class="button"
+                            href="https://github.com/MohamedIlzam/CalTrack" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+                <div class="feature-art cal-art">
+                    <div class="media-stage">
+                        <div class="phone demo" data-video="media/demos/caltrack-mobile.mp4">
+                            <div class="phone-fallback fallback" aria-label="Illustrative CalTrack mobile preview">
+                                <div class="phone-status">CalTrack <span>✳</span></div>
+                                <p class="phone-kicker">FOOD DIARY</p><strong>Today’s<br>meals.</strong>
+                                <div class="meal"><span>01</span> String hoppers</div>
+                                <div class="meal"><span>02</span> Dhal curry</div>
+                                <div class="meal"><span>03</span> Coconut sambol</div>
+                                <div class="coach">✳ &nbsp; AI Coach</div>
+                            </div>
+                            <video controls muted playsinline hidden aria-label="CalTrack mobile demo"></video>
+                        </div>
+                        <div class="arch-layer">
+                            <a class="arch-link" href="media/caltrack-architecture.png" target="_blank"
+                                rel="noopener"><img src="media/caltrack-architecture.png"
+                                    alt="CalTrack system and Gemini RAG architecture diagram" loading="lazy"><span>Open
+                                    full diagram</span></a>
+                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
+                                    <code>media/caltrack-architecture.png</code> to display</small></div>
+                        </div>
+                    </div>
+                    <div class="mode-pill" data-active="demo" role="tablist" aria-label="CalTrack view mode"><span
+                            class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab"
+                            aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab"
+                            aria-selected="false" data-mode="arch">Architecture</button></div>
+                    <p class="visual-caption">CALTRACK MOBILE PREVIEW</p>
+                </div>
+            </article>
+            <article class="feature reveal" id="messaging">
+                <div class="feature-copy">
+                    <p class="eyebrow">REPLICATION &amp; CONSISTENCY</p>
+                    <h3>Distributed<br>Messaging</h3>
+                    <div class="feature-scroll">
+                        <p>A fault-tolerant three-node Java messaging cluster with configurable read and write
+                            consistency per operation.</p>
+                        <ul class="feature-points">
+                            <li><strong>Tunable quorums &amp; Raft:</strong> Supports ONE, QUORUM, and ALL consistency
+                                levels with Raft-based leader election and failover across 3 nodes.</li>
+                            <li><strong>Async read repair:</strong> Engineered background read repair to detect and
+                                reconcile divergent replica state, ordering conflicting writes via Hybrid Logical
+                                Clocks.
+                            </li>
+                            <li><strong>Persistence &amp; caching:</strong> Designed idempotency handling and an
+                                in-memory LRU cache atop HikariCP-pooled MySQL storage.</li>
+                        </ul>
+                    </div>
+                    <ul class="tags">
+                        <li>Java</li>
+                        <li>gRPC</li>
+                        <li>Raft</li>
+                        <li>MySQL</li>
+                        <li>HikariCP</li>
+                    </ul>
+                    <div class="actions"><a class="button primary" href="https://ds-messaging-system.onrender.com/"
+                            target="_blank" rel="noopener">Live demo</a><a class="button"
+                            href="https://github.com/aruns-ue25/DS-Messaging-System" target="_blank"
+                            rel="noopener">GitHub</a></div>
+                </div>
+                <div class="feature-art cluster">
+                    <div class="media-stage">
+                        <div class="cluster-screen demo" data-video="media/demos/ds-messaging-demo.mp4">
+                            <div class="cluster-fallback fallback">
+                                <p class="eyebrow">QUORUM READ SIMULATION</p>
+                                <div class="nodes">
+                                    <div><b>A</b><small>v12</small></div>
+                                    <div><b>B</b><small>v12</small></div>
+                                    <div id="stale"><b>C</b><small id="version">v11</small></div>
+                                </div>
+                                <p id="cluster-status" role="status">A and B have v12. Replica C is one version behind.
+                                </p>
+                                <button class="button" type="button" id="repair">Run quorum read</button>
+                            </div>
+                            <video controls muted playsinline hidden aria-label="Distributed Messaging demo"></video>
+                        </div>
+                        <div class="arch-layer">
+                            <a class="arch-link" href="media/ds-messaging-architecture.png" target="_blank"
+                                rel="noopener"><img src="media/ds-messaging-architecture.png"
+                                    alt="Distributed Messaging cluster replication and read-repair architecture diagram"
+                                    loading="lazy"><span>Open full diagram</span></a>
+                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
+                                    <code>media/ds-messaging-architecture.png</code> to display</small></div>
+                        </div>
+                    </div>
+                    <div class="mode-pill" data-active="demo" role="tablist"
+                        aria-label="Distributed Messaging view mode"><span class="pill-thumb"
+                            aria-hidden="true"></span><button type="button" role="tab" aria-selected="true"
+                            data-mode="demo">Demo</button><button type="button" role="tab" aria-selected="false"
+                            data-mode="arch">Architecture</button></div>
+                </div>
+            </article>
+            <article class="feature reverse reveal" id="override">
+                <div class="feature-copy">
+                    <p class="eyebrow">GAME DEVELOPMENT &amp; AI</p>
+                    <h3>OVERRIDE</h3>
+                    <div class="feature-scroll">
+                        <p>A team-built 3D sci-fi FPS in Unity 6 (URP) where rogue security AI units adapt using
+                            distinct algorithms.</p>
+                        <ul class="feature-points">
+                            <li><strong>Depth-2 Expectimax AI:</strong> Built the Warden’s pure C# decision tree scoring
+                                Hold, Peek &amp; Fire, Advance, Flank, and Retreat against Peek, Push, and Hide
+                                responses.</li>
+                            <li><strong>Online learning &amp; sensors:</strong> Added Laplace-smoothed player-response
+                                modeling plus reusable VisionSensor and HearingSensor systems (39+ Edit Mode tests).
+                            </li>
+                            <li><strong>3D asset pipeline:</strong> Modeled, UV-mapped, and PBR-textured 5 Blender
+                                assets (Refined Warden at 5,064 tris, Wisp, Rifle, Terminal, Seeker) with 2x weak
+                                points.</li>
+                        </ul>
+                    </div>
+                    <ul class="tags">
+                        <li>Unity</li>
+                        <li>C#</li>
+                        <li>Expectimax</li>
+                        <li>Blender</li>
+                    </ul>
+                    <div class="actions"><a class="button" href="https://github.com/Shajeeve567/OVERRIDE"
+                            target="_blank" rel="noopener">GitHub</a></div>
+                </div>
+                <div class="feature-art game-art">
+                    <div class="media-stage">
+                        <div class="game-screen demo" data-video="media/demos/override-gameplay.mp4">
+                            <div class="game-fallback fallback">
+                                <div class="reticle" aria-hidden="true"></div><strong>OVERRIDE</strong><span>GAMEPLAY
+                                    PREVIEW</span>
+                            </div>
+                            <video controls muted playsinline hidden aria-label="OVERRIDE gameplay demo"></video>
+                        </div>
+                        <div class="arch-layer">
+                            <a class="arch-link" href="media/override-architecture.png" target="_blank"
+                                rel="noopener"><img src="media/override-architecture.png"
+                                    alt="OVERRIDE Expectimax AI and sensor architecture diagram"
+                                    loading="lazy"><span>Open full diagram</span></a>
+                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
+                                    <code>media/override-architecture.png</code> to display</small></div>
+                        </div>
+                    </div>
+                    <div class="mode-pill" data-active="demo" role="tablist" aria-label="OVERRIDE view mode"><span
+                            class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab"
+                            aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab"
+                            aria-selected="false" data-mode="arch">Architecture</button></div>
+                    <div class="decision" aria-label="Illustrative Warden decision model"><span>Warden evaluates</span>
+                        <div><b>Peek</b><b>Push</b><b>Hide</b></div>
+                    </div>
+                </div>
+            </article>
+            <div class="section-head secondary">
+                <h2>More projects<span>.</span></h2>
+            </div>
+            <div class="cards reveal">
+                <article>
+                    <p class="eyebrow">SPRING BOOT · REACT</p>
+                    <h3>Kodikara Bake House</h3>
+                    <p>Bakery operations platform. I built management APIs and interfaces, added Cypress coverage, and
+                        deployed the Dockerized backend.</p><a
+                        href="https://github.com/MohamedIlzam/Bakery-Management-System-Project">GitHub</a> <a
+                        href="https://bakery-management-system-project.vercel.app">Live demo</a>
+                </article>
+                <article>
+                    <p class="eyebrow">REACT · TYPESCRIPT</p>
+                    <h3>BrandForge 2.0</h3>
+                    <p>A brand strategy workspace with a resizable split pane, conversational tools, and a live concept
+                        canvas.</p><a href="https://github.com/MohamedIlzam/BrandForge-app">GitHub</a> <a
+                        href="https://brand-forge-app.vercel.app">Live demo</a>
+                </article>
+                <article>
+                    <p class="eyebrow">JAVA · SPRING DATA JPA</p>
+                    <h3>SkillShare</h3>
+                    <p>A peer-to-peer skill exchange. I built the multi-criteria search with composable JPA
+                        Specifications.</p><a href="https://github.com/MohamedIlzam/Skill-Share-personal">GitHub</a>
+                </article>
+                <article>
+                    <p class="eyebrow">C · LEX/YACC</p>
+                    <h3>TaskLang++</h3>
+                    <p>A domain-specific language for describing task schedules and automation pipelines.</p><a
+                        href="https://github.com/MohamedIlzam/TaskLang-Assignment">GitHub</a>
+                </article>
+            </div>
+            <details class="experiments">
+                <summary>Experiments</summary>
+                <ul>
+                    <li><a href="https://github.com/MohamedIlzam/phone-transfer">Phone Transfer</a> — browser-based file
+                        sharing over a local network.</li>
+                    <li><a href="https://github.com/MohamedIlzam/pod-phrase-check">POD Phrase Risk Checker</a> — a rules
+                        engine with AI-assisted phrase rewrites.</li>
+                </ul>
+            </details>
+        </section>
+        <section class="wrap section" id="open-source">
+            <div class="section-head">
+                <h2>Open source<span>.</span></h2>
+            </div>
+            <div class="cards reveal">
+                <article>
+                    <p class="eyebrow">OPENCOURTVISION · PR #96 · MERGED</p>
+                    <h3>AI scoring immutability</h3>
+                    <p>Implemented regression tests protecting human-corrected scores during AI rescoring, validating
+                        input immutability and model-write restrictions through mutation testing.</p><a
+                        href="https://github.com/voantony/OpenCourtVision/pull/96" target="_blank" rel="noopener">View
+                        pull request</a>
+                </article>
+                <article>
+                    <p class="eyebrow">PYLINT · PR #11834 · OPEN</p>
+                    <h3>Pyreverse class diagrams</h3>
+                    <p>Added a CLI flag and reverse-inheritance indexing to include direct and indirect subclasses, with
+                        regression tests.</p><a href="https://github.com/pylint-dev/pylint/pull/11834" target="_blank"
+                        rel="noopener">View pull request</a>
+                </article>
+                <article>
+                    <p class="eyebrow">COGNEE COMMUNITY · PR #196 · OPEN</p>
+                    <h3>Nuclino connector</h3>
+                    <p>Added workspace discovery, incremental content synchronization, and deletion propagation for a
+                        Nuclino data source.</p><a href="https://github.com/topoteretes/cognee-community/pull/196"
+                        target="_blank" rel="noopener">View pull request</a>
+                </article>
+            </div>
+        </section>
+        <section class="wrap section about" id="about">
+            <div class="reveal">
+                <h2>About me<span>.</span></h2>
+                <p>I’m Mohamed Ilzam, a computer science undergraduate in Sri Lanka specializing in AI/ML. My projects
+                    span event-driven
+                    backend services, AI features grounded in application data, and interactive systems in Unity. I’m
+                    interested in software engineering and applied AI internships.</p>
+                <p>Beyond core engineering, I enjoy building at the intersection of tech and entrepreneurship, exploring
+                    Print-on-Demand, Shopify stores, dropshipping, and content automation to understand product
+                    distribution and real customer workflows.</p>
+                <div class="about-highlights">
+                    <p class="eyebrow">LEADERSHIP &amp; ACTIVITIES</p>
+                    <ul class="tags">
+                        <li>School Prefect</li>
+                        <li>Public Speaking</li>
+                        <li>Football</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="education reveal">
+                <p class="eyebrow">EDUCATION</p>
+                <ol class="edu-timeline">
+                    <li class="edu-item current">
+                        <div class="edu-head">
+                            <h3>SLIIT</h3>
+                            <span class="edu-date">Oct 2024 – Jul 2028</span>
+                        </div>
+                        <p class="edu-degree">BSc (Hons) in Computer Science · AI/ML</p>
+                        <p class="edu-meta">CGPA 3.3 / 4.0 · Systems Design, OOP</p>
+                    </li>
+                    <li class="edu-item">
+                        <div class="edu-head">
+                            <h3>Edexcel International A/Ls</h3>
+                            <span class="edu-date">2022 – 2024</span>
+                        </div>
+                        <p class="edu-degree">Mathematics, IT &amp; Physics · Grade BBC</p>
+                        <p class="edu-meta">Private Candidate</p>
+                    </li>
+                    <li class="edu-item">
+                        <div class="edu-head">
+                            <h3>Greenwood College Matale</h3>
+                            <span class="edu-date">Jan 2020 – May 2022</span>
+                        </div>
+                        <p class="edu-degree">GCE Ordinary Level · 4A, 3B, 2C</p>
+                        <p class="edu-meta">Prefect · Public Speaking · Football</p>
+                    </li>
+                </ol>
+                <p class="eyebrow">CERTIFICATIONS</p>
+                <ul class="cert-list">
+                    <li><span>Python for Data Science &amp; AI: Hands-On Development</span><em>IBM · Nov 2026</em></li>
+                    <li><span>ASP.NET Core Web Development</span><em>Edureka · Aug 2026</em></li>
+                    <li><span>Generative AI for Everyone</span><em>DeepLearning.AI · Aug 2026</em></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer id="contact">
+        <div class="wrap foot">
+            <div>
+                <p class="eyebrow">CONTACT</p>
+                <h2>Let’s connect<span>.</span></h2>
+            </div>
+            <div class="actions"><a class="button primary"
+                    href="https://www.linkedin.com/in/ilzam-ibrahim">LinkedIn</a><a class="button"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=mohammedilzam0@gmail.com&su=Software%20Engineering%20%2F%20AI%20Opportunity%20%E2%80%94%20Portfolio%20Inquiry&body=Hi%20Mohamed%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity.%0A%0ACompany%20%2F%20Team%3A%20%0ARole%3A%20%0ABest%20time%20to%20chat%3A%20%0A%0ABest%20regards%2C"
+                    target="_blank" rel="noopener">Gmail</a><a class="button"
+                    href="https://github.com/MohamedIlzam">GitHub</a><a class="button" href="media/resume.pdf"
+                    download>Résumé</a></div>
+        </div>
+    </footer>
 </body>
+
 </html>
