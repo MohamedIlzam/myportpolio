@@ -107,22 +107,28 @@ button.addEventListener('click', () => {
 })
 
 const stackMarquee = document.querySelector('.tech-stack-marquee')
+const stackTrack = document.querySelector('.tech-stack-track')
 const stackGroup = document.querySelector('.tech-stack-group')
 const stackPrev = document.querySelector('.stack-prev')
 const stackNext = document.querySelector('.stack-next')
 
-if (stackMarquee && stackGroup) {
+if (stackMarquee && stackTrack && stackGroup) {
   let paused = false
   let resumeTimer = 0
   let holdUntil = 0
   let autoDir = 1
   let lastTs = 0
-  let carry = 0
+  let offset = 0
 
-  const syncArrows = () => {
-    const maxScroll = Math.max(0, stackMarquee.scrollWidth - stackMarquee.clientWidth)
-    if (stackPrev) stackPrev.disabled = stackMarquee.scrollLeft <= 2
-    if (stackNext) stackNext.disabled = stackMarquee.scrollLeft >= maxScroll - 2
+  const getMax = () => Math.max(0, stackGroup.scrollWidth - stackMarquee.clientWidth)
+
+  const applyOffset = (next, smooth = false) => {
+    const maxOffset = getMax()
+    offset = Math.max(0, Math.min(maxOffset, next))
+    stackTrack.classList.toggle('is-auto', !smooth)
+    stackTrack.style.transform = `translate3d(${-offset}px, 0, 0)`
+    if (stackPrev) stackPrev.disabled = offset <= 1
+    if (stackNext) stackNext.disabled = offset >= maxOffset - 1
   }
 
   const pauseBriefly = () => {
@@ -132,29 +138,23 @@ if (stackMarquee && stackGroup) {
   }
 
   const stepMarquee = (ts) => {
-    const maxScroll = Math.max(0, stackMarquee.scrollWidth - stackMarquee.clientWidth)
-    if (!paused && !reducedMotion.matches && maxScroll > 2) {
+    const maxOffset = getMax()
+    if (!paused && !reducedMotion.matches && maxOffset > 2) {
       if (!lastTs) lastTs = ts
       const dt = Math.min(ts - lastTs, 64)
       lastTs = ts
       if (ts >= holdUntil) {
-        carry += (dt * 30) / 1000
-        if (carry >= 1) {
-          const px = Math.floor(carry)
-          carry -= px
-          const next = stackMarquee.scrollLeft + autoDir * px
-          if (next >= maxScroll) {
-            stackMarquee.scrollLeft = maxScroll
-            autoDir = -1
-            holdUntil = ts + 1800
-          } else if (next <= 0) {
-            stackMarquee.scrollLeft = 0
-            autoDir = 1
-            holdUntil = ts + 1800
-          } else {
-            stackMarquee.scrollLeft = next
-          }
-          syncArrows()
+        const next = offset + autoDir * ((dt * 30) / 1000)
+        if (next >= maxOffset) {
+          applyOffset(maxOffset, false)
+          autoDir = -1
+          holdUntil = ts + 1800
+        } else if (next <= 0) {
+          applyOffset(0, false)
+          autoDir = 1
+          holdUntil = ts + 1800
+        } else {
+          applyOffset(next, false)
         }
       }
     } else {
@@ -162,27 +162,38 @@ if (stackMarquee && stackGroup) {
     }
     requestAnimationFrame(stepMarquee)
   }
-  syncArrows()
+  applyOffset(0, false)
   requestAnimationFrame(stepMarquee)
 
   const nudge = (dir) => {
     pauseBriefly()
     autoDir = dir
-    const maxScroll = Math.max(0, stackMarquee.scrollWidth - stackMarquee.clientWidth)
     const card = stackGroup.querySelector('.tech-stack-card')
-    const step = (card?.offsetWidth || 320) + 16
-    const target = Math.max(0, Math.min(maxScroll, stackMarquee.scrollLeft + dir * step))
-    stackMarquee.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+    const step = (card?.offsetWidth || 260) + 16
+    applyOffset(offset + dir * step, !reducedMotion.matches)
   }
+
+  let touchStartX = 0
+  let touchStartOffset = 0
+  stackMarquee.addEventListener('touchstart', (e) => {
+    pauseBriefly()
+    touchStartX = e.touches[0].clientX
+    touchStartOffset = offset
+  }, { passive: true })
+  stackMarquee.addEventListener('touchmove', (e) => {
+    const dx = touchStartX - e.touches[0].clientX
+    applyOffset(touchStartOffset + dx, false)
+  }, { passive: true })
 
   stackPrev?.addEventListener('click', () => nudge(-1))
   stackNext?.addEventListener('click', () => nudge(1))
-  stackMarquee.addEventListener('pointerenter', () => { paused = true; clearTimeout(resumeTimer) })
-  stackMarquee.addEventListener('pointerleave', () => { paused = false })
-  stackMarquee.addEventListener('touchstart', pauseBriefly, { passive: true })
-  stackMarquee.addEventListener('wheel', pauseBriefly, { passive: true })
-  stackMarquee.addEventListener('scroll', syncArrows, { passive: true })
-  window.addEventListener('resize', syncArrows)
+  stackMarquee.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') { paused = true; clearTimeout(resumeTimer) }
+  })
+  stackMarquee.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') paused = false
+  })
+  window.addEventListener('resize', () => applyOffset(offset, false))
 }
 
 const custodianDetails = document.querySelector('.custodian-details')
