@@ -187,6 +187,13 @@ if (stackMarquee && stackTrack && stackGroup) {
 
   stackPrev?.addEventListener('click', () => nudge(-1))
   stackNext?.addEventListener('click', () => nudge(1))
+  for (const card of stackGroup.querySelectorAll('.tech-stack-card')) {
+    card.addEventListener('click', () => {
+      if (matchMedia('(hover: none)').matches) {
+        card.classList.toggle('is-expanded')
+      }
+    })
+  }
   stackMarquee.addEventListener('pointerenter', (e) => {
     if (e.pointerType === 'mouse') { paused = true; clearTimeout(resumeTimer) }
   })

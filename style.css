@@ -539,19 +539,59 @@ h1 em {
   border-radius: 1.05rem;
   background: radial-gradient(ellipse at top right, var(--card-glow), transparent 70%), var(--panel);
   box-shadow: 0 12px 26px #0003;
-  transition: transform .34s cubic-bezier(.22, 1, .36, 1), border-color .25s ease, box-shadow .34s ease;
+  transition: flex-basis .38s cubic-bezier(.22, 1, .36, 1), margin .38s cubic-bezier(.22, 1, .36, 1), transform .34s cubic-bezier(.22, 1, .36, 1), border-color .25s ease, box-shadow .34s ease;
+}
+
+.stack-extra {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-top: 0;
+  border-top: 1px solid transparent;
+  padding-top: 0;
+  transition: max-height .38s cubic-bezier(.22, 1, .36, 1), opacity .28s ease, margin-top .32s ease, padding-top .32s ease, border-color .28s ease;
+}
+
+.stack-extra p {
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.stack-extra strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tech-stack-card.is-expanded .stack-extra {
+  max-height: 180px;
+  opacity: 1;
+  margin-top: .85rem;
+  padding-top: .75rem;
+  border-top-color: rgba(164, 230, 197, .16);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tech-stack-marquee:has(.tech-stack-card:hover) .tech-stack-card:not(:hover) {
-    transform: scale(.94);
+    transform: scale(.93);
   }
 
   .tech-stack-marquee .tech-stack-card:hover {
-    transform: scale(1.045) translateY(-4px);
-    z-index: 2;
-    border-color: rgba(164, 230, 197, .52);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, .48);
+    flex-basis: clamp(410px, 44vw, 580px);
+    margin-inline: -.65rem;
+    transform: scale(1.03) translateY(-4px);
+    z-index: 3;
+    border-color: rgba(164, 230, 197, .55);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, .52);
+  }
+
+  .tech-stack-marquee .tech-stack-card:hover .stack-extra {
+    max-height: 180px;
+    opacity: 1;
+    margin-top: .85rem;
+    padding-top: .75rem;
+    border-top-color: rgba(164, 230, 197, .16);
   }
 }
 
