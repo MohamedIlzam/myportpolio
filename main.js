@@ -225,7 +225,7 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
   if (!card || !copy || !deep) continue
 
   btn.addEventListener('click', () => {
-    const desktop = !['caltrack', 'messaging', 'override'].includes(card.id) && window.innerWidth > 740 && !reducedMotion.matches
+    const desktop = window.innerWidth > 740 && !reducedMotion.matches
     const firstLeft = desktop ? copy.getBoundingClientRect().left : 0
     const nextDeep = !card.classList.contains('is-deep')
 

@@ -2048,15 +2048,6 @@ footer {
   :is(#custodian,#caltrack,#messaging,#override) .cust-metrics > div { padding: .6rem; }
 }
 
-/* CalTrack retains its mirrored project layout; deep dive switches without motion. */
-#caltrack .feature-deep, #caltrack .feature-art, #caltrack .feature-copy { transition: none !important; transform: none !important; }
-#caltrack:not(.is-deep) .feature-deep { visibility: hidden; }
-#caltrack.is-deep .feature-art { visibility: hidden; }
 #caltrack .cal-deep { background: radial-gradient(ellipse at 18% 18%, rgba(62,96,65,.42), rgba(16,24,21,.96) 75%); }
-
-/* DS Messaging and OVERRIDE use the same instant case-study switch as CalTrack. */
-:is(#messaging,#override) .feature-deep, :is(#messaging,#override) .feature-art, :is(#messaging,#override) .feature-copy { transition: none !important; transform: none !important; }
-:is(#messaging,#override):not(.is-deep) .feature-deep { visibility: hidden; }
-:is(#messaging,#override).is-deep .feature-art { visibility: hidden; }
 #messaging .messaging-deep { background: radial-gradient(ellipse at 18% 18%, rgba(48,78,83,.42), rgba(16,24,21,.96) 75%); }
 #override .override-deep { background: radial-gradient(ellipse at 18% 18%, rgba(65,70,92,.42), rgba(16,24,21,.96) 75%); }
