@@ -804,6 +804,7 @@ h1 em {
 }
 
 .feature {
+  position: relative;
   margin-bottom: 1rem;
   display: grid;
   grid-template-columns: 1fr 1.15fr;
@@ -815,11 +816,157 @@ h1 em {
 }
 
 .feature-copy {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 2;
   padding: clamp(1.3rem, 2.6vw, 2.15rem) clamp(1.45rem, 3.8vw, 3.2rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
+  background: var(--panel);
+}
+
+.feature-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.see-more-btn {
+  padding: .34rem .82rem;
+  border-radius: 999px;
+  border: 1px solid rgba(164, 230, 197, .34);
+  background: rgba(164, 230, 197, .09);
+  color: var(--accent);
+  font: .78rem/1.2 ui-monospace, monospace;
+  letter-spacing: .04em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.see-more-btn:hover {
+  border-color: var(--accent);
+  background: rgba(164, 230, 197, .18);
+  transform: translateY(-1px);
+}
+
+.feature-art {
+  grid-column: 2;
+  grid-row: 1;
+  transition: opacity .36s ease, transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.feature-deep {
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 1;
+  max-height: 490px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(164, 230, 197, .28) transparent;
+  padding: clamp(1.3rem, 2.4vw, 2rem) clamp(1.45rem, 3.2vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-right: 1px solid var(--line);
+  background: radial-gradient(ellipse at 18% 18%, rgba(53, 83, 68, .55), rgba(16, 24, 21, .94) 75%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-28px);
+  transition: opacity .38s ease, transform .44s cubic-bezier(.22, 1, .36, 1);
+}
+
+.feature-deep::-webkit-scrollbar {
+  width: 5px;
+}
+
+.feature-deep::-webkit-scrollbar-thumb {
+  background: rgba(164, 230, 197, .28);
+  border-radius: 999px;
+}
+
+.feature-deep::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.feature-deep h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.05;
+  margin: .3rem 0 .85rem;
+}
+
+.deep-arch {
+  display: grid;
+  gap: .4rem;
+  margin-bottom: 1rem;
+  padding: .6rem;
+  border: 1px solid rgba(164, 230, 197, .24);
+  border-radius: .65rem;
+  background: rgba(13, 21, 18, .75);
+  text-decoration: none;
+  color: var(--accent);
+  font: .76rem/1.2 ui-monospace, monospace;
+  text-align: center;
+  transition: border-color .2s, transform .2s;
+}
+
+.deep-arch:hover {
+  border-color: var(--accent);
+}
+
+.deep-arch img {
+  width: 100%;
+  height: auto;
+  border-radius: .4rem;
+  object-fit: contain;
+}
+
+.deep-grid {
+  display: grid;
+  gap: .75rem;
+}
+
+.deep-item {
+  padding-left: .85rem;
+  border-left: 2px solid rgba(164, 230, 197, .38);
+}
+
+.deep-item strong {
+  display: block;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.deep-item p {
+  margin: .18rem 0 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.44;
+}
+
+.feature.is-deep .feature-art {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(36px) scale(.96);
+}
+
+.feature.is-deep .feature-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.feature.is-deep .feature-deep {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+  transition-delay: .12s;
 }
 
 .feature-scroll {
@@ -881,6 +1028,32 @@ h1 em {
 .reverse .feature-art {
   grid-column: 1;
   grid-row: 1;
+}
+
+.reverse .feature-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.reverse .feature-deep {
+  grid-column: 2;
+  grid-row: 1;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+  transform: translateX(28px);
+}
+
+.reverse.is-deep .feature-art {
+  transform: translateX(-36px) scale(.96);
+}
+
+.reverse.is-deep .feature-copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.reverse.is-deep .feature-deep {
+  transform: translateX(0);
 }
 
 .feature-art {
@@ -1723,6 +1896,29 @@ footer {
   .reverse .feature-art {
     grid-column: auto;
     grid-row: auto;
+  }
+
+  .feature-copy,
+  .feature-art,
+  .feature-deep,
+  .feature.is-deep .feature-copy,
+  .reverse .feature-copy,
+  .reverse .feature-deep,
+  .reverse.is-deep .feature-copy {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .feature:not(.is-deep) .feature-deep,
+  .feature.is-deep .feature-art {
+    display: none;
+  }
+
+  .feature-deep {
+    max-height: 420px;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    transform: none;
   }
 
   .section-head,

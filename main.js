@@ -217,6 +217,38 @@ if (stackMarquee && stackTrack && stackGroup) {
   window.addEventListener('resize', () => applyOffset(offset, false))
 }
 
+for (const btn of document.querySelectorAll('.see-more-btn')) {
+  const card = btn.closest('.feature')
+  const copy = card?.querySelector('.feature-copy')
+  const deep = card?.querySelector('.feature-deep')
+  const video = card?.querySelector('video')
+  if (!card || !copy || !deep) continue
+
+  btn.addEventListener('click', () => {
+    const desktop = window.innerWidth > 740 && !reducedMotion.matches
+    const firstLeft = desktop ? copy.getBoundingClientRect().left : 0
+    const nextDeep = !card.classList.contains('is-deep')
+
+    card.classList.toggle('is-deep', nextDeep)
+    btn.setAttribute('aria-expanded', String(nextDeep))
+    deep.setAttribute('aria-hidden', String(!nextDeep))
+    btn.innerHTML = nextDeep
+      ? '<span aria-hidden="true">←</span> Back'
+      : 'See more <span aria-hidden="true">→</span>'
+
+    if (nextDeep && video && !video.paused) video.pause()
+
+    if (desktop) {
+      const dx = firstLeft - copy.getBoundingClientRect().left
+      copy.style.transition = 'none'
+      copy.style.transform = `translateX(${dx}px)`
+      copy.getBoundingClientRect()
+      copy.style.transition = 'transform .48s cubic-bezier(.22, 1, .36, 1)'
+      copy.style.transform = 'translateX(0)'
+    }
+  })
+}
+
 const custodianDetails = document.querySelector('.custodian-details')
 const custodianCopy = custodianDetails.closest('.custodian-copy')
 const custodianSummary = custodianDetails.querySelector('summary')

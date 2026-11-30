@@ -164,7 +164,10 @@
             <article class="feature reveal" id="custodian">
                 <div class="feature-copy">
                     <p class="eyebrow">DISTRIBUTED SYSTEMS</p>
-                    <h3>Custodian</h3>
+                    <div class="feature-head">
+                        <h3>Custodian</h3>
+                        <button type="button" class="see-more-btn" aria-expanded="false">See more <span aria-hidden="true">→</span></button>
+                    </div>
                     <div class="feature-scroll">
                         <p>A distributed client lifecycle platform with tenant-scoped approvals and tamper-evident audit
                             trails across 4 microservices and 4 isolated MySQL databases.</p>
@@ -204,19 +207,35 @@
                                     loading="lazy"><span>Open architecture diagram</span></a>
                             <video controls muted playsinline hidden aria-label="Custodian platform demo"></video>
                         </div>
-                        <div class="arch-layer">
-                            <a class="arch-link" href="media/custodian-architecture.webp" target="_blank"
-                                rel="noopener"><img src="media/custodian-architecture.webp"
-                                    alt="Custodian architecture diagram showing the platform’s services and infrastructure"
-                                    loading="lazy"><span>Open full diagram</span></a>
-                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
-                                    <code>media/custodian-architecture.webp</code> to display</small></div>
+                    </div>
+                </div>
+                <div class="feature-deep" aria-hidden="true">
+                    <p class="eyebrow">ARCHITECTURE &amp; DEPTH</p>
+                    <h4>Under the hood.</h4>
+                    <a class="deep-arch" href="media/custodian-architecture.webp" target="_blank" rel="noopener">
+                        <img src="media/custodian-architecture.webp"
+                            alt="Custodian architecture diagram showing the platform’s services and infrastructure"
+                            loading="lazy">
+                        <span>Open full architecture diagram ↗</span>
+                    </a>
+                    <div class="deep-grid">
+                        <div class="deep-item">
+                            <strong>4-Service Isolation (.NET 9)</strong>
+                            <p>Independent Identity, Workflow, Documents, and Audit services backed by 4 isolated MySQL 8.0 databases, OpenAPI/Scalar docs, and Azure Blob Storage.</p>
+                        </div>
+                        <div class="deep-item">
+                            <strong>Tamper-Evident Audit Chain</strong>
+                            <p>Proof-of-Delivery PDF reporting with SHA-256 hash-chain verification across tenant-scoped approval and archive transitions.</p>
+                        </div>
+                        <div class="deep-item">
+                            <strong>Event-Driven Messaging</strong>
+                            <p>Apache Kafka 7.7 (KRaft) locally and Azure Event Hubs in cloud via runtime-configurable auth—zero broker lock-in.</p>
+                        </div>
+                        <div class="deep-item">
+                            <strong>13 CI/CD Workflows &amp; E2E QA</strong>
+                            <p>11-test Selenium WebDriver regression suite (auth, RBAC, documents, approvals, audit integrity), load/mutation tests, and QA/staging/prod pipelines.</p>
                         </div>
                     </div>
-                    <div class="mode-pill" data-active="demo" role="tablist" aria-label="Custodian view mode"><span
-                            class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab"
-                            aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab"
-                            aria-selected="false" data-mode="arch">Architecture</button></div>
                 </div>
             </article>
             <article class="feature reverse reveal" id="caltrack">
