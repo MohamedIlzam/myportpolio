@@ -168,9 +168,11 @@ if (stackMarquee && stackGroup) {
   const nudge = (dir) => {
     pauseBriefly()
     autoDir = dir
+    const maxScroll = Math.max(0, stackMarquee.scrollWidth - stackMarquee.clientWidth)
     const card = stackGroup.querySelector('.tech-stack-card')
     const step = (card?.offsetWidth || 320) + 16
-    stackMarquee.scrollBy({ left: dir * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
+    const target = Math.max(0, Math.min(maxScroll, stackMarquee.scrollLeft + dir * step))
+    stackMarquee.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' })
   }
 
   stackPrev?.addEventListener('click', () => nudge(-1))
