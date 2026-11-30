@@ -33,7 +33,7 @@ const videoVisibility = new IntersectionObserver((entries) => {
     const video = entry.target
     const stage = video.closest('.media-stage')
     const showingArch = stage?.classList.contains('show-arch')
-    if (entry.isIntersecting && !showingArch && !video.closest('#caltrack.is-deep')) {
+    if (entry.isIntersecting && !showingArch && !video.closest('.feature.is-deep')) {
       if (!reducedMotion.matches) video.play().catch(() => {})
     } else if (!video.paused) {
       video.pause()
@@ -225,14 +225,14 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
   if (!card || !copy || !deep) continue
 
   btn.addEventListener('click', () => {
-    const desktop = card.id !== 'caltrack' && window.innerWidth > 740 && !reducedMotion.matches
+    const desktop = !['caltrack', 'messaging', 'override'].includes(card.id) && window.innerWidth > 740 && !reducedMotion.matches
     const firstLeft = desktop ? copy.getBoundingClientRect().left : 0
     const nextDeep = !card.classList.contains('is-deep')
 
     card.classList.toggle('is-deep', nextDeep)
     btn.setAttribute('aria-expanded', String(nextDeep))
     deep.setAttribute('aria-hidden', String(!nextDeep))
-    if (card.id === 'custodian' || card.id === 'caltrack') {
+    if (['custodian', 'caltrack', 'messaging', 'override'].includes(card.id)) {
       deep.inert = !nextDeep
       const art = card.querySelector('.feature-art')
       if (art) { art.inert = nextDeep; art.setAttribute('aria-hidden', String(nextDeep)) }
@@ -240,7 +240,7 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
     }
     btn.innerHTML = nextDeep
       ? '<span aria-hidden="true">←</span> Back'
-      : (card.id === 'custodian' || card.id === 'caltrack' ? 'Technical deep dive' : 'See more') + ' <span aria-hidden="true">→</span>'
+      : (['custodian', 'caltrack', 'messaging', 'override'].includes(card.id) ? 'Technical deep dive' : 'See more') + ' <span aria-hidden="true">→</span>'
 
     if (nextDeep && video && !video.paused) video.pause()
 
@@ -256,7 +256,7 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
 }
 
 
-for (const custodianPanel of document.querySelectorAll('#custodian-deep, #caltrack-deep')) {
+for (const custodianPanel of document.querySelectorAll('#custodian-deep, #caltrack-deep, #messaging-deep, #override-deep')) {
   for (const jump of custodianPanel.querySelectorAll('.cust-jump a')) {
     jump.addEventListener('click', event => {
       const target = document.getElementById(jump.getAttribute('href').slice(1))
