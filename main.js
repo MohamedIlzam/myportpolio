@@ -232,9 +232,15 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
     card.classList.toggle('is-deep', nextDeep)
     btn.setAttribute('aria-expanded', String(nextDeep))
     deep.setAttribute('aria-hidden', String(!nextDeep))
+    if (card.id === 'custodian') {
+      deep.inert = !nextDeep
+      const art = card.querySelector('.feature-art')
+      if (art) { art.inert = nextDeep; art.setAttribute('aria-hidden', String(nextDeep)) }
+      if (nextDeep) deep.scrollTop = 0
+    }
     btn.innerHTML = nextDeep
       ? '<span aria-hidden="true">←</span> Back'
-      : 'See more <span aria-hidden="true">→</span>'
+      : (card.id === 'custodian' ? 'Technical deep dive' : 'See more') + ' <span aria-hidden="true">→</span>'
 
     if (nextDeep && video && !video.paused) video.pause()
 
@@ -249,28 +255,16 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
   })
 }
 
-const custodianDetails = document.querySelector('.custodian-details')
-const custodianCopy = custodianDetails.closest('.custodian-copy')
-const custodianSummary = custodianDetails.querySelector('summary')
-const custodianHeading = custodianDetails.querySelector('h4')
-const custodianBack = custodianDetails.querySelector('.custodian-back')
-const custodianDesktop = matchMedia('(min-width: 56rem)')
 
-custodianDetails.addEventListener('toggle', () => {
-  if (!custodianDetails.open || !custodianDesktop.matches) return
-
-  const panelTop = custodianCopy.getBoundingClientRect().top
-  const headingTop = custodianHeading.getBoundingClientRect().top
-  custodianHeading.focus({ preventScroll: true })
-  custodianCopy.scrollTo({
-    top: custodianCopy.scrollTop + headingTop - panelTop - 24,
-    behavior: reducedMotion.matches ? 'instant' : 'smooth'
-  })
-})
-
-custodianBack.addEventListener('click', () => {
-  custodianDetails.open = false
-  if (custodianDesktop.matches) custodianCopy.scrollTop = 0
-  custodianSummary.focus({ preventScroll: custodianDesktop.matches })
-})
-custodianBack.hidden = false
+const custodianPanel = document.getElementById('custodian-deep')
+if (custodianPanel) {
+  for (const jump of custodianPanel.querySelectorAll('.cust-jump a')) {
+    jump.addEventListener('click', event => {
+      const target = document.getElementById(jump.getAttribute('href').slice(1))
+      if (!target || !custodianPanel.contains(target)) return
+      event.preventDefault()
+      const offset = target.getBoundingClientRect().top - custodianPanel.getBoundingClientRect().top
+      custodianPanel.scrollTo({ top: custodianPanel.scrollTop + offset - 12, behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+    })
+  }
+}
