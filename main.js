@@ -188,6 +188,20 @@ if (stackMarquee && stackTrack && stackGroup) {
   stackPrev?.addEventListener('click', () => nudge(-1))
   stackNext?.addEventListener('click', () => nudge(1))
   for (const card of stackGroup.querySelectorAll('.tech-stack-card')) {
+    card.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return
+      const viewW = stackMarquee.clientWidth
+      const expandedW = Math.min(560, Math.max(410, window.innerWidth * 0.44))
+      const pad = 28
+      const cardLeft = card.offsetLeft
+      const visibleLeft = cardLeft - offset
+      const projectedRight = visibleLeft + expandedW
+      if (visibleLeft < pad) {
+        applyOffset(cardLeft - pad, true)
+      } else if (projectedRight > viewW - pad) {
+        applyOffset(cardLeft + expandedW - viewW + pad, true)
+      }
+    })
     card.addEventListener('click', () => {
       if (matchMedia('(hover: none)').matches) {
         card.classList.toggle('is-expanded')
