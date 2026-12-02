@@ -15,10 +15,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font: 1rem/1.65 system-ui, sans-serif;
@@ -452,6 +454,8 @@ h1 em {
 .tech-stack {
   padding: 1.35rem 0 1.15rem;
   border-top: 1px solid var(--line);
+  min-width: 0;
+  overflow-x: clip;
 }
 
 .tech-stack h2 {
@@ -461,6 +465,9 @@ h1 em {
 .tech-stack-shell {
   position: relative;
   margin-top: .95rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .stack-arrow {
@@ -1936,10 +1943,12 @@ footer {
   }
 
   .tech-stack-marquee {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
-    overflow-y: visible;
+    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
+    overscroll-behavior-x: none;
     scrollbar-width: none;
     -webkit-mask-image: none;
     mask-image: none;
