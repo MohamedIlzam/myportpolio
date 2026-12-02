@@ -399,7 +399,8 @@
                             aria-expanded="false" aria-controls="kodikara-details" hidden>
                             <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
                         </button>
-                        <div class="more-project-details kodikara-deep" id="kodikara-details" hidden>
+                        <div class="more-project-details kodikara-deep" id="kodikara-details"
+                            role="region" aria-label="Kodikara technical deep dive" tabindex="0" hidden>
                             <nav class="kodikara-jump" aria-label="Kodikara project sections">
                                 <a href="#kodikara-overview">Overview</a>
                                 <a href="#kodikara-architecture">Architecture</a>
@@ -407,7 +408,7 @@
                                 <a href="#kodikara-verification">Testing &amp; deployment</a>
                             </nav>
 
-                            <section id="kodikara-overview" aria-labelledby="kodikara-overview-title">
+                            <section id="kodikara-overview" tabindex="-1" aria-labelledby="kodikara-overview-title">
                                 <h4 id="kodikara-overview-title">What I built</h4>
                                 <p>I built Spring Boot REST modules for products, shops, vehicles, and drivers. I also
                                     worked on account approval and email-based password recovery, Cypress coverage,
@@ -418,7 +419,7 @@
                                 </ul>
                             </section>
 
-                            <section id="kodikara-architecture" aria-labelledby="kodikara-architecture-title">
+                            <section id="kodikara-architecture" tabindex="-1" aria-labelledby="kodikara-architecture-title">
                                 <h4 id="kodikara-architecture-title">System architecture</h4>
                                 <figure class="kodikara-diagram">
                                     <a href="media/kodikara-architecture.svg" target="_blank" rel="noopener"
@@ -432,7 +433,7 @@
                                 </figure>
                             </section>
 
-                            <section id="kodikara-workflows" aria-labelledby="kodikara-workflows-title">
+                            <section id="kodikara-workflows" tabindex="-1" aria-labelledby="kodikara-workflows-title">
                                 <h4 id="kodikara-workflows-title">How the bakery uses it</h4>
                                 <ul class="kodikara-points">
                                     <li><strong>Inventory and master data:</strong> Owners maintain products, prices,
@@ -447,7 +448,7 @@
                                     drivers on different runs.</p>
                             </section>
 
-                            <section id="kodikara-verification" aria-labelledby="kodikara-verification-title">
+                            <section id="kodikara-verification" tabindex="-1" aria-labelledby="kodikara-verification-title">
                                 <h4 id="kodikara-verification-title">Testing &amp; deployment</h4>
                                 <ul class="kodikara-points">
                                     <li><strong>Browser tests:</strong> I added Cypress scenarios for management forms

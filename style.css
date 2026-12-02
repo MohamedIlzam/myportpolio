@@ -1800,18 +1800,53 @@ h1 em {
   }
 }
 
+.more-projects-grid.has-selection #kodikara.is-selected {
+  display: flex;
+  flex-direction: column;
+  block-size: clamp(24rem, calc(31rem - 8vw), 27.5rem);
+}
+
 .more-project-details.kodikara-deep {
+  flex: 1;
+  min-height: 0;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #718a7c transparent;
+  padding: 0 .7rem .65rem 0;
 }
-.kodikara-deep section {
-  scroll-margin-top: 9.5rem;
+
+.kodikara-deep:focus-visible {
+  outline-offset: -2px;
 }
+
 .kodikara-jump {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   gap: .4rem .5rem;
+  padding: .65rem .2rem .5rem;
+  background: var(--panel);
 }
+
+@media (max-width: 740px) {
+  .more-projects-grid.has-selection #kodikara.is-selected {
+    block-size: 36rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .more-projects-grid.has-selection #kodikara.is-selected {
+    block-size: 39.75rem;
+  }
+}
+
 .kodikara-jump a {
   margin: 0;
   padding: .26rem .68rem;
