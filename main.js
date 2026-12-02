@@ -279,3 +279,41 @@ for (const custodianPanel of document.querySelectorAll('#custodian-deep, #caltra
     })
   }
 }
+
+const moreProjects = document.querySelector('#more-projects')
+if (moreProjects) {
+  const grid = moreProjects.querySelector('.more-projects-grid')
+  const reset = moreProjects.querySelector('.more-projects-reset')
+  const cards = [...grid.querySelectorAll('.more-project')].map(element => ({
+    element,
+    title: element.querySelector('h3'),
+    button: element.querySelector('.more-project-open'),
+    details: element.querySelector('.more-project-details')
+  }))
+  let selected = null
+
+  function select(next) {
+    const previous = selected
+    selected = next
+    grid.classList.toggle('has-selection', !!next)
+    reset.hidden = !next
+
+    for (const card of cards) {
+      const active = card === next
+      card.element.classList.toggle('is-selected', active)
+      card.button.setAttribute('aria-expanded', String(active))
+      card.button.hidden = active
+      card.details.hidden = !active
+    }
+
+    const target = next ? next.title : previous?.button
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }
+
+  for (const card of cards) {
+    card.button.hidden = false
+    card.button.addEventListener('click', () => select(card))
+  }
+  reset.addEventListener('click', () => select(null))
+}

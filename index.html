@@ -385,38 +385,104 @@
 <section class="cust-section" id="ov-testing" aria-labelledby="ov-testing-title"><p class="cust-kicker">05 / TESTABILITY &amp; VERIFICATION</p><h5 id="ov-testing-title">Test the logic separately from the scene.</h5><p>I built standalone test rigs and Edit Mode tests to exercise the decision model and its integration. The merged Core Developer PR reports seven passing Warden Expectimax tests; a separate, still-open hearing/Seeker PR reports 32 passing Edit Mode tests in its verification notes.</p><ul class="cust-checks"><li>Expected utility, action validity and safe fallback</li><li>Observed player response probabilities and sequence checks</li><li>Vision range, FOV and obstruction scenarios</li><li>Hearing range, type filtering and obstruction behavior</li><li>Warden gameplay adapter and ARGUS integration</li><li>Asset orientation, material and collider validation</li></ul><div class="cust-links"><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Tests/Editor/WardenExpectimaxBrainTests.cs" target="_blank" rel="noopener noreferrer">Expectimax tests ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Tests/Editor/WardenGameplay/WardenGameplayAdapterTests.cs" target="_blank" rel="noopener noreferrer">Gameplay adapter tests ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Tests/Editor/Sensors/HearingSensorTests.cs" target="_blank" rel="noopener noreferrer">Hearing tests ↗</a></div><aside class="cust-callout"><strong>Verification scope</strong><p>PR #2 is merged; PR #4 is open. Hearing and gameplay work also have attributable commits on main. Reported test results are historical PR verification, not a fresh Unity test run.</p></aside></section>
 <section class="cust-section" id="ov-evidence" aria-labelledby="ov-evidence-title"><p class="cust-kicker">06 / IMPLEMENTATION EVIDENCE</p><h5 id="ov-evidence-title">Explore my AI and graphics work.</h5><div class="cust-evidence"><a href="https://github.com/Shajeeve567/OVERRIDE/pull/2" target="_blank" rel="noopener noreferrer"><strong>Core Developer implementation · PR #2 ↗</strong><span>Merged — assets, vision and Expectimax</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/pull/4" target="_blank" rel="noopener noreferrer"><strong>Seeker and hearing sensor · PR #4 ↗</strong><span>Open — do not interpret as merged</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/commit/ca2e56321ad10b95cb89e248efafc8ef19ea48c6" target="_blank" rel="noopener noreferrer"><strong>Warden gameplay integration ↗</strong><span>Authored commit — controller, cover and integration tests</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/commits/main/?author=MohamedIlzam" target="_blank" rel="noopener noreferrer"><strong>My authored commits ↗</strong><span>AI, assets, gameplay and testing</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/tree/main/Assets/Scripts/AI/Warden" target="_blank" rel="noopener noreferrer"><strong>Warden AI source ↗</strong><span>Pure C# decision and probability model</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/tree/main/ArtSource" target="_blank" rel="noopener noreferrer"><strong>3D asset source ↗</strong><span>Blender models and related files</span></a></div></section></div>
             </article>
-            <div class="section-head secondary">
-                <h2>More projects<span>.</span></h2>
-            </div>
-            <div class="cards reveal">
-                <article class="tech-stack-anchor" id="kodikara">
-                    <p class="eyebrow">SPRING BOOT · REACT</p>
-                    <h3>Kodikara Bake House</h3>
-                    <p>Bakery operations platform. I built management APIs and interfaces, added Cypress coverage, and
-                        deployed the Dockerized backend.</p><a
-                        href="https://github.com/MohamedIlzam/Bakery-Management-System-Project">GitHub</a> <a
-                        href="https://bakery-management-system-project.vercel.app">Live demo</a>
-                </article>
-                <article class="tech-stack-anchor" id="brandforge">
-                    <p class="eyebrow">REACT · TYPESCRIPT</p>
-                    <h3>BrandForge 2.0</h3>
-                    <p>A brand strategy workspace with a resizable split pane, conversational tools, and a live concept
-                        canvas.</p><a href="https://github.com/MohamedIlzam/BrandForge-app">GitHub</a> <a
-                        href="https://brand-forge-app.vercel.app">Live demo</a>
-                </article>
-                <article>
-                    <p class="eyebrow">JAVA · SPRING DATA JPA</p>
-                    <h3>SkillShare</h3>
-                    <p>A peer-to-peer skill exchange. I built the multi-criteria search with composable JPA
-                        Specifications.</p><a href="https://github.com/MohamedIlzam/Skill-Share-personal">GitHub</a>
-                </article>
-                <article class="tech-stack-anchor" id="tasklang">
-                    <p class="eyebrow">C · LEX/YACC</p>
-                    <h3>TaskLang++</h3>
-                    <p>A domain-specific language for describing task schedules and automation pipelines.</p><a
-                        href="https://github.com/MohamedIlzam/TaskLang-Assignment">GitHub</a>
-                </article>
-            </div>
+            <section id="more-projects" aria-labelledby="more-projects-title">
+                <div class="section-head secondary">
+                    <h2 id="more-projects-title">More projects<span>.</span></h2>
+                    <button class="button more-projects-reset" type="button" hidden>Back to all projects</button>
+                </div>
+                <div class="cards more-projects-grid reveal">
+                    <article class="tech-stack-anchor more-project" id="kodikara">
+                        <p class="eyebrow">SPRING BOOT · REACT</p>
+                        <h3 tabindex="-1">Kodikara Bake House</h3>
+                        <p class="more-project-intro">A bakery operations platform for managing products, shops, vehicles, and drivers.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for Kodikara Bake House"
+                            aria-expanded="false" aria-controls="kodikara-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details" id="kodikara-details" hidden>
+                            <div>
+                                <h4>What I built</h4>
+                                <p>I built Spring Boot REST modules for everyday operations and redesigned driver–vehicle assignments so they could be recorded per delivery.</p>
+                            </div>
+                            <div>
+                                <h4>How it works</h4>
+                                <p>The React interface connects to a Java backend with Spring Security, Spring Data JPA, and MySQL. I added Cypress coverage and packaged the backend for deployment with Docker.</p>
+                            </div>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project">GitHub</a>
+                            <a href="https://bakery-management-system-project.vercel.app">Live demo</a>
+                        </div>
+                    </article>
+                    <article class="tech-stack-anchor more-project" id="brandforge">
+                        <p class="eyebrow">REACT · TYPESCRIPT</p>
+                        <h3 tabindex="-1">BrandForge 2.0</h3>
+                        <p class="more-project-intro">A brand strategy workspace with conversational controls and a live concept canvas.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for BrandForge 2.0"
+                            aria-expanded="false" aria-controls="brandforge-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details" id="brandforge-details" hidden>
+                            <div>
+                                <h4>What I built</h4>
+                                <p>I built the draggable split pane so users can give more space to the conversation or the visual canvas as they work.</p>
+                            </div>
+                            <div>
+                                <h4>How it works</h4>
+                                <p>React Context shares state across the panes. Typed React components, reusable CSS tokens, and responsive layouts carry the interaction across screen sizes.</p>
+                            </div>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/BrandForge-app">GitHub</a>
+                            <a href="https://brand-forge-app.vercel.app">Live demo</a>
+                        </div>
+                    </article>
+                    <article class="tech-stack-anchor more-project" id="skillshare">
+                        <p class="eyebrow">JAVA · SPRING DATA JPA</p>
+                        <h3 tabindex="-1">SkillShare</h3>
+                        <p class="more-project-intro">A peer-to-peer platform for finding and exchanging skills.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for SkillShare"
+                            aria-expanded="false" aria-controls="skillshare-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details" id="skillshare-details" hidden>
+                            <div>
+                                <h4>What I built</h4>
+                                <p>I built multi-criteria search with composable Spring Data JPA Specifications and contributed responsive and admin interface improvements.</p>
+                            </div>
+                            <div>
+                                <h4>How it works</h4>
+                                <p>The search composes filters as database predicates. I also worked on Cypress flows with controlled test data, cookie isolation, and different viewport sizes.</p>
+                            </div>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/Skill-Share-personal">GitHub</a>
+                        </div>
+                    </article>
+                    <article class="tech-stack-anchor more-project" id="tasklang">
+                        <p class="eyebrow">C · LEX/YACC</p>
+                        <h3 tabindex="-1">TaskLang++</h3>
+                        <p class="more-project-intro">A small coursework language for describing task schedules and automation pipelines.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for TaskLang++"
+                            aria-expanded="false" aria-controls="tasklang-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details" id="tasklang-details" hidden>
+                            <div>
+                                <h4>What I built</h4>
+                                <p>I designed the language syntax and implemented tokenization, parsing, data structures, and validation in C.</p>
+                            </div>
+                            <div>
+                                <h4>How it works</h4>
+                                <p>Flex and Bison turn text into a parsed structure. The test runner checks both valid and invalid programs through Make and Bash.</p>
+                            </div>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/TaskLang-Assignment">GitHub</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
             <details class="experiments">
                 <summary>Experiments</summary>
                 <ul>
