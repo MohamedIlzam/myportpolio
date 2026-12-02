@@ -399,15 +399,70 @@
                             aria-expanded="false" aria-controls="kodikara-details" hidden>
                             <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
                         </button>
-                        <div class="more-project-details" id="kodikara-details" hidden>
-                            <div>
-                                <h4>What I built</h4>
-                                <p>I built Spring Boot REST modules for everyday operations and redesigned driver–vehicle assignments so they could be recorded per delivery.</p>
-                            </div>
-                            <div>
-                                <h4>How it works</h4>
-                                <p>The React interface connects to a Java backend with Spring Security, Spring Data JPA, and MySQL. I added Cypress coverage and packaged the backend for deployment with Docker.</p>
-                            </div>
+                        <div class="more-project-details kodikara-deep" id="kodikara-details" hidden>
+                            <nav class="kodikara-jump" aria-label="Kodikara project sections">
+                                <a href="#kodikara-overview">Overview</a>
+                                <a href="#kodikara-architecture">Architecture</a>
+                                <a href="#kodikara-workflows">Workflows</a>
+                                <a href="#kodikara-verification">Testing &amp; deployment</a>
+                            </nav>
+
+                            <section id="kodikara-overview" aria-labelledby="kodikara-overview-title">
+                                <h4 id="kodikara-overview-title">What I built</h4>
+                                <p>I built Spring Boot REST modules for products, shops, vehicles, and drivers. I also
+                                    worked on account approval and email-based password recovery, Cypress coverage,
+                                    and deployment of the Dockerized backend.</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>Java 17</li><li>Spring Boot 3.5</li><li>Spring Security</li><li>React</li>
+                                    <li>TypeScript</li><li>MySQL</li><li>Docker</li><li>Cypress</li>
+                                </ul>
+                            </section>
+
+                            <section id="kodikara-architecture" aria-labelledby="kodikara-architecture-title">
+                                <h4 id="kodikara-architecture-title">System architecture</h4>
+                                <figure class="kodikara-diagram">
+                                    <a href="media/kodikara-architecture.svg" target="_blank" rel="noopener"
+                                        aria-label="Open the full Kodikara architecture diagram in a new tab">
+                                        <img src="media/kodikara-architecture.svg" width="1000" height="350" loading="lazy"
+                                            alt="React browser interface → Vercel API rewrite → Dockerized Spring Boot on Render → MySQL.">
+                                    </a>
+                                    <figcaption>Vercel forwards <code>/api</code> requests to Render. Spring Boot
+                                        handles sessions and business logic, then uses Spring Data JPA and Hibernate to
+                                        persist records in MySQL.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="kodikara-workflows" aria-labelledby="kodikara-workflows-title">
+                                <h4 id="kodikara-workflows-title">How the bakery uses it</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Inventory and master data:</strong> Owners maintain products, prices,
+                                        stock, customer shops, drivers, and vehicles.</li>
+                                    <li><strong>Daily distribution:</strong> Sales staff record shop and fair deliveries,
+                                        quantities sent and returned, payments, and outstanding balances.</li>
+                                    <li><strong>Reporting:</strong> Owners can review distribution activity, sales,
+                                        expenses, and profit reports.</li>
+                                </ul>
+                                <p class="kodikara-decision"><strong>Design decision:</strong> I moved driver–vehicle
+                                    assignments to the delivery record so the same vehicle could be used by different
+                                    drivers on different runs.</p>
+                            </section>
+
+                            <section id="kodikara-verification" aria-labelledby="kodikara-verification-title">
+                                <h4 id="kodikara-verification-title">Testing &amp; deployment</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Browser tests:</strong> I added Cypress scenarios for management forms
+                                        and delivery workflows. These use mocked API responses to verify browser
+                                        behavior.</li>
+                                    <li><strong>Cloud deployment:</strong> I containerized the backend for Render,
+                                        tuned JVM memory settings, and worked on health checks and API routing. The
+                                        React frontend deploys on Vercel.</li>
+                                </ul>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project/tree/main/frontend/cypress/e2e">Cypress tests</a>
+                                    <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project/blob/main/frontend/vercel.json">Vercel routing</a>
+                                    <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project/blob/main/backend/Dockerfile">Dockerfile</a>
+                                </div>
+                            </section>
                         </div>
                         <div class="more-project-links">
                             <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project">GitHub</a>

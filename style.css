@@ -1800,6 +1800,77 @@ h1 em {
   }
 }
 
+.more-project-details.kodikara-deep {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.kodikara-deep section {
+  scroll-margin-top: 9.5rem;
+}
+.kodikara-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .5rem;
+}
+.kodikara-jump a {
+  margin: 0;
+  padding: .26rem .68rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .8rem;
+  text-decoration: none;
+}
+.kodikara-jump a:hover {
+  border-color: var(--accent);
+}
+.kodikara-tags {
+  margin-top: .75rem;
+}
+.kodikara-diagram {
+  margin: .65rem 0 0;
+}
+.kodikara-diagram a {
+  display: block;
+  margin: 0;
+}
+.kodikara-diagram img {
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+}
+.kodikara-diagram figcaption {
+  margin-top: .55rem;
+  color: var(--muted);
+  font-size: .83rem;
+}
+.kodikara-points {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: .92rem;
+}
+.kodikara-points li + li {
+  margin-top: .4rem;
+}
+.kodikara-deep strong {
+  color: var(--text);
+}
+.kodikara-decision {
+  margin-top: .7rem;
+  padding: .65rem .85rem;
+  border-left: 2px solid var(--accent);
+  background: #a4e6c50a;
+}
+.kodikara-evidence a {
+  font-size: .85rem;
+}
+@media (min-width: 741px) {
+  .more-projects-grid.has-selection:has(#kodikara.is-selected) {
+    grid-template-rows: max-content max-content 1fr;
+    align-items: start;
+  }
+}
+
 .experiments {
   margin-top: 1rem;
   padding: 1rem;

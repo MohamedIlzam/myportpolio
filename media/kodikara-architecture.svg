@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350" role="img" aria-labelledby="title desc">
+  <title id="title">Kodikara Bake House deployment architecture</title>
+  <desc id="desc">The React browser interface calls the Vercel API rewrite. Vercel forwards requests to a Dockerized Spring Boot application on Render. The application's controllers, services, and repositories use Hibernate and Spring Data JPA to read and write MySQL.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#52746a"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; }
+      .heading { fill: #142b22; font-size: 31px; font-weight: 700; }
+      .subtitle { fill: #50625a; font-size: 16px; }
+      .label { fill: #2c5d4a; font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+      .node { fill: #142b22; font-size: 21px; font-weight: 700; }
+      .note { fill: #40574e; font-size: 16px; }
+      .flow { fill: none; stroke: #52746a; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1000" height="350" rx="25" fill="#fbfcfa"/>
+  <text class="heading" x="32" y="51">Kodikara Bake House</text>
+  <text class="subtitle" x="32" y="79">Deployment architecture · request path</text>
+  <g>
+    <rect x="32" y="112" width="192" height="151" rx="15" fill="#eef5f8" stroke="#b8cdd5"/>
+    <text class="label" x="48" y="142">01 · BROWSER</text>
+    <text class="node" x="48" y="174">React interface</text>
+    <text class="note" x="48" y="200">TypeScript · Vite</text>
+    <text class="note" x="48" y="225">Owner &amp; sales views</text>
+  </g>
+  <path class="flow" d="M224 187 H253"/>
+  <g>
+    <rect x="257" y="112" width="179" height="151" rx="15" fill="#edf3fc" stroke="#bdcade"/>
+    <text class="label" x="273" y="142">02 · VERCEL</text>
+    <text class="node" x="273" y="174">API rewrite</text>
+    <text class="note" x="273" y="200">/api/* forwards to</text>
+    <text class="note" x="273" y="225">the Render service</text>
+  </g>
+  <path class="flow" d="M436 187 H465"/>
+  <g>
+    <rect x="469" y="106" width="290" height="163" rx="15" fill="#e8f4ed" stroke="#96bcaa"/>
+    <text class="label" x="487" y="137">03 · RENDER / DOCKER</text>
+    <text class="node" x="487" y="168">Spring Boot API</text>
+    <text class="note" x="487" y="195">Spring Security · sessions</text>
+    <text class="note" x="487" y="222">Controllers → Services → Repos</text>
+    <text class="note" x="487" y="246">Spring Data JPA / Hibernate</text>
+  </g>
+  <path class="flow" d="M759 187 H788"/>
+  <g>
+    <rect x="792" y="112" width="176" height="151" rx="15" fill="#fff5e3" stroke="#dfcba1"/>
+    <text class="label" x="808" y="142">04 · DATA STORE</text>
+    <text class="node" x="808" y="174">MySQL</text>
+    <text class="note" x="808" y="200">Products, deliveries,</text>
+    <text class="note" x="808" y="225">sales &amp; balances</text>
+  </g>
+  <path d="M32 294 H968" stroke="#d5e0d8"/>
+  <text class="subtitle" x="32" y="324">Cypress exercises the React workflows with mocked API responses.</text>
+</svg>
