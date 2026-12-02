@@ -1930,6 +1930,41 @@ footer {
   .desktop {
     display: none;
   }
+
+  .stack-arrow {
+    display: none;
+  }
+
+  .tech-stack-marquee {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-block: .6rem .9rem;
+  }
+
+  .tech-stack-track {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .tech-stack-group {
+    gap: .75rem;
+    padding-right: 0;
+  }
+
+  .tech-stack-card {
+    flex: 0 0 min(78vw, 290px);
+    min-height: 0;
+    transition: none;
+  }
+
+  .tech-stack-card::after {
+    display: none;
+  }
 }
 
 @media(max-width: 480px) {

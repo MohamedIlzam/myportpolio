@@ -113,6 +113,7 @@ const stackPrev = document.querySelector('.stack-prev')
 const stackNext = document.querySelector('.stack-next')
 
 if (stackMarquee && stackTrack && stackGroup) {
+  const mobileStack = matchMedia('(max-width: 740px), (hover: none) and (pointer: coarse)')
   let paused = false
   let resumeTimer = 0
   let holdUntil = 0
@@ -123,6 +124,10 @@ if (stackMarquee && stackTrack && stackGroup) {
   const getMax = () => Math.max(0, stackGroup.scrollWidth - stackMarquee.clientWidth)
 
   const applyOffset = (next, smooth = false) => {
+    if (mobileStack.matches) {
+      stackTrack.style.transform = ''
+      return
+    }
     const maxOffset = getMax()
     offset = Math.max(0, Math.min(maxOffset, next))
     stackTrack.classList.toggle('is-auto', !smooth)
@@ -138,24 +143,28 @@ if (stackMarquee && stackTrack && stackGroup) {
   }
 
   const stepMarquee = (ts) => {
-    const maxOffset = getMax()
-    if (!paused && !reducedMotion.matches && maxOffset > 2) {
-      if (!lastTs) lastTs = ts
-      const dt = Math.min(ts - lastTs, 64)
-      lastTs = ts
-      if (ts >= holdUntil) {
-        const next = offset + autoDir * ((dt * 30) / 1000)
-        if (next >= maxOffset) {
-          applyOffset(maxOffset, false)
-          autoDir = -1
-          holdUntil = ts + 1800
-        } else if (next <= 0) {
-          applyOffset(0, false)
-          autoDir = 1
-          holdUntil = ts + 1800
-        } else {
-          applyOffset(next, false)
+    if (!mobileStack.matches) {
+      const maxOffset = getMax()
+      if (!paused && !reducedMotion.matches && maxOffset > 2) {
+        if (!lastTs) lastTs = ts
+        const dt = Math.min(ts - lastTs, 64)
+        lastTs = ts
+        if (ts >= holdUntil) {
+          const next = offset + autoDir * ((dt * 30) / 1000)
+          if (next >= maxOffset) {
+            applyOffset(maxOffset, false)
+            autoDir = -1
+            holdUntil = ts + 1800
+          } else if (next <= 0) {
+            applyOffset(0, false)
+            autoDir = 1
+            holdUntil = ts + 1800
+          } else {
+            applyOffset(next, false)
+          }
         }
+      } else {
+        lastTs = 0
       }
     } else {
       lastTs = 0
@@ -166,6 +175,7 @@ if (stackMarquee && stackTrack && stackGroup) {
   requestAnimationFrame(stepMarquee)
 
   const nudge = (dir) => {
+    if (mobileStack.matches) return
     pauseBriefly()
     autoDir = dir
     const card = stackGroup.querySelector('.tech-stack-card')
@@ -176,11 +186,13 @@ if (stackMarquee && stackTrack && stackGroup) {
   let touchStartX = 0
   let touchStartOffset = 0
   stackMarquee.addEventListener('touchstart', (e) => {
+    if (mobileStack.matches) return
     pauseBriefly()
     touchStartX = e.touches[0].clientX
     touchStartOffset = offset
   }, { passive: true })
   stackMarquee.addEventListener('touchmove', (e) => {
+    if (mobileStack.matches) return
     const dx = touchStartX - e.touches[0].clientX
     applyOffset(touchStartOffset + dx, false)
   }, { passive: true })
