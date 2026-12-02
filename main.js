@@ -304,7 +304,10 @@ if (moreProjects) {
       card.button.setAttribute('aria-expanded', String(active))
       card.button.hidden = active
       card.details.hidden = !active
-      if (active) card.details.scrollTop = 0
+      if (active) {
+        card.element.scrollTop = 0
+        card.details.scrollTop = 0
+      }
     }
 
     const target = next ? next.title : previous?.button
@@ -319,20 +322,21 @@ if (moreProjects) {
   reset.addEventListener('click', () => select(null))
 }
 
-const kodikaraDetails = document.querySelector('#kodikara-details')
-const kodikaraNav = kodikaraDetails?.querySelector('.kodikara-jump')
-kodikaraNav?.addEventListener('click', event => {
-  const link = event.target.closest('a')
-  if (!link) return
+for (const projectCard of document.querySelectorAll('.more-project')) {
+  const nav = projectCard.querySelector('.kodikara-jump')
+  nav?.addEventListener('click', event => {
+    const link = event.target.closest('a')
+    if (!link) return
 
-  const target = document.getElementById(link.hash.slice(1))
-  if (!target || !kodikaraDetails.contains(target)) return
+    const target = document.getElementById(link.hash.slice(1))
+    if (!target || !projectCard.contains(target)) return
 
-  event.preventDefault()
-  const offset = target.getBoundingClientRect().top - kodikaraDetails.getBoundingClientRect().top
-  target.focus({ preventScroll: true })
-  kodikaraDetails.scrollTo({
-    top: kodikaraDetails.scrollTop + offset - kodikaraNav.offsetHeight - 8,
-    behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    event.preventDefault()
+    const offset = target.getBoundingClientRect().top - projectCard.getBoundingClientRect().top
+    target.focus({ preventScroll: true })
+    projectCard.scrollTo({
+      top: projectCard.scrollTop + offset - nav.offsetHeight - 8,
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    })
   })
-})
+}

@@ -1715,6 +1715,13 @@ h1 em {
   grid-area: 1 / 2 / span 3 / 3;
   border-color: #83ac99;
   background: radial-gradient(ellipse at top right, #243b30, transparent 75%), var(--panel);
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #718a7c transparent;
 }
 
 .more-project.is-selected h3 {
@@ -1800,23 +1807,20 @@ h1 em {
   }
 }
 
-.more-projects-grid.has-selection #kodikara.is-selected {
-  display: flex;
-  flex-direction: column;
-  block-size: clamp(24rem, calc(31rem - 8vw), 27.5rem);
-}
-
-.more-project-details.kodikara-deep {
-  flex: 1;
-  min-height: 0;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  overflow: auto;
+.more-projects-grid.has-selection :is(#kodikara, #brandforge, #skillshare, #tasklang).is-selected {
+  height: 0;
+  min-height: 100%;
+  overflow-y: auto;
   overscroll-behavior-y: contain;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: #718a7c transparent;
-  padding: 0 .7rem .65rem 0;
+}
+
+.more-project-details.kodikara-deep {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: .85rem 0 .45rem;
 }
 
 .kodikara-deep:focus-visible {
@@ -1825,7 +1829,7 @@ h1 em {
 
 .kodikara-jump {
   position: sticky;
-  top: 0;
+  top: -.5rem;
   z-index: 2;
   align-self: start;
   display: flex;
@@ -1836,14 +1840,18 @@ h1 em {
 }
 
 @media (max-width: 740px) {
-  .more-projects-grid.has-selection #kodikara.is-selected {
-    block-size: 36rem;
+  .more-projects-grid.has-selection .more-project.is-selected,
+  .more-projects-grid.has-selection :is(#kodikara, #brandforge, #skillshare, #tasklang).is-selected {
+    height: auto;
+    min-height: 0;
+    max-height: 36rem;
   }
 }
 
 @media (max-width: 360px) {
-  .more-projects-grid.has-selection #kodikara.is-selected {
-    block-size: 39.75rem;
+  .more-projects-grid.has-selection .more-project.is-selected,
+  .more-projects-grid.has-selection :is(#kodikara, #brandforge, #skillshare, #tasklang).is-selected {
+    max-height: 39.75rem;
   }
 }
 
@@ -1868,9 +1876,11 @@ h1 em {
   display: block;
   margin: 0;
 }
-.kodikara-diagram img {
+.kodikara-diagram img,
+.kodikara-diagram svg {
   width: 100%;
   height: auto;
+  display: block;
   border-radius: .75rem;
 }
 .kodikara-diagram figcaption {
@@ -1898,12 +1908,6 @@ h1 em {
 }
 .kodikara-evidence a {
   font-size: .85rem;
-}
-@media (min-width: 741px) {
-  .more-projects-grid.has-selection:has(#kodikara.is-selected) {
-    grid-template-rows: max-content max-content 1fr;
-    align-items: start;
-  }
 }
 
 .experiments {
@@ -2298,16 +2302,16 @@ footer {
 :is(#custodian,#caltrack,#messaging,#override) .cust-item-meta { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; color: var(--accent); font: .72rem/1.3 ui-monospace,monospace; }
 :is(#custodian,#caltrack,#messaging,#override) .cust-item-meta a { color: var(--accent); }
 :is(#custodian,#caltrack,#messaging,#override) .cust-deep .deep-arch { margin: 0; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure { margin: 0; padding: .6rem; border: 1px solid rgba(164,230,197,.21); border-radius: .55rem; background: #101a15; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure svg { width: 100%; height: auto; display: block; overflow: visible; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure figcaption { color: var(--muted); font-size: .72rem; line-height: 1.4; margin-top: .45rem; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node { fill: #20382b; stroke: #719e84; stroke-width: 1; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node.owned { fill: #315747; stroke: #a4e6c5; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node.blocked { fill: #412c29; stroke: #bd8275; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure .wire { fill: none; stroke: #80a891; stroke-width: 1.2; stroke-linecap: round; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure text { text-anchor: middle; font-family: system-ui,sans-serif; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node-title { font-size: 10px; font-weight: 600; fill: #e7efe7; }
-:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node-sub { font-size: 9px; fill: #c2d5c8; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure, .kodikara-diagram { margin: 0; padding: .6rem; border: 1px solid rgba(164,230,197,.21); border-radius: .55rem; background: #101a15; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure svg, .kodikara-diagram svg { width: 100%; height: auto; display: block; overflow: visible; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure figcaption, .kodikara-diagram figcaption { color: var(--muted); font-size: .72rem; line-height: 1.4; margin-top: .45rem; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node, .kodikara-diagram .node { fill: #20382b; stroke: #719e84; stroke-width: 1; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node.owned, .kodikara-diagram .node.owned { fill: #315747; stroke: #a4e6c5; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node.blocked, .kodikara-diagram .node.blocked { fill: #412c29; stroke: #bd8275; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure .wire, .kodikara-diagram .wire { fill: none; stroke: #80a891; stroke-width: 1.2; stroke-linecap: round; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure text, .kodikara-diagram text { text-anchor: middle; font-family: system-ui,sans-serif; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node-title, .kodikara-diagram .node-title { font-size: 10px; font-weight: 600; fill: #e7efe7; }
+:is(#custodian,#caltrack,#messaging,#override) .cust-figure .node-sub, .kodikara-diagram .node-sub { font-size: 9px; fill: #c2d5c8; }
 :is(#custodian,#caltrack,#messaging,#override) .cust-callout { padding: .75rem; background: rgba(164,230,197,.075); border: 1px solid rgba(164,230,197,.24); border-radius: .5rem; }
 :is(#custodian,#caltrack,#messaging,#override) .cust-callout strong { color: var(--accent); font-size: .82rem; }
 :is(#custodian,#caltrack,#messaging,#override) .cust-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }

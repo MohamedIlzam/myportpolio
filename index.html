@@ -478,15 +478,57 @@
                             aria-expanded="false" aria-controls="brandforge-details" hidden>
                             <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
                         </button>
-                        <div class="more-project-details" id="brandforge-details" hidden>
-                            <div>
-                                <h4>What I built</h4>
-                                <p>I built the draggable split pane so users can give more space to the conversation or the visual canvas as they work.</p>
-                            </div>
-                            <div>
-                                <h4>How it works</h4>
-                                <p>React Context shares state across the panes. Typed React components, reusable CSS tokens, and responsive layouts carry the interaction across screen sizes.</p>
-                            </div>
+                        <div class="more-project-details kodikara-deep" id="brandforge-details" hidden>
+                            <nav class="kodikara-jump" aria-label="BrandForge 2.0 case study sections">
+                                <a href="#bf-overview">Overview</a>
+                                <a href="#bf-architecture">Architecture</a>
+                                <a href="#bf-features">Workspace</a>
+                                <a href="#bf-delivery">Engineering &amp; live</a>
+                            </nav>
+
+                            <section id="bf-overview" tabindex="-1" aria-labelledby="bf-overview-title">
+                                <h4 id="bf-overview-title">What I built</h4>
+                                <p>I built BrandForge 2.0, a Swiss Functional-Modernist brand strategy workspace in TypeScript, React 18, and Vite 5 (44 commits and 2 merged PRs in BrandForge-app, following 6 commits in the v1 prototype).</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>TypeScript 5.2</li><li>React 18.2</li><li>Vite 5.1</li><li>Context API</li><li>CSS Design Tokens</li><li>Lucide React</li><li>Vercel</li>
+                                </ul>
+                            </section>
+
+                            <section id="bf-architecture" tabindex="-1" aria-labelledby="bf-architecture-title">
+                                <h4 id="bf-architecture-title">Workspace architecture</h4>
+                                <figure class="kodikara-diagram">
+                                    <svg viewBox="0 0 360 112" role="img" aria-labelledby="bf-arch-title bf-arch-desc">
+                                        <title id="bf-arch-title">BrandForge split-pane architecture</title>
+                                        <desc id="bf-arch-desc">BrandContext synchronizes the conversational chat space, draggable split-pane resizer, and live concept canvas.</desc>
+                                        <rect x="65" y="4" width="230" height="28" rx="5" class="node owned"/><text x="180" y="22" class="node-title">BrandContext (Global Kit &amp; Tone)</text>
+                                        <path d="M180 32V44H76V56 M180 44H284V56" class="wire"/>
+                                        <rect x="6" y="56" width="140" height="42" rx="5" class="node owned"/><text x="76" y="74" class="node-title">Live Concept Canvas</text><text x="76" y="88" class="node-sub">Slogans · Type · Logo</text>
+                                        <rect x="155" y="64" width="50" height="26" rx="5" class="node"/><text x="180" y="81" class="node-sub">Resizer</text>
+                                        <rect x="214" y="56" width="140" height="42" rx="5" class="node owned"/><text x="284" y="74" class="node-title">AI Chat Space</text><text x="284" y="88" class="node-sub">Presets · Tone pills</text>
+                                    </svg>
+                                    <figcaption>Single-source <code>BrandContext</code> state keeps brand kits, vision prompts, and active logo selections synchronized across both panes.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="bf-features" tabindex="-1" aria-labelledby="bf-features-title">
+                                <h4 id="bf-features-title">Interactive studio features</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>2-pane studio &amp; resizer:</strong> Built a draggable horizontal split-pane divider backed by a tested <code>calculateSplitPercentage</code> utility, adapting to stacked layouts on mobile.</li>
+                                    <li><strong>Conversational controls:</strong> Added quick vision preset chips (Artisanal Coffee, Eco Luxury, Tech SaaS, Minimalist Studio), real-time voice tone alignment pills, and interactive copy cards.</li>
+                                    <li><strong>Custom design system:</strong> Crafted high-contrast Swiss Modernist typography, grid tokens, and functional teal accents (<code>#14b89c</code>) without heavy component library overhead.</li>
+                                </ul>
+                                <p class="kodikara-decision"><strong>Engineering decision:</strong> Typed <code>ChatMessage</code>, <code>PresetPrompt</code>, and <code>ResizerState</code> interfaces cleanly separate workspace layout math from prompt/brand state.</p>
+                            </section>
+
+                            <section id="bf-delivery" tabindex="-1" aria-labelledby="bf-delivery-title">
+                                <h4 id="bf-delivery-title">Deployment &amp; evidence</h4>
+                                <p>Deployed as a production static SPA on Vercel with keyboard-shortcut workflows and full architecture documentation.</p>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://brand-forge-app.vercel.app" target="_blank" rel="noopener">Live demo</a>
+                                    <a href="https://github.com/MohamedIlzam/BrandForge-app/blob/main/README.md" target="_blank" rel="noopener">Architecture README</a>
+                                    <a href="https://github.com/MohamedIlzam/BrandForge" target="_blank" rel="noopener">v1 Prototype</a>
+                                </div>
+                            </section>
                         </div>
                         <div class="more-project-links">
                             <a href="https://github.com/MohamedIlzam/BrandForge-app">GitHub</a>
@@ -501,15 +543,55 @@
                             aria-expanded="false" aria-controls="skillshare-details" hidden>
                             <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
                         </button>
-                        <div class="more-project-details" id="skillshare-details" hidden>
-                            <div>
-                                <h4>What I built</h4>
-                                <p>I built multi-criteria search with composable Spring Data JPA Specifications and contributed responsive and admin interface improvements.</p>
-                            </div>
-                            <div>
-                                <h4>How it works</h4>
-                                <p>The search composes filters as database predicates. I also worked on Cypress flows with controlled test data, cookie isolation, and different viewport sizes.</p>
-                            </div>
+                        <div class="more-project-details kodikara-deep" id="skillshare-details" hidden>
+                            <nav class="kodikara-jump" aria-label="SkillShare case study sections">
+                                <a href="#ss-overview">Overview</a>
+                                <a href="#ss-architecture">Architecture</a>
+                                <a href="#ss-workflows">Contributions</a>
+                                <a href="#ss-testing">Testing &amp; QA</a>
+                            </nav>
+
+                            <section id="ss-overview" tabindex="-1" aria-labelledby="ss-overview-title">
+                                <h4 id="ss-overview-title">What I built</h4>
+                                <p>Across this peer-to-peer skill exchange platform (54 commits and 2 merged PRs in the team repo; 87 commits and 12 merged PRs in my fork), I built composable multi-criteria search, responsive mobile/admin UI fixes, and Cypress end-to-end test suites.</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>Spring Data JPA</li><li>Thymeleaf</li><li>MySQL</li><li>Docker</li><li>Cypress</li>
+                                </ul>
+                            </section>
+
+                            <section id="ss-architecture" tabindex="-1" aria-labelledby="ss-architecture-title">
+                                <h4 id="ss-architecture-title">System architecture</h4>
+                                <figure class="kodikara-diagram">
+                                    <svg viewBox="0 0 360 112" role="img" aria-labelledby="ss-arch-title ss-arch-desc">
+                                        <title id="ss-arch-title">SkillShare layered Spring Boot architecture</title>
+                                        <desc id="ss-arch-desc">Thymeleaf responsive UI connects through Spring MVC and Security to composable JPA Specifications and MySQL.</desc>
+                                        <rect x="4" y="34" width="96" height="44" rx="5" class="node owned"/><text x="52" y="53" class="node-title">Thymeleaf UI</text><text x="52" y="67" class="node-sub">Responsive + SW</text>
+                                        <path d="M100 56H122" class="wire"/>
+                                        <rect x="122" y="34" width="116" height="44" rx="5" class="node owned"/><text x="180" y="53" class="node-title">Spring Boot 17</text><text x="180" y="67" class="node-sub">MVC · Security · JPA</text>
+                                        <path d="M238 56H260" class="wire"/>
+                                        <rect x="260" y="34" width="96" height="44" rx="5" class="node owned"/><text x="308" y="53" class="node-title">MySQL</text><text x="308" y="67" class="node-sub">skillshare_db</text>
+                                    </svg>
+                                    <figcaption>Server-rendered Thymeleaf views backed by Spring Security, Hibernate/JPA Specifications, and containerized with a Dockerfile.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="ss-workflows" tabindex="-1" aria-labelledby="ss-workflows-title">
+                                <h4 id="ss-workflows-title">My contributions &amp; workflows</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Composable JPA search:</strong> Built multi-criteria skill filtering using Spring Data JPA Specifications rather than brittle raw SQL string concatenation.</li>
+                                    <li><strong>Responsive &amp; PWA fixes:</strong> Redesigned admin and request pages for mobile, cleaned up invalid Tailwind classes, fixed navbar/bottom-tabbar z-index overlays, and resolved Service Worker offline caching bugs.</li>
+                                    <li><strong>Exchange lifecycle:</strong> Supports offering/requesting skills, accept/reject workflows, direct user-to-user messaging, notifications, and mutual ratings.</li>
+                                </ul>
+                            </section>
+
+                            <section id="ss-testing" tabindex="-1" aria-labelledby="ss-testing-title">
+                                <h4 id="ss-testing-title">Cypress E2E stabilization</h4>
+                                <p class="kodikara-decision"><strong>QA discipline:</strong> Eliminated flaky hardcoded DB dependencies by seeding unique skill names per run, fixing cookie isolation in redirect specs, and testing Sprint 4 messaging at 1280×800 viewports.</p>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://github.com/aruns-ue25/Skill-Share" target="_blank" rel="noopener">Team repository</a>
+                                    <a href="https://github.com/MohamedIlzam/Skill-Share-personal" target="_blank" rel="noopener">Personal fork (87 commits)</a>
+                                </div>
+                            </section>
                         </div>
                         <div class="more-project-links">
                             <a href="https://github.com/MohamedIlzam/Skill-Share-personal">GitHub</a>
@@ -523,15 +605,57 @@
                             aria-expanded="false" aria-controls="tasklang-details" hidden>
                             <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
                         </button>
-                        <div class="more-project-details" id="tasklang-details" hidden>
-                            <div>
-                                <h4>What I built</h4>
-                                <p>I designed the language syntax and implemented tokenization, parsing, data structures, and validation in C.</p>
-                            </div>
-                            <div>
-                                <h4>How it works</h4>
-                                <p>Flex and Bison turn text into a parsed structure. The test runner checks both valid and invalid programs through Make and Bash.</p>
-                            </div>
+                        <div class="more-project-details kodikara-deep" id="tasklang-details" hidden>
+                            <nav class="kodikara-jump" aria-label="TaskLang++ case study sections">
+                                <a href="#tl-overview">Overview</a>
+                                <a href="#tl-pipeline">Pipeline</a>
+                                <a href="#tl-grammar">Language design</a>
+                                <a href="#tl-testing">Build &amp; tests</a>
+                            </nav>
+
+                            <section id="tl-overview" tabindex="-1" aria-labelledby="tl-overview-title">
+                                <h4 id="tl-overview-title">What I built</h4>
+                                <p>I designed and implemented TaskLang++, a Domain-Specific Language compiler (<code>tasklang</code>) for task scheduling and automation across 19 commits and 7 merged PRs for SE2052 Programming Paradigms.</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>C</li><li>Flex (Lex)</li><li>Bison (Yacc)</li><li>Makefile</li><li>Bash</li>
+                                </ul>
+                            </section>
+
+                            <section id="tl-pipeline" tabindex="-1" aria-labelledby="tl-pipeline-title">
+                                <h4 id="tl-pipeline-title">Compiler pipeline</h4>
+                                <figure class="kodikara-diagram">
+                                    <svg viewBox="0 0 360 112" role="img" aria-labelledby="tl-arch-title tl-arch-desc">
+                                        <title id="tl-arch-title">TaskLang++ compilation pipeline</title>
+                                        <desc id="tl-arch-desc">Source scripts pass through the Flex lexer and Bison parser into C scheduling structures and validation.</desc>
+                                        <rect x="4" y="34" width="76" height="44" rx="5" class="node"/><text x="42" y="53" class="node-title">DSL Script</text><text x="42" y="67" class="node-sub">.tl source</text>
+                                        <path d="M80 56H98" class="wire"/>
+                                        <rect x="98" y="34" width="76" height="44" rx="5" class="node owned"/><text x="136" y="53" class="node-title">Flex Lexer</text><text x="136" y="67" class="node-sub">lexer.l</text>
+                                        <path d="M174 56H192" class="wire"/>
+                                        <rect x="192" y="34" width="76" height="44" rx="5" class="node owned"/><text x="230" y="53" class="node-title">Bison Parser</text><text x="230" y="67" class="node-sub">parser.y</text>
+                                        <path d="M268 56H286" class="wire"/>
+                                        <rect x="286" y="34" width="70" height="44" rx="5" class="node owned"/><text x="321" y="53" class="node-title">C Binary</text><text x="321" y="67" class="node-sub">tasklang</text>
+                                    </svg>
+                                    <figcaption><code>bison -d -v</code> generates <code>parser.tab.c/h</code>; <code>flex</code> generates <code>lex.yy.c</code>; <code>gcc -Wall -g</code> links the <code>tasklang</code> binary.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="tl-grammar" tabindex="-1" aria-labelledby="tl-grammar-title">
+                                <h4 id="tl-grammar-title">Language &amp; grammar design</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Lexical &amp; grammar rules:</strong> Authored token rules in <code>src/lexer.l</code>, context-free grammar productions in <code>src/parser.y</code>, and shared C data structures in <code>src/tasklang.h</code>.</li>
+                                    <li><strong>Error handling:</strong> Built explicit validation and edge-case error reporting for malformed schedules, missing fields, and invalid task dependencies.</li>
+                                </ul>
+                            </section>
+
+                            <section id="tl-testing" tabindex="-1" aria-labelledby="tl-testing-title">
+                                <h4 id="tl-testing-title">Automated build &amp; test suite</h4>
+                                <p class="kodikara-decision"><strong>Phased delivery:</strong> Built across 8 PR-reviewed phases, including valid schedule suites (Phase 6), invalid edge-case suites (Phase 7), and an automated Bash runner invoked via <code>make test</code> (Phase 8).</p>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://github.com/MohamedIlzam/TaskLang-Assignment/blob/main/Makefile" target="_blank" rel="noopener">Makefile</a>
+                                    <a href="https://github.com/MohamedIlzam/TaskLang-Assignment/tree/main/src" target="_blank" rel="noopener">Lexer &amp; Parser src</a>
+                                    <a href="https://github.com/MohamedIlzam/TaskLang-Assignment/tree/main/tests" target="_blank" rel="noopener">Test suite</a>
+                                </div>
+                            </section>
                         </div>
                         <div class="more-project-links">
                             <a href="https://github.com/MohamedIlzam/TaskLang-Assignment">GitHub</a>
