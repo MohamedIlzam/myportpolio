@@ -48,7 +48,8 @@
                 <p class="eyebrow">ENGINEERING PORTFOLIO <span></span> SRI LANKA</p>
                 <h1 id="name">Mohamed<br><em>Ilzam.</em></h1>
                 <p class="intro">Computer science undergraduate building backend systems and applied AI.</p>
-                <div class="actions"><a class="button primary resume-cta" href="media/resume.pdf" download><svg
+                <div class="actions"><a class="button primary resume-cta" href="media/resume.pdf" target="_blank"
+                        rel="noopener"><svg
                             viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 3v12" />
@@ -67,6 +68,96 @@
                     class="cross c">+</span>
             </div>
         </section>
+        <section class="wrap tech-stack" id="tech-stack" aria-labelledby="tech-stack-title">
+          <h2 id="tech-stack-title">Tech stack<span>.</span></h2>
+          <div class="tech-stack-shell">
+            <button type="button" class="stack-arrow stack-prev" aria-label="Previous tech stack card">‹</button>
+            <div class="tech-stack-marquee">
+              <div class="tech-stack-track">
+                <div class="tech-stack-group">
+                  <article class="tech-stack-card">
+                    <h3>Backend &amp; systems</h3>
+                  <p>Microservices, consensus protocols, event streaming, and durable persistence</p>
+                  <ul class="tech-stack-tags">
+                    <li>C# / .NET 9</li>
+                    <li>Java 17</li>
+                    <li>Spring Boot</li>
+                    <li>ASP.NET Core</li>
+                    <li>NestJS</li>
+                    <li>Node.js</li>
+                    <li>gRPC</li>
+                    <li>Raft &amp; HLC</li>
+                    <li>Kafka</li>
+                    <li>PostgreSQL</li>
+                    <li>MySQL</li>
+                    <li>Redis</li>
+                  </ul>
+                  <div class="stack-extra">
+                    <p><strong>Also used:</strong> Entity Framework Core, Spring Web / MVC / Security / Data JPA, Hibernate, SQL Server, Flask, JDBC, HikariCP, Protocol Buffers, WebSockets, Swagger / OpenAPI, JWT / Passport, BCrypt, Azure Event Hubs, Raft-style election, hybrid logical clocks, LRU caching, read repair, idempotency, Uvicorn / ASGI.</p>
+                  </div>
+                </article>
+                <article class="tech-stack-card">
+                  <h3>Frontend &amp; product</h3>
+                  <p>Type-safe interfaces, state management, and responsive design systems</p>
+                  <ul class="tech-stack-tags">
+                    <li>TypeScript</li>
+                    <li>JavaScript</li>
+                    <li>Next.js 16</li>
+                    <li>React 19</li>
+                    <li>Tailwind CSS</li>
+                    <li>Vite</li>
+                    <li>Radix UI</li>
+                    <li>HTML / CSS</li>
+                  </ul>
+                  <div class="stack-extra">
+                    <p><strong>Also used:</strong> Thymeleaf, Bootstrap, Blazor, Streamlit, shadcn/ui, React Context, React Router, Axios, React Hook Form, Zod, Recharts, Lucide, responsive UI, Unity URP / ProBuilder, Blender PBR assets, Git LFS.</p>
+                  </div>
+                </article>
+                <article class="tech-stack-card">
+                  <h3>AI &amp; algorithms</h3>
+                  <p>Grounded RAG pipelines, tool calling, game AI, and parallel computing</p>
+                  <ul class="tech-stack-tags">
+                    <li>Python</li>
+                    <li>Gemini API</li>
+                    <li>OpenAI API</li>
+                    <li>Tool calling</li>
+                    <li>pgvector RAG</li>
+                    <li>MiniLM</li>
+                    <li>Expectimax</li>
+                    <li>Unity URP</li>
+                    <li>Blender</li>
+                    <li>C / Flex / Bison</li>
+                    <li>OpenMP / MPI</li>
+                    <li>CUDA</li>
+                  </ul>
+                  <div class="stack-extra">
+                    <p><strong>Also used:</strong> Flex / Bison, ASTs, Make, Bash, DEAP, Matplotlib, RapidFuzz, Astroid / Pyreverse, Nuclino REST API, dlt ingestion, ESP32, GPS, ultrasonic sensors, and Proteus simulation.</p>
+                  </div>
+                </article>
+                <article class="tech-stack-card">
+                  <h3>Cloud &amp; quality</h3>
+                  <p>Containerization, multi-env CI/CD, E2E automation, and observability</p>
+                  <ul class="tech-stack-tags">
+                    <li>Docker / Compose</li>
+                    <li>GitHub Actions</li>
+                    <li>Azure</li>
+                    <li>Vercel</li>
+                    <li>Render</li>
+                    <li>Selenium E2E</li>
+                    <li>Cypress</li>
+                    <li>Jest</li>
+                    <li>pytest</li>
+                  </ul>
+                  <div class="stack-extra">
+                    <p><strong>Also used:</strong> Azure App Service, Azure Blob Storage, Application Insights, Neon, Upstash, Aiven, Maven, xUnit, JUnit / Spring testing, Supertest, Unity Test Framework, Spring Boot Actuator, and health checks.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+            <button type="button" class="stack-arrow stack-next" aria-label="Next tech stack card">›</button>
+          </div>
+        </section>
         <section class="wrap work" id="projects" aria-labelledby="projects-title">
             <div class="section-head">
                 <h2 id="projects-title">Selected projects<span>.</span></h2>
@@ -75,7 +166,10 @@
             <article class="feature reveal" id="custodian">
                 <div class="feature-copy">
                     <p class="eyebrow">DISTRIBUTED SYSTEMS</p>
-                    <h3>Custodian</h3>
+                    <div class="feature-head">
+                        <h3>Custodian</h3>
+                        <button type="button" class="see-more-btn" aria-expanded="false" aria-controls="custodian-deep">Technical deep dive <span aria-hidden="true">→</span></button>
+                    </div>
                     <div class="feature-scroll">
                         <p>A distributed client lifecycle platform with tenant-scoped approvals and tamper-evident audit
                             trails across 4 microservices and 4 isolated MySQL databases.</p>
@@ -115,25 +209,28 @@
                                     loading="lazy"><span>Open architecture diagram</span></a>
                             <video controls muted playsinline hidden aria-label="Custodian platform demo"></video>
                         </div>
-                        <div class="arch-layer">
-                            <a class="arch-link" href="media/custodian-architecture.webp" target="_blank"
-                                rel="noopener"><img src="media/custodian-architecture.webp"
-                                    alt="Custodian architecture diagram showing the platform’s services and infrastructure"
-                                    loading="lazy"><span>Open full diagram</span></a>
-                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
-                                    <code>media/custodian-architecture.webp</code> to display</small></div>
-                        </div>
                     </div>
-                    <div class="mode-pill" data-active="demo" role="tablist" aria-label="Custodian view mode"><span
-                            class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab"
-                            aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab"
-                            aria-selected="false" data-mode="arch">Architecture</button></div>
                 </div>
+                <div class="feature-deep cust-deep" id="custodian-deep" aria-hidden="true" inert tabindex="0" role="region" aria-labelledby="cust-deep-title">
+  <p class="eyebrow">ENGINEERING CONTRIBUTIONS &amp; ARCHITECTURE</p>
+  <h4 id="cust-deep-title">Under the hood.</h4>
+  <p class="cust-role">CORE CONTRIBUTOR · FULL-STACK · DISTRIBUTED SYSTEMS · QA AUTOMATION</p>
+  <p class="cust-intro">My work on Custodian spans individually implemented cross-service business features, document and audit engineering, cloud messaging, and ownership of the Selenium system-testing suite within a collaborative four-service platform.</p>
+  <div class="cust-metrics"><div><b>91</b><span>Authored commits</span></div><div><b>21</b><span>Merged pull requests</span></div><div><b>11</b><span>Core Selenium scenarios</span></div><div><b>22</b><span>Golden-path checkpoints</span></div></div>
+  <p class="cust-note">Individual contribution counts: repository audit, 27 Nov 2026.</p>
+  <nav class="cust-jump" aria-label="Custodian deep dive sections"><a href="#cust-owned">My work</a><a href="#cust-architecture">Architecture</a><a href="#cust-depth">Deep dives</a><a href="#cust-testing">Testing & CI</a><a href="#cust-cloud">Cloud & DevOps</a><a href="#cust-evidence">Evidence</a></nav>
+  <section class="cust-section" id="cust-owned" aria-labelledby="cust-owned-title"><p class="cust-kicker">01 / INDIVIDUAL OWNERSHIP</p><h5 id="cust-owned-title">What I independently implemented.</h5><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-25</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/53" target="_blank" rel="noopener noreferrer">PR #53 ↗</a></div><h6>Cross-Service Approval Workflow</h6><p>Implemented the client approval state model, approve/reject APIs, persisted rejection reasons, intended-client authorization, idempotent decisions and linked action updates. Published Kafka approval events, integrated Audit and Identity notifications, and built the React portal controls and lifecycle gate integration.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-42</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/56" target="_blank" rel="noopener noreferrer">PR #56 ↗</a></div><h6>Audit Flagging &amp; Archival</h6><p>Implemented tenant-scoped flag/archive APIs and UI while keeping mutable metadata separate from hashed event payloads. Added immutable reference events, duplicate handling and 37 focused automated tests; archived events remain in chain verification.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-43</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/59" target="_blank" rel="noopener noreferrer">PR #59 ↗</a></div><h6>Cryptographically Verifiable Proof of Delivery</h6><p>Built live audit-history aggregation and SHA-256 chain-verification integration with VALID, TAMPERED, EMPTY and UNAVAILABLE outcomes. Generated structured PDF evidence with authorized engagement selection, hash excerpts and verification status.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-92</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/39" target="_blank" rel="noopener noreferrer">PR #39 ↗</a></div><h6>Kafka &amp; Azure Event Hubs Integration</h6><p>Extended the existing Kafka producer/consumer configuration with SASL_SSL authentication, preserving local Kafka compatibility, producer idempotence and manual consumer offset commits. Verified Workflow-to-Event-Hubs-to-Audit persistence.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-27</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/6" target="_blank" rel="noopener noreferrer">PR #6 ↗</a></div><h6>Secure Document Management</h6><p>Built upload/download APIs, metadata persistence and EF Core migrations, PDF signature checks, a 5 MB size limit and tenant-scoped storage. Added 30 unit tests covering positive, negative and boundary cases.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-31</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/55" target="_blank" rel="noopener noreferrer">PR #55 ↗</a></div><h6>Validation &amp; Verification Reporting</h6><p>Built database aggregates, UTC date filters, engagement-scoped access, fail-closed staff authorization and deterministic PDF/CSV exports. Integrated React report controls and added 57 focused automated tests.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-28</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/8" target="_blank" rel="noopener noreferrer">PR #8 ↗</a></div><h6>Client Action History</h6><p>Developed the client-action data model, database schema, APIs and React history interface. Filtered internal staff/system data from client views and added role-sensitive action controls.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-15</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/2" target="_blank" rel="noopener noreferrer">PR #2 ↗</a></div><h6>Client Engagement Management</h6><p>Implemented tenant-scoped engagement CRUD and associated persistence and lifecycle business logic.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CSTD-39</span><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/5" target="_blank" rel="noopener noreferrer">PR #5 ↗</a></div><h6>Append-Only Event Logging</h6><p>Contributed append-only event logging to the platform's historical activity and audit trail.</p></div></section>
+  <section class="cust-section" id="cust-architecture" aria-labelledby="cust-architecture-title"><p class="cust-kicker">02 / SYSTEM ARCHITECTURE</p><h5 id="cust-architecture-title">Four services. Four data stores.</h5><div class="cust-metrics"><div><b>04</b><span>Microservices</span></div><div><b>04</b><span>MySQL data stores</span></div><div><b>13</b><span>GitHub Actions workflows</span></div><div><b>04</b><span>Testing layers</span></div></div><a class="deep-arch" href="media/custodian-architecture.webp" target="_blank" rel="noopener"><img src="media/custodian-architecture.webp" alt="Custodian services, event messaging, persistence and cloud infrastructure" loading="lazy"><span>Open full architecture diagram ↗</span></a><p>The team platform separates Identity, Workflow, Documents and Audit into independently deployable ASP.NET Core (.NET 9) services with separate MySQL persistence, REST APIs and asynchronous domain events. EF Core handles persistence; OpenAPI, Swagger and Scalar document APIs.</p></section>
+  <section class="cust-section" id="cust-depth" aria-labelledby="cust-depth-title"><p class="cust-kicker">03 / TECHNICAL DEEP DIVE</p><h5 id="cust-depth-title">Beyond CRUD.</h5><h6>Deterministic Workflow Orchestration</h6><p>The team engine evaluates requirements, client actions, document verification, conditions and stage-transition gates. Read-time SLA evaluation, prioritized blockers and staff intervention support operational recovery.</p><figure class="cust-figure"><svg viewBox="0 0 360 252" role="img" aria-labelledby="cust-workflow-diagram-title cust-workflow-diagram-desc"><title id="cust-workflow-diagram-title">Deterministic workflow orchestration</title><desc id="cust-workflow-diagram-desc">Requirements, client actions, conditions and documents feed the next-action engine, which returns the primary action, blockers and stage readiness.</desc><rect x="3" y="5" width="86" height="30" rx="5" class="node "/><text x="46" y="24" class="node-title">Requirements</text><rect x="92" y="5" width="86" height="30" rx="5" class="node "/><text x="135" y="24" class="node-title">Client actions</text><rect x="181" y="5" width="86" height="30" rx="5" class="node owned"/><text x="224" y="24" class="node-title">Conditions</text><rect x="270" y="5" width="86" height="30" rx="5" class="node "/><text x="313" y="24" class="node-title">Documents</text><path d="M46 35V48H313V35 M135 35V48 M224 35V48 M180 48V63" class="wire "/><rect x="60" y="63" width="240" height="43" rx="5" class="node "/><text x="180" y="82.5" class="node-title">Deterministic next-action engine</text><text x="180" y="95.5" class="node-sub">Evaluate rules · Rank blockers</text><path d="M180 106V119H59V132 M180 119V132 M180 119H301V132" class="wire "/><rect x="4" y="132" width="110" height="32" rx="5" class="node "/><text x="59" y="152" class="node-title">Primary action</text><rect x="125" y="132" width="110" height="32" rx="5" class="node "/><text x="180" y="152" class="node-title">Ranked blockers</text><rect x="246" y="132" width="110" height="32" rx="5" class="node "/><text x="301" y="152" class="node-title">Stage gate</text><path d="M301 164V181H180V195 M180 181H83V195 M180 181H277V195" class="wire "/><rect x="4" y="195" width="158" height="38" rx="5" class="node owned"/><text x="83" y="212" class="node-title">Requirements satisfied</text><text x="83" y="225" class="node-sub">Advance stage</text><rect x="198" y="195" width="158" height="38" rx="5" class="node blocked"/><text x="277" y="212" class="node-title">Unresolved blockers</text><text x="277" y="225" class="node-sub">Prevent progression</text><text x="180" y="248" class="node-sub">Highlighted: my approval-condition integration</text></svg><figcaption>Team workflow engine; highlighted area shows my approval-condition integration.</figcaption></figure><aside class="cust-callout"><strong>My contribution</strong><p>I implemented the client approval state model, decision APIs, linked action updates, events and portal interaction that feed lifecycle gate evaluation.</p></aside><h6>Event-Driven Approval Processing</h6><p>Approval decisions change business state and produce asynchronous events. The Kafka-compatible cloud integration retains the same application-level messaging client.</p><figure class="cust-figure"><svg viewBox="0 0 360 210" role="img" aria-labelledby="cust-event-diagram-title cust-event-diagram-desc"><title id="cust-event-diagram-title">Cross-service approval event flow</title><desc id="cust-event-diagram-desc">Client approval or rejection invokes Workflow authorization and persistence, publishes a Kafka event consumed by Audit, and affects the workflow stage gate.</desc><rect x="85" y="5" width="190" height="32" rx="5" class="node owned"/><text x="180" y="25" class="node-title">Client approves / rejects</text><path d="M180 37V49" class="wire "/><rect x="75" y="49" width="210" height="42" rx="5" class="node owned"/><text x="180" y="68" class="node-title">Workflow service</text><text x="180" y="81" class="node-sub">Authorize · Validate · Persist</text><path d="M180 91V106 M285 70H340V158H271V170" class="wire "/><rect x="35" y="106" width="245" height="43" rx="5" class="node owned"/><text x="157.5" y="125.5" class="node-title">Kafka / Azure Event Hubs</text><text x="157.5" y="138.5" class="node-sub">ApprovalCompleted / ApprovalRejected</text><path d="M157 149V159H83V170" class="wire "/><rect x="4" y="170" width="158" height="35" rx="5" class="node owned"/><text x="83" y="185.5" class="node-title">Audit service</text><text x="83" y="198.5" class="node-sub">Persist domain event</text><rect x="190" y="170" width="166" height="35" rx="5" class="node "/><text x="273" y="185.5" class="node-title">Lifecycle stage gate</text><text x="273" y="198.5" class="node-sub">Re-evaluate blockers</text></svg><figcaption>CSTD-25: approval decisions update the workflow and publish audit events; attachment also triggers a client notification.</figcaption></figure><aside class="cust-callout"><strong>My contribution</strong><p>I implemented approval events and notification integration, plus runtime-configurable Azure Event Hubs authentication for existing Kafka producers and consumers.</p></aside><h6>Cryptographic Audit Integrity</h6><p>The team audit chain uses canonical JSON, SHA-256 previous-hash linkage and transactional row locking to protect against concurrent forks. Verification recomputes the chain to identify changes.</p><figure class="cust-figure"><svg viewBox="0 0 360 190" role="img" aria-labelledby="cust-audit-diagram-title cust-audit-diagram-desc"><title id="cust-audit-diagram-title">Tamper-evident SHA-256 audit chain</title><desc id="cust-audit-diagram-desc">Each event includes the preceding event's hash; recomputation identifies modifications and feeds the Proof-of-Delivery report.</desc><rect x="4" y="8" width="112" height="77" rx="5" class="node "/><text x="60" y="50.5" class="node-title">Event 1</text><text x="60" y="58" class="node-sub">Genesis hash</text><text x="60" y="73" class="node-sub">SHA-256: H1</text><rect x="124" y="8" width="112" height="77" rx="5" class="node "/><text x="180" y="50.5" class="node-title">Event 2</text><text x="180" y="58" class="node-sub">Previous: H1</text><text x="180" y="73" class="node-sub">SHA-256: H2</text><rect x="244" y="8" width="112" height="77" rx="5" class="node "/><text x="300" y="50.5" class="node-title">Event 3</text><text x="300" y="58" class="node-sub">Previous: H2</text><text x="300" y="73" class="node-sub">SHA-256: H3</text><path d="M116 63H124 M236 63H244 M60 85V105H300V85 M180 85V118" class="wire "/><rect x="61" y="118" width="238" height="30" rx="5" class="node owned"/><text x="180" y="137" class="node-title">Live integrity verification</text><path d="M180 148V159" class="wire "/><rect x="83" y="159" width="194" height="27" rx="5" class="node owned"/><text x="180" y="176.5" class="node-title">Proof-of-Delivery PDF</text></svg><figcaption>Team hash-chain architecture; my flag/archive and live-verification reporting preserve and consume that integrity contract.</figcaption></figure><aside class="cust-callout"><strong>My contribution</strong><p>I implemented append-only logging, flag/archive metadata separation and live verification integration in Proof-of-Delivery reporting without claiming sole ownership of the underlying hash-chain engine.</p></aside></section>
+  <section class="cust-section" id="cust-testing" aria-labelledby="cust-testing-title"><p class="cust-kicker">04 / INDIVIDUAL QA OWNERSHIP</p><h5 id="cust-testing-title">My automated testing infrastructure.</h5><p>I developed the Selenium WebDriver system-test suite in C# with xUnit, ChromeDriver, PdfPig and GitHub Actions to exercise business workflows across services.</p><div class="cust-metrics"><div><b>11</b><span>Core E2E scenarios</span></div><div><b>22</b><span>Golden-path checkpoints</span></div><div><b>05</b><span>Lifecycle stages</span></div><div><b>03</b><span>User roles</span></div></div><h6>System test coverage</h6><ul class="cust-checks"><li>Authentication &amp; duplicate registration</li><li>Role-based access &amp; protected routes</li><li>Engagement creation &amp; staff assignment</li><li>Lifecycle stage gates</li><li>Approval &amp; rejection</li><li>Document format &amp; size validation</li><li>Document rejection, resubmission &amp; verification</li><li>SLA stall monitoring</li><li>Cryptographic audit-chain verification</li><li>PDF download &amp; content validation</li><li>Cross-tenant &amp; cross-client access denial</li></ul><p>Separately opt-in full-lifecycle regression covers five stages through 22 checkpoints.</p><h6>Branch-aware CI automation</h6><figure class="cust-figure"><svg viewBox="0 0 360 172" role="img" aria-labelledby="cust-ci-diagram-title cust-ci-diagram-desc"><title id="cust-ci-diagram-title">Branch-aware E2E pipeline</title><desc id="cust-ci-diagram-desc">Trusted pushes to the testing branch run full regression, dev and main run smoke tests, and pull requests compile only without live credentials.</desc><rect x="93" y="5" width="174" height="33" rx="5" class="node owned"/><text x="180" y="25.5" class="node-title">GitHub Actions E2E</text><path d="M180 38V49H59V63 M180 49V63 M180 49H301V63" class="wire "/><rect x="4" y="63" width="110" height="55" rx="5" class="node owned"/><text x="59" y="88.5" class="node-title">Testing branch</text><text x="59" y="101.5" class="node-sub">Full regression</text><rect x="125" y="63" width="110" height="55" rx="5" class="node owned"/><text x="180" y="88.5" class="node-title">dev / main</text><text x="180" y="101.5" class="node-sub">Smoke test</text><rect x="246" y="63" width="110" height="55" rx="5" class="node owned"/><text x="301" y="88.5" class="node-title">Pull requests</text><text x="301" y="101.5" class="node-sub">Build only</text><path d="M59 118V132H301V118 M180 118V143" class="wire "/><rect x="72" y="143" width="216" height="27" rx="5" class="node owned"/><text x="180" y="160.5" class="node-title">Verification results</text></svg><figcaption>Trusted-push browser execution, PR build verification and manual full/smoke selection.</figcaption></figure><p>Implemented independent browser sessions, QA fixtures, diagnostic screenshots, secret-based credential injection and fail-fast validation. Stabilized tests with asynchronous waits, resilient locators and lifecycle reset handling.</p><div class="cust-links"><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/81" target="_blank" rel="noopener noreferrer">Testing implementation · PR #81 ↗</a><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/85" target="_blank" rel="noopener noreferrer">CI security hardening · PR #85 ↗</a></div></section>
+  <section class="cust-section" id="cust-cloud" aria-labelledby="cust-cloud-title"><p class="cust-kicker">05 / TEAM ENGINEERING</p><h5 id="cust-cloud-title">Cloud, DevOps &amp; reliability.</h5><div class="cust-owned"><h6>My database &amp; deployment work</h6><p>Contributed Azure database integration, startup EF Core migrations for Workflow and Audit, and design-time connection-string fixes across services.</p><div class="cust-links"><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/9" target="_blank" rel="noopener noreferrer">PR #9 ↗</a><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/11" target="_blank" rel="noopener noreferrer">PR #11 ↗</a><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pull/13" target="_blank" rel="noopener noreferrer">PR #13 ↗</a></div></div><h6>Independent cloud deployments</h6><p>Separate staging and production Azure App Services, service-specific build/test/publish pipelines, path-based deployment triggers, GitHub Secrets, Azure Blob Storage and Vercel frontend hosting. Docker Compose provides local infrastructure.</p><h6>Security &amp; observability</h6><p>JWT, RBAC, tenant-scoped persistence, service health checks, Application Insights, Prometheus and Grafana support the wider platform.</p><h6>Four-layer quality engineering</h6><div class="cust-quality"><div><strong>Unit &amp; mocking</strong><span>xUnit · Moq</span></div><div><strong>Mutation testing</strong><span>Stryker.NET</span></div><div class="mine"><strong>System &amp; E2E testing</strong><span>Selenium · PdfPig · My ownership</span></div><div><strong>Load &amp; performance</strong><span>Apache JMeter</span></div></div></section>
+  <section class="cust-section" id="cust-evidence" aria-labelledby="cust-evidence-title"><p class="cust-kicker">06 / ENGINEERING EVIDENCE</p><h5 id="cust-evidence-title">From implementation to delivery.</h5><p>Inspect my authored pull requests, system tests and the wider team's delivery infrastructure.</p><div class="cust-evidence"><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/pulls?q=is%3Apr+is%3Amerged+author%3AMohamedIlzam" target="_blank" rel="noopener noreferrer"><strong>My merged pull requests ↗</strong><span>Individual implementation history</span></a><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/tree/main/tests/selenium" target="_blank" rel="noopener noreferrer"><strong>My Selenium suite ↗</strong><span>Test code, architecture and execution guides</span></a><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform/actions" target="_blank" rel="noopener noreferrer"><strong>GitHub Actions pipelines ↗</strong><span>CI/CD and automated quality checks</span></a><a href="https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform" target="_blank" rel="noopener noreferrer"><strong>Complete source code ↗</strong><span>Collaborative platform repository</span></a></div></section>
+</div>
             </article>
             <article class="feature reverse reveal" id="caltrack">
                 <div class="feature-copy">
                     <p class="eyebrow">APPLIED AI</p>
-                    <h3>CalTrack</h3>
+                    <div class="feature-head"><h3>CalTrack</h3><button type="button" class="see-more-btn" aria-expanded="false" aria-controls="caltrack-deep">Technical deep dive <span aria-hidden="true">→</span></button></div>
                     <div class="feature-scroll">
                         <p>A mobile-first Sri Lankan nutrition tracker with composite meal aggregation, local serving
                             conversions, and a grounded AI coach.</p>
@@ -143,7 +240,7 @@
                             <li><strong>Grounded Gemini RAG:</strong> Architected function-calling workflows with
                                 authenticated backend tools, MiniLM embeddings, and pgvector retrieval.</li>
                             <li><strong>Cloud &amp; testing:</strong> Deployed across Vercel, Render, Neon PostgreSQL,
-                                and Upstash Redis with JWT auth, Redis rate limiting, CI/CD, and 38+ test suites.</li>
+                                and Upstash Redis with JWT auth, Redis rate limiting, CI/CD, and automated regression checks.</li>
                         </ul>
                     </div>
                     <ul class="tags">
@@ -171,38 +268,36 @@
                             </div>
                             <video controls muted playsinline hidden aria-label="CalTrack mobile demo"></video>
                         </div>
-                        <div class="arch-layer">
-                            <a class="arch-link" href="media/caltrack-architecture.png" target="_blank"
-                                rel="noopener"><img src="media/caltrack-architecture.png"
-                                    alt="CalTrack system and Gemini RAG architecture diagram" loading="lazy"><span>Open
-                                    full diagram</span></a>
-                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
-                                    <code>media/caltrack-architecture.png</code> to display</small></div>
-                        </div>
                     </div>
-                    <div class="mode-pill" data-active="demo" role="tablist" aria-label="CalTrack view mode"><span
-                            class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab"
-                            aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab"
-                            aria-selected="false" data-mode="arch">Architecture</button></div>
                     <p class="visual-caption">CALTRACK MOBILE PREVIEW</p>
                 </div>
+            <div class="feature-deep cust-deep cal-deep" id="caltrack-deep" aria-hidden="true" inert tabindex="0" role="region" aria-labelledby="cal-deep-title">
+<p class="eyebrow">PERSONAL PROJECT · ENGINEERING &amp; ARCHITECTURE</p>
+<h4 id="cal-deep-title">Under the hood.</h4>
+<p class="cust-role">SOLE PROJECT OWNER · FULL-STACK ENGINEERING · APPLIED AI</p>
+<p class="cust-intro">I designed and developed CalTrack end to end to solve a concrete product problem: conventional nutrition trackers are poorly suited to Sri Lankan meals, multilingual food names and local serving units. I own the product architecture, UI, backend, data modeling, AI integration, testing and cloud deployment.</p>
+<div class="cust-metrics"><div><b>144</b><span>Authored commits</span></div><div><b>33</b><span>Merged pull requests</span></div><div><b>384</b><span>Embedding dimensions</span></div><div><b>37</b><span>Test / check files</span></div></div>
+<p class="cust-note">Repository activity and test-file counts: 27 Nov 2026 audit. Counts are a snapshot, not live performance results.</p>
+<nav class="cust-jump" aria-label="CalTrack deep dive sections"><a href="#cal-owned">My work</a><a href="#cal-architecture">Architecture</a><a href="#cal-depth">AI & math</a><a href="#cal-data">Data & security</a><a href="#cal-testing">Testing & CI</a><a href="#cal-evidence">Evidence</a></nav>
+<section class="cust-section" id="cal-owned" aria-labelledby="cal-owned-title"><p class="cust-kicker">01 / INDIVIDUAL OWNERSHIP</p><h5 id="cal-owned-title">What I built from the ground up.</h5><div class="cust-owned"><div class="cust-item-meta"><span>PRODUCT & FRONTEND</span><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/README.md" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>Mobile-first Sri Lankan nutrition platform</h6><p>Designed and built the localized food diary, plate builder, profile and progress experience using Next.js, React and TypeScript. Supported breakfast, lunch, dinner and snack slots, local serving sizes, trilingual food aliases and safe-area-aware mobile navigation.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>DOMAIN ENGINEERING</span><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/backend/src/food/nutrition-calculator.service.ts" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>Authoritative meal calculation engine</h6><p>Implemented server-side portion normalization, unit conversion and per-item calorie/macro calculations using PostgreSQL food records. Batch-fetches unique food IDs, validates quantities and unit names, and aggregates rounded values consistently.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>AI ORCHESTRATION</span><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/backend/src/ai/intelligence/gemini-function-calling.service.ts" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>CalTrack Intelligence Engine (CIE)</h6><p>Built Gemini function-calling orchestration with a strict tool allowlist, a maximum of three calls per request, authenticated user binding, structured model responses, factual reference validation and bounded fallback attempts.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>RETRIEVAL ENGINEERING</span><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/backend/src/ai/intelligence/rag/nutrition-rag.service.ts" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>Local embeddings &amp; nutrition RAG</h6><p>Implemented in-process all-MiniLM-L6-v2 embeddings, 384-dimensional pgvector storage and cosine-distance retrieval with relevance filtering. Added curated evidence provenance and hash-based deduplication.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>SECURITY & PRIVACY</span><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/backend/src/ai/intelligence/cie-coach.service.ts" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>Consent-gated AI and conversation state</h6><p>Implemented generic/personalized mode separation, explicit operator configuration and versioned user consent, prompt screening, user-scoped context, bounded history and Redis-backed expiry. Generic requests exclude personalized history.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>DATA ARCHITECTURE</span><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/backend/prisma/schema.prisma" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>Relational nutrition and diary model</h6><p>Designed Prisma models for foods, aliases, unit conversions, meal logs and entries, weight history, food embeddings, moderation and nutrition knowledge, separating durable application state from AI retrieval data.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>QUALITY & DELIVERY</span><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>Full-stack automated verification</h6><p>Built backend Jest/Supertest checks and frontend regression scripts with GitHub Actions type checking, testing and production builds for both application layers.</p></div></section>
+<section class="cust-section" id="cal-architecture" aria-labelledby="cal-architecture-title"><p class="cust-kicker">02 / SYSTEM ARCHITECTURE</p><h5 id="cal-architecture-title">A full-stack AI product.</h5><a class="deep-arch" href="media/caltrack-architecture.png" target="_blank" rel="noopener"><img src="media/caltrack-architecture.png" alt="CalTrack full-stack system and AI retrieval architecture" loading="lazy"><span>Open full architecture diagram ↗</span></a><p>Next.js provides the mobile-first client; NestJS exposes modular REST APIs for identity, food search, meals, progress and AI. PostgreSQL with Prisma is the authoritative relational store, pgvector supports semantic retrieval, and Redis handles search caching, conversation context and rate limiting.</p><figure class="cust-figure"><svg viewBox="0 0 360 183" role="img" aria-labelledby="cal-deploy-diagram-title cal-deploy-diagram-desc"><title id="cal-deploy-diagram-title">CalTrack deployment architecture</title><desc id="cal-deploy-diagram-desc">Vercel frontend communicates with Render NestJS backend which uses Neon PostgreSQL, Upstash Redis and Gemini; CI validates frontend and backend.</desc><rect x="80" y="5" width="200" height="30" rx="5" class="node owned"/><text x="180" y="24" class="node-title">Vercel · Next.js</text><path d="M180 35V47" class="wire"/><rect x="65" y="47" width="230" height="36" rx="5" class="node owned"/><text x="180" y="63" class="node-title">Render · NestJS API</text><text x="180" y="76" class="node-sub">JWT · modules · validation</text><path d="M180 83V96H59V108 M180 96V108 M180 96H301V108" class="wire"/><rect x="4" y="108" width="110" height="38" rx="5" class="node owned"/><text x="59" y="125" class="node-title">Neon</text><text x="59" y="138" class="node-sub">Postgres / vector</text><rect x="125" y="108" width="110" height="38" rx="5" class="node owned"/><text x="180" y="125" class="node-title">Upstash</text><text x="180" y="138" class="node-sub">Redis</text><rect x="246" y="108" width="110" height="38" rx="5" class="node owned"/><text x="301" y="125" class="node-title">Gemini</text><text x="301" y="138" class="node-sub">External LLM</text><rect x="65" y="157" width="230" height="23" rx="5" class="node "/><text x="180" y="172.5" class="node-title">GitHub Actions · build / test</text></svg><figcaption>Cloud service boundaries and independent frontend/backend CI; live link is staging.</figcaption></figure></section>
+<section class="cust-section" id="cal-depth" aria-labelledby="cal-depth-title"><p class="cust-kicker">03 / TECHNICAL DEEP DIVE</p><h5 id="cal-depth-title">AI grounded in real data.</h5><h6>Deterministic Nutrition Engine</h6><p>Rather than trusting model-generated calorie totals, I designed a server-side calculation path that retrieves canonical food records and scales nutritional values by portion weight. Invalid food IDs, quantities and unit conversions are rejected before calculation.</p><figure class="cust-figure"><svg viewBox="0 0 360 226" role="img" aria-labelledby="cal-math-diagram-title cal-math-diagram-desc"><title id="cal-math-diagram-title">Deterministic meal calculations</title><desc id="cal-math-diagram-desc">Validated meal inputs are matched to database food records and unit conversions, scaled to gram weights, calculated per item and aggregated.</desc><rect x="72" y="5" width="216" height="32" rx="5" class="node owned"/><text x="180" y="25" class="node-title">Food ID · Quantity · Unit</text><path d="M180 37V48" class="wire"/><rect x="58" y="48" width="244" height="38" rx="5" class="node owned"/><text x="180" y="65" class="node-title">Validate input &amp; fetch records</text><text x="180" y="78" class="node-sub">PostgreSQL · Prisma</text><path d="M180 86V97" class="wire"/><rect x="58" y="97" width="244" height="38" rx="5" class="node owned"/><text x="180" y="114" class="node-title">Convert serving to grams</text><text x="180" y="127" class="node-sub">Quantity × gram equivalent</text><path d="M180 135V146" class="wire"/><rect x="58" y="146" width="244" height="38" rx="5" class="node owned"/><text x="180" y="163" class="node-title">Scale nutrients per 100 g</text><text x="180" y="176" class="node-sub">Round item calories and macros</text><path d="M180 184V195" class="wire"/><rect x="58" y="195" width="244" height="27" rx="5" class="node owned"/><text x="180" y="212.5" class="node-title">Aggregate meal totals</text></svg><figcaption>Authoritative database values and explicit portion conversions produce reproducible totals; the LLM does not perform the arithmetic.</figcaption></figure><aside class="cust-callout"><strong>Engineering decision</strong><p>Keep authoritative calculations deterministic and use the LLM for language, tool selection and synthesis. This separates exact arithmetic from probabilistic output.</p></aside><h6>Gemini Tool Calling &amp; Response Provenance</h6><p>The CIE lets Gemini request approved nutrition tools when factual context is needed. Backend dispatch controls the tool scope, executes authenticated queries and supplies structured results for synthesis. Responses can reference verified tool facts, curated evidence or clearly labelled model estimates.</p><figure class="cust-figure"><svg viewBox="0 0 360 287" role="img" aria-labelledby="cal-coach-diagram-title cal-coach-diagram-desc"><title id="cal-coach-diagram-title">Authenticated Gemini coach orchestration</title><desc id="cal-coach-diagram-desc">A request is classified for privacy, personalized mode needs operator configuration and user consent, Gemini requests approved tools, results return to Gemini and the answer is checked for provenance.</desc><rect x="72" y="5" width="216" height="30" rx="5" class="node owned"/><text x="180" y="24" class="node-title">Authenticated user request</text><path d="M180 35V46" class="wire"/><rect x="50" y="46" width="260" height="38" rx="5" class="node owned"/><text x="180" y="63" class="node-title">Privacy gate + bounded context</text><text x="180" y="76" class="node-sub">Generic vs. personalized consent</text><path d="M180 84V95" class="wire"/><rect x="69" y="95" width="222" height="34" rx="5" class="node owned"/><text x="180" y="116" class="node-title">Gemini: select tools or answer</text><path d="M180 129V141H84V153 M180 141H276V153" class="wire"/><rect x="4" y="153" width="160" height="39" rx="5" class="node owned"/><text x="84" y="170.5" class="node-title">Read-only data tools</text><text x="84" y="183.5" class="node-sub">JWT-bound user / catalog</text><rect x="196" y="153" width="160" height="39" rx="5" class="node owned"/><text x="276" y="170.5" class="node-title">Nutrition RAG</text><text x="276" y="183.5" class="node-sub">MiniLM + pgvector</text><path d="M84 192V203H180V214 M276 192V203H180" class="wire"/><rect x="52" y="214" width="256" height="38" rx="5" class="node owned"/><text x="180" y="231" class="node-title">Gemini synthesis + fact validation</text><text x="180" y="244" class="node-sub">References · citations · estimates</text><path d="M180 252V263" class="wire"/><rect x="75" y="263" width="210" height="22" rx="5" class="node owned"/><text x="180" y="278" class="node-title">Provenance-labelled response</text></svg><figcaption>The model chooses approved functions; the backend enforces authorization, executes tools, and validates structured factual references.</figcaption></figure><aside class="cust-callout"><strong>Engineering decision</strong><p>A prompt alone is not an authorization boundary. Tool execution is restricted server-side, and personalized access requires explicit operator configuration and informed user opt-in.</p></aside><h6>Local Semantic Retrieval &amp; Evidence</h6><p>I built the retrieval path around local MiniLM ONNX embeddings, PostgreSQL pgvector cosine-distance search and curated nutrition passages. Source titles, links and provenance travel with retrieved results; unrelated results are filtered using a relevance threshold.</p><figure class="cust-figure"><svg viewBox="0 0 360 227" role="img" aria-labelledby="cal-rag-diagram-title cal-rag-diagram-desc"><title id="cal-rag-diagram-title">Local nutrition knowledge retrieval</title><desc id="cal-rag-diagram-desc">Curated nutrition chunks are embedded and stored with citations in pgvector; a query uses the same model and cosine distance filtering to select evidence.</desc><rect x="5" y="5" width="160" height="35" rx="5" class="node owned"/><text x="85" y="20.5" class="node-title">Curated source chunks</text><text x="85" y="33.5" class="node-sub">Source URL · provenance</text><rect x="195" y="5" width="160" height="35" rx="5" class="node owned"/><text x="275" y="20.5" class="node-title">User query</text><text x="275" y="33.5" class="node-sub">Nutrition question</text><path d="M85 40V52 M275 40V52" class="wire"/><rect x="5" y="52" width="160" height="40" rx="5" class="node owned"/><text x="85" y="70" class="node-title">MiniLM embeddings</text><text x="85" y="83" class="node-sub">384 dimensions · ONNX</text><rect x="195" y="52" width="160" height="40" rx="5" class="node owned"/><text x="275" y="70" class="node-title">Query embedding</text><text x="275" y="83" class="node-sub">Same local pipeline</text><path d="M85 92V105H180V116 M275 92V105H180" class="wire"/><rect x="58" y="116" width="244" height="38" rx="5" class="node owned"/><text x="180" y="133" class="node-title">PostgreSQL / pgvector</text><text x="180" y="146" class="node-sub">Cosine distance · relevance filter</text><path d="M180 154V166" class="wire"/><rect x="58" y="166" width="244" height="35" rx="5" class="node owned"/><text x="180" y="181.5" class="node-title">Relevant passages + citations</text><text x="180" y="194.5" class="node-sub">Reject unrelated matches</text><path d="M180 201V211" class="wire"/><text x="180" y="223" class="node-sub">Evidence returned to the coach tool</text></svg><figcaption>Local embedding inference, read-only semantic retrieval, SHA-256 content deduplication during ingestion and source-aware results.</figcaption></figure><aside class="cust-callout"><strong>Engineering decision</strong><p>Use a local embedding model rather than a hosted embedding API. This reduces external dependencies for retrieval, while keeping Gemini generation a separately controlled integration.</p></aside></section>
+<section class="cust-section" id="cal-data" aria-labelledby="cal-data-title"><p class="cust-kicker">04 / DATA, SECURITY &amp; RELIABILITY</p><h5 id="cal-data-title">Designed around trustworthy application state.</h5><h6>Localized search &amp; diary persistence</h6><p>Food aliases cover English, Sinhala and Tamil; unit conversions support familiar portions such as cups, pieces and grams. Redis-cached food search falls back to PostgreSQL when the cache is unavailable. The diary syncs durable records with client-side state.</p><h6>Targets &amp; progress analytics</h6><p>Implemented profile-based BMR/TDEE and macro targets, 7-day and 30-day intake analytics, weight history, and logged-day adherence calculations that avoid treating missing days as zero intake.</p><h6>Security &amp; privacy boundaries</h6><p>Passport JWT, bcrypt, user-scoped database access, Redis rate limiting and environment-based secrets protect authenticated operations. AI tools are read-only; model-provided user IDs cannot override authenticated identity. Bounded history and explicit consent govern personalized Gemini requests.</p><aside class="cust-callout"><strong>Release scope</strong><p>Live staging is available. Gemini availability and personalized-mode configuration affect live generation; synthetic tool-flow tests do not prove live model quality. Photo-based scanning is experimental / deferred in the documented V1 scope.</p></aside></section>
+<section class="cust-section" id="cal-testing" aria-labelledby="cal-testing-title"><p class="cust-kicker">05 / ENGINEERING QUALITY</p><h5 id="cal-testing-title">Automated verification &amp; delivery.</h5><div class="cust-metrics"><div><b>23</b><span>Backend spec files</span></div><div><b>14</b><span>Frontend check scripts</span></div></div><p>Repository audit counts as of 27 Nov 2026; these are test/check files, not a claim that all suites pass in production.</p><ul class="cust-checks"><li>Jest and Supertest backend unit, HTTP and regression checks</li><li>Meal calculation and diary integrity</li><li>Authentication, JWT configuration and CORS</li><li>Gemini tool dispatch, synthetic multi-turn orchestration and privacy gates</li><li>RAG retrieval and relevance filtering</li><li>AI provenance, frontend safe rendering and API configuration</li><li>Progress analytics, date handling and mobile navigation</li></ul><h6>CI pipeline</h6><div class="cust-quality"><div class="mine"><strong>Backend · NestJS</strong><span>Install → Prisma generate → Type-check → Jest → Build</span></div><div class="mine"><strong>Frontend · Next.js</strong><span>Install → Type-check → Regression checks → Build</span></div></div><p>GitHub Actions validates pushes and pull requests using isolated test configuration. Cloud deployment spans Vercel, Render, Neon PostgreSQL and Upstash Redis.</p><div class="cust-links"><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/.github/workflows/ci.yml" target="_blank" rel="noopener noreferrer">CI configuration ↗</a><a href="https://github.com/MohamedIlzam/CalTrack/blob/main/backend/src/ai/intelligence/gemini-coach-orchestration.spec.ts" target="_blank" rel="noopener noreferrer">AI orchestration tests ↗</a></div></section>
+<section class="cust-section" id="cal-evidence" aria-labelledby="cal-evidence-title"><p class="cust-kicker">06 / IMPLEMENTATION EVIDENCE</p><h5 id="cal-evidence-title">Explore my personal project.</h5><p>Inspect the architecture, implementation and automated checks behind the product.</p><div class="cust-evidence"><a href="https://github.com/MohamedIlzam/CalTrack" target="_blank" rel="noopener noreferrer"><strong>Complete source code ↗</strong><span>Owner-led full-stack project</span></a><a href="https://github.com/MohamedIlzam/CalTrack/tree/main/backend/src/ai/intelligence" target="_blank" rel="noopener noreferrer"><strong>CalTrack Intelligence Engine ↗</strong><span>Tool calling, privacy, RAG and tests</span></a><a href="https://github.com/MohamedIlzam/CalTrack/tree/main/backend/src/food" target="_blank" rel="noopener noreferrer"><strong>Nutrition &amp; food engineering ↗</strong><span>Deterministic calculations and search</span></a><a href="https://github.com/MohamedIlzam/CalTrack/actions" target="_blank" rel="noopener noreferrer"><strong>GitHub Actions ↗</strong><span>Automated frontend and backend validation</span></a><a href="https://caltrack-staging-web.vercel.app" target="_blank" rel="noopener noreferrer"><strong>Live staging ↗</strong><span>Mobile-first application preview</span></a></div></section>
+</div>
             </article>
             <article class="feature reveal" id="messaging">
                 <div class="feature-copy">
                     <p class="eyebrow">REPLICATION &amp; CONSISTENCY</p>
-                    <h3>Distributed<br>Messaging</h3>
+                    <div class="feature-head"><h3>Distributed<br>Messaging</h3><button type="button" class="see-more-btn" aria-expanded="false" aria-controls="messaging-deep">Technical deep dive <span aria-hidden="true">→</span></button></div>
                     <div class="feature-scroll">
-                        <p>A fault-tolerant three-node Java messaging cluster with configurable read and write
-                            consistency per operation.</p>
+                        <p>A three-node Java/gRPC messaging cluster with configurable write consistency and version-aware quorum reads.</p>
                         <ul class="feature-points">
-                            <li><strong>Tunable quorums &amp; Raft:</strong> Supports ONE, QUORUM, and ALL consistency
-                                levels with Raft-based leader election and failover across 3 nodes.</li>
-                            <li><strong>Async read repair:</strong> Engineered background read repair to detect and
-                                reconcile divergent replica state, ordering conflicting writes via Hybrid Logical
-                                Clocks.
+                            <li><strong>Tunable quorums &amp; Raft:</strong> Implemented ONE, QUORUM and ALL write acknowledgement policies within a team cluster using Raft-style leader election.</li>
+                            <li><strong>Async read repair:</strong> Implemented asynchronous repair of stale replicas using commit-version comparisons and session-version checks.
                             </li>
-                            <li><strong>Persistence &amp; caching:</strong> Designed idempotency handling and an
-                                in-memory LRU cache atop HikariCP-pooled MySQL storage.</li>
+                            <li><strong>Persistence &amp; caching:</strong> Implemented durable idempotency records, bounded recent-message caching and HikariCP-pooled MySQL persistence.</li>
                         </ul>
                     </div>
                     <ul class="tags">
@@ -233,26 +328,20 @@
                             </div>
                             <video controls muted playsinline hidden aria-label="Distributed Messaging demo"></video>
                         </div>
-                        <div class="arch-layer">
-                            <a class="arch-link" href="media/ds-messaging-architecture.png" target="_blank"
-                                rel="noopener"><img src="media/ds-messaging-architecture.png"
-                                    alt="Distributed Messaging cluster replication and read-repair architecture diagram"
-                                    loading="lazy"><span>Open full diagram</span></a>
-                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
-                                    <code>media/ds-messaging-architecture.png</code> to display</small></div>
-                        </div>
                     </div>
-                    <div class="mode-pill" data-active="demo" role="tablist"
-                        aria-label="Distributed Messaging view mode"><span class="pill-thumb"
-                            aria-hidden="true"></span><button type="button" role="tab" aria-selected="true"
-                            data-mode="demo">Demo</button><button type="button" role="tab" aria-selected="false"
-                            data-mode="arch">Architecture</button></div>
                 </div>
+            <div class="feature-deep cust-deep messaging-deep" id="messaging-deep" aria-hidden="true" inert tabindex="0" role="region" aria-labelledby="messaging-deep-title">
+<p class="eyebrow">ENGINEERING CONTRIBUTIONS &amp; ARCHITECTURE</p><h4 id="messaging-deep-title">Under the hood.</h4><p class="cust-role">CORE CONTRIBUTOR · DATA REPLICATION &amp; CONSISTENCY</p><p class="cust-intro">In this collaborative Java/gRPC project, I owned major parts of the replication, consistency and durable storage implementation. My work connects distributed-systems theory to observable behavior: acknowledgement thresholds, stale replicas, repeat requests, recovery and version-aware reads.</p><div class="cust-metrics"><div><b>13</b><span>Authored commits</span></div><div><b>02</b><span>Merged pull requests</span></div><div><b>03</b><span>Write consistency levels</span></div><div><b>10</b><span>Integration scenarios</span></div></div><p class="cust-note">Authored commit and PR counts verified on main, 30 Nov 2026; scenario count is from the authored integration-harness commit.</p><nav class="cust-jump" aria-label="Technical deep dive sections"><a href="#ds-owned">My work</a><a href="#ds-architecture">Architecture</a><a href="#ds-depth">Replication</a><a href="#ds-storage">Persistence</a><a href="#ds-testing">Verification</a><a href="#ds-evidence">Evidence</a></nav><section class="cust-section" id="ds-owned" aria-labelledby="ds-owned-title"><p class="cust-kicker">01 / INDIVIDUAL OWNERSHIP</p><h5 id="ds-owned-title">What I independently implemented.</h5><div class="cust-owned"><div class="cust-item-meta"><span>REPLICATION</span><a href="https://github.com/aruns-ue25/DS-Messaging-System/pull/7" target="_blank" rel="noopener noreferrer">PR #7 ↗</a></div><h6>Quorum-based write coordination</h6><p>Implemented acknowledgement-based replication and message commit handling in ServerNode, then made the write threshold configurable per request: ONE, QUORUM or ALL. Extended the request model and dashboard to expose these policies.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CONSISTENCY</span><a href="https://github.com/aruns-ue25/DS-Messaging-System/commit/a470bca6c0290797d34ee8108b402ca77ae3d533" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Active read repair</h6><p>Added a quorum-read path that compares replica commit versions, selects the freshest observed result and schedules asynchronous catch-up for detected lagging local or simulated peer nodes. Retained session-version checks to reject reads older than the client's recorded minimum.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>PERSISTENCE</span><a href="https://github.com/aruns-ue25/DS-Messaging-System/pull/6" target="_blank" rel="noopener noreferrer">PR #6 ↗</a></div><h6>MySQL-backed message and idempotency storage</h6><p>Migrated in-memory stores to durable MySQL records with node-scoped queries and HikariCP connection pooling. Preserved message versions, status and idempotency records across application restarts when the database is available.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>CACHE & QUERYING</span><a href="https://github.com/aruns-ue25/DS-Messaging-System/commit/af41ea4283fae78b08ea40bf333606d713f8def3" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Dual-tier storage and cursor pagination</h6><p>Implemented a bounded recent-message cache per conversation, deduplicated cached entries on updates, and added version-based historical pagination with a database fallback.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>RETRY SAFETY</span><a href="https://github.com/aruns-ue25/DS-Messaging-System/commit/ab8ad3ed53defff8aec47b0dbdc17ddea3359d11" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Idempotency and session consistency</h6><p>Implemented request identity using conversation, sender and client request identifiers, persistent result tracking, and client-session version bookkeeping for monotonic and read-your-writes checks.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>VERIFICATION</span><a href="https://github.com/aruns-ue25/DS-Messaging-System/commit/7f6a481ee79fdc26d7390d96525088ca2a6f1315" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Replication scenarios and metrics</h6><p>Added a ten-scenario integration harness and metrics collector, then exposed consistency selection and quorum-read controls in the interactive dashboard to demonstrate distributed behavior.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>DATABASE BOOTSTRAP</span><a href="https://github.com/aruns-ue25/DS-Messaging-System/commit/85d664b244f3327fff66c095d35b5d83e5e59ec2" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Schema initialization and cache deduplication</h6><p>Added automatic schema initialization and corrected cached-message duplication during status updates.</p></div></section>
+<section class="cust-section" id="ds-architecture" aria-labelledby="ds-architecture-title"><p class="cust-kicker">02 / SYSTEM ARCHITECTURE</p><h5 id="ds-architecture-title">Three-node messaging cluster.</h5><a class="deep-arch" href="media/ds-messaging-architecture.png" target="_blank" rel="noopener"><img src="media/ds-messaging-architecture.png" alt="Distributed messaging cluster, replication and read repair architecture" loading="lazy"><span>Open full architecture diagram ↗</span></a><p>The team system combines Java 11, gRPC and Protocol Buffers, Raft-style leader election, Hybrid Logical Clocks, peer replication, pooled MySQL persistence and a browser dashboard. My scope is the data replication, consistency, storage and verification layer, not sole authorship of consensus or clock synchronization.</p><aside class="cust-callout"><strong>Architecture boundary</strong><p>The demonstration supports a simulated three-node cluster. Its shared database configuration and local recovery paths should not be represented as a production-distributed, formally verified Raft deployment.</p></aside></section>
+<section class="cust-section" id="ds-depth" aria-labelledby="ds-depth-title"><p class="cust-kicker">03 / TECHNICAL DEEP DIVE</p><h5 id="ds-depth-title">Consistency under partial failure.</h5><h6>Configurable write acknowledgement policies</h6><p>Each write can specify ONE, QUORUM or ALL. The coordinator tracks replica acknowledgements and compares the count to the requested threshold before reporting success.</p><figure class="cust-figure"><svg viewBox="0 0 360 196" role="img" aria-labelledby="ds-quorum-diagram-title ds-quorum-diagram-desc"><title id="ds-quorum-diagram-title">Configurable write acknowledgement thresholds</title><desc id="ds-quorum-diagram-desc">Three replica nodes and the configurable minimum number of acknowledgements needed to confirm a write.</desc><rect x="72" y="5" width="216" height="31" rx="5" class="node owned"/><text x="180" y="24.5" class="node-title">Client write + consistency level</text><path d="M180 36V48" class="wire"/><rect x="70" y="48" width="220" height="34" rx="5" class="node owned"/><text x="180" y="63" class="node-title">Coordinator</text><text x="180" y="76" class="node-sub">Replicate and count ACKs</text><path d="M180 82V94H58V106 M180 94V106 M180 94H302V106" class="wire"/><rect x="4" y="106" width="108" height="33" rx="5" class="node owned"/><text x="58" y="126.5" class="node-title">Node A</text><rect x="126" y="106" width="108" height="33" rx="5" class="node owned"/><text x="180" y="126.5" class="node-title">Node B</text><rect x="248" y="106" width="108" height="33" rx="5" class="node owned"/><text x="302" y="126.5" class="node-title">Node C</text><rect x="4" y="153" width="108" height="38" rx="5" class="node owned"/><text x="58" y="170" class="node-title">ONE</text><text x="58" y="183" class="node-sub">W = 1</text><rect x="126" y="153" width="108" height="38" rx="5" class="node owned"/><text x="180" y="170" class="node-title">QUORUM</text><text x="180" y="183" class="node-sub">W = 2</text><rect x="248" y="153" width="108" height="38" rx="5" class="node owned"/><text x="302" y="170" class="node-title">ALL</text><text x="302" y="183" class="node-sub">W = 3</text></svg><figcaption>My configurable write threshold: fewer required acknowledgements tolerate more unavailable replicas, while stronger thresholds require more responses.</figcaption></figure><aside class="cust-callout"><strong>Engineering trade-off</strong><p>For N = 3 and a successful R = 2 read, W = 2 creates quorum overlap. ONE weakens that overlap; ALL requires every replica acknowledgement. Quorum overlap alone is not a proof of linearizability.</p></aside><h6>Version-aware read repair</h6><p>The latest-message read compares commit versions among observed replicas, returns the freshest candidate subject to the client's minimum session version, and schedules repair using CompletableFuture rather than waiting for repair to finish.</p><figure class="cust-figure"><svg viewBox="0 0 360 244" role="img" aria-labelledby="ds-repair-diagram-title ds-repair-diagram-desc"><title id="ds-repair-diagram-title">Quorum read and asynchronous repair</title><desc id="ds-repair-diagram-desc">The coordinator compares two observed versions and returns the newer result if session checks pass. Background catch-up synchronizes a stale simulated replica.</desc><rect x="82" y="5" width="196" height="30" rx="5" class="node owned"/><text x="180" y="24" class="node-title">Latest-message read (R = 2)</text><path d="M180 35V48H88V60 M180 48H272V60" class="wire"/><rect x="8" y="60" width="160" height="37" rx="5" class="node blocked"/><text x="88" y="76.5" class="node-title">Local replica</text><text x="88" y="89.5" class="node-sub">Example: v11</text><rect x="192" y="60" width="160" height="37" rx="5" class="node owned"/><text x="272" y="76.5" class="node-title">Responding peer</text><text x="272" y="89.5" class="node-sub">Example: v12</text><path d="M88 97V110H180V122 M272 97V110H180" class="wire"/><rect x="52" y="122" width="256" height="38" rx="5" class="node owned"/><text x="180" y="139" class="node-title">Compare commit versions</text><text x="180" y="152" class="node-sub">Select freshest observed result</text><path d="M180 160V173H88V185 M180 173H272V185" class="wire"/><rect x="8" y="185" width="160" height="43" rx="5" class="node owned"/><text x="88" y="204.5" class="node-title">Session version check</text><text x="88" y="217.5" class="node-sub">Return v12 if allowed</text><rect x="192" y="185" width="160" height="43" rx="5" class="node owned"/><text x="272" y="204.5" class="node-title">Async read repair</text><text x="272" y="217.5" class="node-sub">Catch up stale replica</text></svg><figcaption>Repair runs outside the immediate response path; the current implementation uses direct simulated ServerNode catch-up. A missing read quorum may fall back to local data subject to session checks.</figcaption></figure><aside class="cust-callout"><strong>Implementation boundary</strong><p>The latest-read path uses R = 2 with a local fallback, not arbitrary read consistency levels. Repair compares commit versions; the wider team uses HLC for timestamp ordering.</p></aside></section>
+<section class="cust-section" id="ds-storage" aria-labelledby="ds-storage-title"><p class="cust-kicker">04 / DATA ENGINEERING</p><h5 id="ds-storage-title">Persistence, caching &amp; retry safety.</h5><h6>Durable relational storage</h6><p>Node-scoped MySQL queries persist messages, commit versions, statuses and idempotency records. HikariCP pools JDBC connections; the cache serves recent messages and cursor pagination retrieves older versions.</p><figure class="cust-figure"><svg viewBox="0 0 360 184" role="img" aria-labelledby="ds-storage-diagram-title ds-storage-diagram-desc"><title id="ds-storage-diagram-title">Durable message and retry storage</title><desc id="ds-storage-diagram-desc">A server node uses a bounded memory cache and a pooled database connection for node-scoped messages and idempotency records.</desc><rect x="73" y="5" width="214" height="30" rx="5" class="node owned"/><text x="180" y="24" class="node-title">Server node / message service</text><path d="M180 35V48H85V59 M180 48H275V59" class="wire"/><rect x="5" y="59" width="160" height="39" rx="5" class="node owned"/><text x="85" y="76.5" class="node-title">Recent-message cache</text><text x="85" y="89.5" class="node-sub">50 entries per conversation</text><rect x="195" y="59" width="160" height="39" rx="5" class="node owned"/><text x="275" y="76.5" class="node-title">Idempotency lookup</text><text x="275" y="89.5" class="node-sub">Request key + saved result</text><path d="M85 98V112H180V124 M275 98V112H180" class="wire"/><rect x="56" y="124" width="248" height="28" rx="5" class="node owned"/><text x="180" y="142" class="node-title">HikariCP pooled MySQL</text><path d="M180 152V161" class="wire"/><text x="180" y="177" class="node-sub">Node-scoped messages · idempotency records</text></svg><figcaption>Logical replica separation in the database; this is not a claim of three physically independent database servers.</figcaption></figure><h6>Duplicate requests and session guarantees</h6><p>Client request keys and recorded outcomes let the write path detect retries. Session state records the last committed write and last seen version, allowing the read path to reject older observed versions. Recovery copies missing committed messages and associated retry records.</p><div class="cust-links"><a href="https://github.com/aruns-ue25/DS-Messaging-System/blob/main/src/main/java/com/dsmessaging/service/MessageStore.java" target="_blank" rel="noopener noreferrer">MessageStore ↗</a><a href="https://github.com/aruns-ue25/DS-Messaging-System/blob/main/src/main/java/com/dsmessaging/service/IdempotencyStore.java" target="_blank" rel="noopener noreferrer">IdempotencyStore ↗</a></div></section>
+<section class="cust-section" id="ds-testing" aria-labelledby="ds-testing-title"><p class="cust-kicker">05 / QUALITY &amp; OBSERVABILITY</p><h5 id="ds-testing-title">Make failure behavior inspectable.</h5><p>I authored a ten-scenario integration harness and detailed metrics collection. The dashboard exposes consistency controls, replication behavior and quorum reads. Metrics include cache hits/misses, read and write latency, quorum results, stale-read prevention and recovery activity.</p><ul class="cust-checks"><li>Quorum acknowledgement thresholds and replication</li><li>Session-version checks and retry handling</li><li>Node failure, recovery and stale replica behavior</li><li>Persistent message storage and cache behavior</li><li>Dashboard-based interactive demonstrations</li></ul><div class="cust-links"><a href="https://github.com/aruns-ue25/DS-Messaging-System/commit/7f6a481ee79fdc26d7390d96525088ca2a6f1315" target="_blank" rel="noopener noreferrer">Integration harness &amp; metrics ↗</a><a href="https://github.com/aruns-ue25/DS-Messaging-System/commit/d6747579230edf2d31d45e4725c805980ef2b0f5" target="_blank" rel="noopener noreferrer">Dashboard controls ↗</a></div><p>These are implementation and scenario-coverage claims, not independently benchmarked availability or throughput results.</p></section>
+<section class="cust-section" id="ds-evidence" aria-labelledby="ds-evidence-title"><p class="cust-kicker">06 / IMPLEMENTATION EVIDENCE</p><h5 id="ds-evidence-title">Inspect my distributed-systems work.</h5><div class="cust-evidence"><a href="https://github.com/aruns-ue25/DS-Messaging-System/pull/7" target="_blank" rel="noopener noreferrer"><strong>Replication &amp; read repair · PR #7 ↗</strong><span>Merged — consistency policies and read repair</span></a><a href="https://github.com/aruns-ue25/DS-Messaging-System/pull/6" target="_blank" rel="noopener noreferrer"><strong>Database integration · PR #6 ↗</strong><span>Merged — MySQL persistence</span></a><a href="https://github.com/aruns-ue25/DS-Messaging-System/commits/main/?author=MohamedIlzam" target="_blank" rel="noopener noreferrer"><strong>My authored commits ↗</strong><span>Replication, session consistency, cache and tests</span></a><a href="https://github.com/aruns-ue25/DS-Messaging-System/blob/main/src/main/java/com/dsmessaging/server/ServerNode.java" target="_blank" rel="noopener noreferrer"><strong>ServerNode implementation ↗</strong><span>Write coordination, latest reads and recovery</span></a><a href="https://github.com/aruns-ue25/DS-Messaging-System" target="_blank" rel="noopener noreferrer"><strong>Complete team source code ↗</strong><span>Java, gRPC, consensus and dashboard</span></a></div></section></div>
             </article>
             <article class="feature reverse reveal" id="override">
                 <div class="feature-copy">
                     <p class="eyebrow">GAME DEVELOPMENT &amp; AI</p>
-                    <h3>OVERRIDE</h3>
+                    <div class="feature-head"><h3>OVERRIDE</h3><button type="button" class="see-more-btn" aria-expanded="false" aria-controls="override-deep">Technical deep dive <span aria-hidden="true">→</span></button></div>
                     <div class="feature-scroll">
                         <p>A team-built 3D sci-fi FPS in Unity 6 (URP) where rogue security AI units adapt using
                             distinct algorithms.</p>
@@ -261,11 +350,10 @@
                                 Hold, Peek &amp; Fire, Advance, Flank, and Retreat against Peek, Push, and Hide
                                 responses.</li>
                             <li><strong>Online learning &amp; sensors:</strong> Added Laplace-smoothed player-response
-                                modeling plus reusable VisionSensor and HearingSensor systems (39+ Edit Mode tests).
+                                modeling plus reusable VisionSensor and HearingSensor systems with focused Edit Mode tests.
                             </li>
                             <li><strong>3D asset pipeline:</strong> Modeled, UV-mapped, and PBR-textured 5 Blender
-                                assets (Refined Warden at 5,064 tris, Wisp, Rifle, Terminal, Seeker) with 2x weak
-                                points.</li>
+                                asset families (Warden, Wisp, Rifle, Terminal, Seeker), with reusable visual prefabs and weak-point colliders.</li>
                         </ul>
                     </div>
                     <ul class="tags">
@@ -286,56 +374,297 @@
                             </div>
                             <video controls muted playsinline hidden aria-label="OVERRIDE gameplay demo"></video>
                         </div>
-                        <div class="arch-layer">
-                            <a class="arch-link" href="media/override-architecture.png" target="_blank"
-                                rel="noopener"><img src="media/override-architecture.png"
-                                    alt="OVERRIDE Expectimax AI and sensor architecture diagram"
-                                    loading="lazy"><span>Open full diagram</span></a>
-                            <div class="arch-placeholder" hidden><span>ARCHITECTURE BLUEPRINT</span><small>Drop
-                                    <code>media/override-architecture.png</code> to display</small></div>
-                        </div>
                     </div>
-                    <div class="mode-pill" data-active="demo" role="tablist" aria-label="OVERRIDE view mode"><span
-                            class="pill-thumb" aria-hidden="true"></span><button type="button" role="tab"
-                            aria-selected="true" data-mode="demo">Demo</button><button type="button" role="tab"
-                            aria-selected="false" data-mode="arch">Architecture</button></div>
                     <div class="decision" aria-label="Illustrative Warden decision model"><span>Warden evaluates</span>
                         <div><b>Peek</b><b>Push</b><b>Hide</b></div>
                     </div>
                 </div>
+            <div class="feature-deep cust-deep override-deep" id="override-deep" aria-hidden="true" inert tabindex="0" role="region" aria-labelledby="override-deep-title">
+<p class="eyebrow">ENGINEERING CONTRIBUTIONS &amp; ARCHITECTURE</p><h4 id="override-deep-title">Under the hood.</h4><p class="cust-role">CORE DEVELOPER · WARDEN AI · GAMEPLAY &amp; 3D ASSETS</p><p class="cust-intro">In this four-member Unity 6 / URP game, I was the Core Developer and Warden (Duelist) AI engineer. I independently implemented the Warden's decision logic, adaptive response model, reusable perception sensors, gameplay integration and several custom visual assets, within a shared multi-agent game architecture.</p><div class="cust-metrics"><div><b>43</b><span>Authored commits</span></div><div><b>01</b><span>Merged pull request</span></div><div><b>02</b><span>Expectimax action turns</span></div><div><b>05</b><span>Custom visual assets</span></div></div><p class="cust-note">Authored commits and PR status verified on main, 30 Nov 2026. Five asset families and two decision turns are implementation scope, not performance metrics.</p><nav class="cust-jump" aria-label="Technical deep dive sections"><a href="#ov-owned">My work</a><a href="#ov-architecture">Architecture</a><a href="#ov-depth">AI & learning</a><a href="#ov-sensors">Sensors & art</a><a href="#ov-testing">Testing</a><a href="#ov-evidence">Evidence</a></nav><section class="cust-section" id="ov-owned" aria-labelledby="ov-owned-title"><p class="cust-kicker">01 / INDIVIDUAL OWNERSHIP</p><h5 id="ov-owned-title">What I independently implemented.</h5><div class="cust-owned"><div class="cust-item-meta"><span>INTELLIGENT SYSTEMS</span><a href="https://github.com/Shajeeve567/OVERRIDE/pull/2" target="_blank" rel="noopener noreferrer">PR #2 ↗</a></div><h6>Pure C# depth-2 Expectimax brain</h6><p>Designed the Warden decision engine with two Warden action turns, probabilistic player response branches and a configurable evaluation function. Implemented action validity, expected utility, safe fallbacks and candidate-score diagnostics.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>ONLINE ADAPTATION</span><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Scripts/AI/Warden/WardenResponseProbabilityModel.cs" target="_blank" rel="noopener noreferrer">View source ↗</a></div><h6>Laplace-smoothed player-response model</h6><p>Implemented direct-observation frequency updates for Peek, Push and Hide with pseudocounts, monotonic observation sequence validation and normalized response probabilities. The model influences the chance-node weighting without neural-network training.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>GAMEPLAY INTEGRATION</span><a href="https://github.com/Shajeeve567/OVERRIDE/commit/ca2e56321ad10b95cb89e248efafc8ef19ea48c6" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Warden controller and tactical adapter</h6><p>Implemented the gameplay controller, cover points, Warden weapon integration and adapter tests. Connected the abstract brain to Unity observations, movement commands and runtime diagnostics; hardened integration and exported a portable prefab.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>PERCEPTION</span><a href="https://github.com/Shajeeve567/OVERRIDE/commit/5bccafbd75e052da55803d6dbbc1a55674be29c0" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Reusable vision sensor</h6><p>Implemented configurable field of view, range, check interval and obstacle raycasts, with last-seen memory, missing-target handling, gizmos and a standalone visual test scene.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>PERCEPTION</span><a href="https://github.com/Shajeeve567/OVERRIDE/commit/b1e7dd3ffcfe3afa2b51bda6bd209a3c4b650e94" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Reusable hearing sensor</h6><p>Implemented a standalone NoiseBus-based sensor with range and noise-kind filtering, optional obstruction dampening, last-heard metadata, lifecycle-safe subscriptions and focused Edit Mode tests.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>GRAPHICS & ASSETS</span><a href="https://github.com/Shajeeve567/OVERRIDE/pull/2" target="_blank" rel="noopener noreferrer">PR #2 ↗</a></div><h6>Five custom Blender assets</h6><p>Created Warden (including a refined version), Wisp, Rifle, Terminal and Seeker visual assets, with Blender sources, FBX exports, textures, URP materials and reusable prefabs. Corrected visual orientation, scale and weak-point collider setup.</p></div><div class="cust-owned"><div class="cust-item-meta"><span>QUALITY & INTEGRATION</span><a href="https://github.com/Shajeeve567/OVERRIDE/commit/afcf9b1830aeb74044d9413672fd2635f6edb58d" target="_blank" rel="noopener noreferrer">View commit ↗</a></div><h6>Test rigs, debug views and reusable prefabs</h6><p>Added standalone Expectimax and vision test scenes, an ARGUS integration rig, Warden gameplay adapter tests and debugging output. Authored integration fixes and prefab export work.</p></div></section>
+<section class="cust-section" id="ov-architecture" aria-labelledby="ov-architecture-title"><p class="cust-kicker">02 / TEAM SYSTEM ARCHITECTURE</p><h5 id="ov-architecture-title">Four agents, different algorithms.</h5><a class="deep-arch" href="media/override-architecture.png" target="_blank" rel="noopener"><img src="media/override-architecture.png" alt="OVERRIDE game AI, Warden decision and sensor architecture" loading="lazy"><span>Open full architecture diagram ↗</span></a><p>OVERRIDE is a collaborative sci-fi FPS using Unity URP and shared agent contracts. The team uses WorldSnapshot, AgentCommand and IAgentBrain interfaces to separate agent decisions from Unity scene execution.</p><div class="cust-quality"><div><strong>Director / ARGUS Core</strong><span>Simulated annealing · team member's agent</span></div><div><strong>Hunter / Seeker</strong><span>Bayesian belief grid + A* · team member's agent</span></div><div class="mine"><strong>Duelist / Warden</strong><span>Depth-2 Expectimax · my AI ownership</span></div><div><strong>Pathfinder / Wisp</strong><span>Exposure-weighted A* + destination prediction · team member's agent</span></div></div></section>
+<section class="cust-section" id="ov-depth" aria-labelledby="ov-depth-title"><p class="cust-kicker">03 / TECHNICAL DEEP DIVE</p><h5 id="ov-depth-title">Probabilistic decision-making.</h5><h6>Depth-2 Expectimax</h6><p>The pure C# brain evaluates five abstract actions using two Warden turns interleaved with probabilistic player responses. It scores simulated states with configurable utility weights for cover, range, ammunition, damage and desperation, filters invalid options and provides a safe fallback.</p><figure class="cust-figure"><svg viewBox="0 0 360 260" role="img" aria-labelledby="ov-expect-diagram-title ov-expect-diagram-desc"><title id="ov-expect-diagram-title">Depth-two Expectimax evaluation</title><desc id="ov-expect-diagram-desc">Five Warden actions feed chance nodes for Peek, Push and Hide, then another action-response turn and evaluation. Expected values are weighted by learned response probabilities.</desc><rect x="82" y="5" width="196" height="30" rx="5" class="node owned"/><text x="180" y="24" class="node-title">Warden decision state</text><path d="M180 35V48H60V59 M180 48V59 M180 48H300V59" class="wire"/><rect x="4" y="59" width="112" height="35" rx="5" class="node owned"/><text x="60" y="74.5" class="node-title">Action 1</text><text x="60" y="87.5" class="node-sub">Hold</text><rect x="124" y="59" width="112" height="35" rx="5" class="node owned"/><text x="180" y="74.5" class="node-title">Action 2</text><text x="180" y="87.5" class="node-sub">Peek &amp; fire</text><rect x="244" y="59" width="112" height="35" rx="5" class="node owned"/><text x="300" y="74.5" class="node-title">Other actions</text><text x="300" y="87.5" class="node-sub">Advance / flank / retreat</text><path d="M60 94V106H180V117 M180 94V117 M300 94V106H180" class="wire"/><rect x="53" y="117" width="254" height="34" rx="5" class="node owned"/><text x="180" y="132" class="node-title">Chance: player response</text><text x="180" y="145" class="node-sub">Peek · Push · Hide</text><path d="M180 151V163" class="wire"/><rect x="53" y="163" width="254" height="33" rx="5" class="node owned"/><text x="180" y="183.5" class="node-title">Second action + chance turn</text><path d="M180 196V208" class="wire"/><rect x="53" y="208" width="254" height="31" rx="5" class="node owned"/><text x="180" y="227.5" class="node-title">Evaluate expected utility</text><text x="180" y="254" class="node-sub">Choose highest valid expected action score</text></svg><figcaption>Simplified decision-tree structure. The actual brain expands valid actions and weighted chance responses recursively across two Warden turns.</figcaption></figure><aside class="cust-callout"><strong>Engineering decision</strong><p>Expectimax models uncertain player responses using an expected-value calculation rather than assuming a perfectly adversarial player. Keeping the search engine independent of GameObjects makes it easier to test.</p></aside><h6>Adaptive response modeling</h6><p>Instead of a fixed probability distribution, I update response frequencies from discrete, directly observed player behavior. Pseudocount smoothing preserves non-zero probability for unseen responses; monotonically increasing observation sequences reject stale or repeated observations.</p><figure class="cust-figure"><svg viewBox="0 0 360 175" role="img" aria-labelledby="ov-learning-diagram-title ov-learning-diagram-desc"><title id="ov-learning-diagram-title">Online player response probability model</title><desc id="ov-learning-diagram-desc">Confirmed player behavior is classified and counted with pseudocounts, then normalized into probabilities for the chance nodes.</desc><rect x="65" y="5" width="230" height="31" rx="5" class="node owned"/><text x="180" y="24.5" class="node-title">Confirmed player observation</text><path d="M180 36V48H58V60 M180 48V60 M180 48H302V60" class="wire"/><rect x="4" y="60" width="108" height="34" rx="5" class="node owned"/><text x="58" y="75" class="node-title">Peek</text><text x="58" y="88" class="node-sub">count + α</text><rect x="126" y="60" width="108" height="34" rx="5" class="node owned"/><text x="180" y="75" class="node-title">Push</text><text x="180" y="88" class="node-sub">count + α</text><rect x="248" y="60" width="108" height="34" rx="5" class="node owned"/><text x="302" y="75" class="node-title">Hide</text><text x="302" y="88" class="node-sub">count + α</text><path d="M58 94V107H180V118 M180 94V118 M302 94V107H180" class="wire"/><rect x="60" y="118" width="240" height="34" rx="5" class="node owned"/><text x="180" y="133" class="node-title">Normalize response frequencies</text><text x="180" y="146" class="node-sub">pᵢ = (nᵢ + α) / (N + 3α)</text><text x="180" y="167" class="node-sub">Feed probabilities into Expectimax chance nodes</text></svg><figcaption>Laplace-style smoothing keeps all responses possible; sequence validation prevents duplicate or stale observations from biasing the model.</figcaption></figure><aside class="cust-callout"><strong>Learning boundary</strong><p>This is online statistical adaptation, not a trained neural network or reinforcement-learning model.</p></aside><div class="cust-links"><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Scripts/AI/Warden/WardenExpectimaxBrain.cs" target="_blank" rel="noopener noreferrer">Expectimax source ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Scripts/AI/Warden/WardenResponseProbabilityModel.cs" target="_blank" rel="noopener noreferrer">Probability model ↗</a></div></section>
+<section class="cust-section" id="ov-sensors" aria-labelledby="ov-sensors-title"><p class="cust-kicker">04 / PERCEPTION, GAMEPLAY &amp; GRAPHICS</p><h5 id="ov-sensors-title">From abstract AI to a working game.</h5><h6>Reusable perception and runtime integration</h6><p>Vision and hearing expose confirmed observations and remembered positions to the Warden gameplay adapter. The adapter builds the decision state, invokes the pure C# brain and translates decisions through the existing Unity motor and shared command contract.</p><figure class="cust-figure"><svg viewBox="0 0 360 218" role="img" aria-labelledby="ov-sensor-diagram-title ov-sensor-diagram-desc"><title id="ov-sensor-diagram-title">Perception to decision to gameplay</title><desc id="ov-sensor-diagram-desc">Vision and hearing update observed and remembered player information. The gameplay adapter creates a Warden state, calls the pure C# brain and translates its result to Unity commands.</desc><rect x="4" y="5" width="168" height="40" rx="5" class="node owned"/><text x="88" y="23" class="node-title">Vision sensor</text><text x="88" y="36" class="node-sub">FOV · range · obstruction</text><rect x="188" y="5" width="168" height="40" rx="5" class="node owned"/><text x="272" y="23" class="node-title">Hearing sensor</text><text x="272" y="36" class="node-sub">NoiseBus · range · filtering</text><path d="M88 45V57H180V69 M272 45V57H180" class="wire"/><rect x="62" y="69" width="236" height="35" rx="5" class="node owned"/><text x="180" y="84.5" class="node-title">Gameplay state adapter</text><text x="180" y="97.5" class="node-sub">Observed / remembered state</text><path d="M180 104V116" class="wire"/><rect x="62" y="116" width="236" height="36" rx="5" class="node owned"/><text x="180" y="132" class="node-title">Pure C# Expectimax</text><text x="180" y="145" class="node-sub">Valid action + diagnostics</text><path d="M180 152V164" class="wire"/><rect x="62" y="164" width="236" height="35" rx="5" class="node owned"/><text x="180" y="179.5" class="node-title">AgentCommand / Unity adapter</text><text x="180" y="192.5" class="node-sub">Movement · animation intent</text><text x="180" y="214" class="node-sub">Engine-independent logic + scene-specific execution</text></svg><figcaption>My Warden brain and sensors are separated from scene-dependent execution by a gameplay adapter; shared team contracts connect the components.</figcaption></figure><h6>Custom 3D asset pipeline</h6><p>I created and integrated five visual asset families: Warden, Wisp, Rifle, Terminal and Seeker. Blender source meshes, FBX exports, texture maps, URP materials, visual references, prefabs and collider validation support reuse in the team scene.</p><figure class="cust-figure"><svg viewBox="0 0 360 177" role="img" aria-labelledby="ov-asset-diagram-title ov-asset-diagram-desc"><title id="ov-asset-diagram-title">Blender to reusable Unity visual assets</title><desc id="ov-asset-diagram-desc">Custom Blender models pass through mesh export, texture maps, URP material and prefab setup, followed by validation of references and colliders.</desc><rect x="63" y="5" width="234" height="29" rx="5" class="node owned"/><text x="180" y="23.5" class="node-title">Blender modeling / UVs</text><path d="M180 34V44" class="wire"/><rect x="63" y="44" width="234" height="30" rx="5" class="node owned"/><text x="180" y="63" class="node-title">FBX + PBR texture exports</text><path d="M180 74V84" class="wire"/><rect x="63" y="84" width="234" height="34" rx="5" class="node owned"/><text x="180" y="99" class="node-title">Unity URP import</text><text x="180" y="112" class="node-sub">Materials · mesh scale · pivots</text><path d="M180 118V128" class="wire"/><rect x="63" y="128" width="234" height="35" rx="5" class="node owned"/><text x="180" y="143.5" class="node-title">Reusable prefab + validation</text><text x="180" y="156.5" class="node-sub">References · colliders · orientation</text></svg><figcaption>Asset engineering bridges DCC source files, rendering materials, reusable prefabs and gameplay-ready metadata.</figcaption></figure><div class="cust-links"><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Scripts/Sensors/VisionSensor.cs" target="_blank" rel="noopener noreferrer">Vision sensor ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Scripts/Sensors/HearingSensor.cs" target="_blank" rel="noopener noreferrer">Hearing sensor ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Scripts/AI/WardenGameplay/WardenGameplayController.cs" target="_blank" rel="noopener noreferrer">Gameplay adapter ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/tree/main/ArtSource" target="_blank" rel="noopener noreferrer">Blender source assets ↗</a></div></section>
+<section class="cust-section" id="ov-testing" aria-labelledby="ov-testing-title"><p class="cust-kicker">05 / TESTABILITY &amp; VERIFICATION</p><h5 id="ov-testing-title">Test the logic separately from the scene.</h5><p>I built standalone test rigs and Edit Mode tests to exercise the decision model and its integration. The merged Core Developer PR reports seven passing Warden Expectimax tests; a separate, still-open hearing/Seeker PR reports 32 passing Edit Mode tests in its verification notes.</p><ul class="cust-checks"><li>Expected utility, action validity and safe fallback</li><li>Observed player response probabilities and sequence checks</li><li>Vision range, FOV and obstruction scenarios</li><li>Hearing range, type filtering and obstruction behavior</li><li>Warden gameplay adapter and ARGUS integration</li><li>Asset orientation, material and collider validation</li></ul><div class="cust-links"><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Tests/Editor/WardenExpectimaxBrainTests.cs" target="_blank" rel="noopener noreferrer">Expectimax tests ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Tests/Editor/WardenGameplay/WardenGameplayAdapterTests.cs" target="_blank" rel="noopener noreferrer">Gameplay adapter tests ↗</a><a href="https://github.com/Shajeeve567/OVERRIDE/blob/main/Assets/Tests/Editor/Sensors/HearingSensorTests.cs" target="_blank" rel="noopener noreferrer">Hearing tests ↗</a></div><aside class="cust-callout"><strong>Verification scope</strong><p>PR #2 is merged; PR #4 is open. Hearing and gameplay work also have attributable commits on main. Reported test results are historical PR verification, not a fresh Unity test run.</p></aside></section>
+<section class="cust-section" id="ov-evidence" aria-labelledby="ov-evidence-title"><p class="cust-kicker">06 / IMPLEMENTATION EVIDENCE</p><h5 id="ov-evidence-title">Explore my AI and graphics work.</h5><div class="cust-evidence"><a href="https://github.com/Shajeeve567/OVERRIDE/pull/2" target="_blank" rel="noopener noreferrer"><strong>Core Developer implementation · PR #2 ↗</strong><span>Merged — assets, vision and Expectimax</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/pull/4" target="_blank" rel="noopener noreferrer"><strong>Seeker and hearing sensor · PR #4 ↗</strong><span>Open — do not interpret as merged</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/commit/ca2e56321ad10b95cb89e248efafc8ef19ea48c6" target="_blank" rel="noopener noreferrer"><strong>Warden gameplay integration ↗</strong><span>Authored commit — controller, cover and integration tests</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/commits/main/?author=MohamedIlzam" target="_blank" rel="noopener noreferrer"><strong>My authored commits ↗</strong><span>AI, assets, gameplay and testing</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/tree/main/Assets/Scripts/AI/Warden" target="_blank" rel="noopener noreferrer"><strong>Warden AI source ↗</strong><span>Pure C# decision and probability model</span></a><a href="https://github.com/Shajeeve567/OVERRIDE/tree/main/ArtSource" target="_blank" rel="noopener noreferrer"><strong>3D asset source ↗</strong><span>Blender models and related files</span></a></div></section></div>
             </article>
-            <div class="section-head secondary">
-                <h2>More projects<span>.</span></h2>
-            </div>
-            <div class="cards reveal">
-                <article>
-                    <p class="eyebrow">SPRING BOOT · REACT</p>
-                    <h3>Kodikara Bake House</h3>
-                    <p>Bakery operations platform. I built management APIs and interfaces, added Cypress coverage, and
-                        deployed the Dockerized backend.</p><a
-                        href="https://github.com/MohamedIlzam/Bakery-Management-System-Project">GitHub</a> <a
-                        href="https://bakery-management-system-project.vercel.app">Live demo</a>
-                </article>
-                <article>
-                    <p class="eyebrow">REACT · TYPESCRIPT</p>
-                    <h3>BrandForge 2.0</h3>
-                    <p>A brand strategy workspace with a resizable split pane, conversational tools, and a live concept
-                        canvas.</p><a href="https://github.com/MohamedIlzam/BrandForge-app">GitHub</a> <a
-                        href="https://brand-forge-app.vercel.app">Live demo</a>
-                </article>
-                <article>
-                    <p class="eyebrow">JAVA · SPRING DATA JPA</p>
-                    <h3>SkillShare</h3>
-                    <p>A peer-to-peer skill exchange. I built the multi-criteria search with composable JPA
-                        Specifications.</p><a href="https://github.com/MohamedIlzam/Skill-Share-personal">GitHub</a>
-                </article>
-                <article>
-                    <p class="eyebrow">C · LEX/YACC</p>
-                    <h3>TaskLang++</h3>
-                    <p>A domain-specific language for describing task schedules and automation pipelines.</p><a
-                        href="https://github.com/MohamedIlzam/TaskLang-Assignment">GitHub</a>
-                </article>
-            </div>
+            <section id="more-projects" aria-labelledby="more-projects-title">
+                <div class="section-head secondary">
+                    <h2 id="more-projects-title">More projects<span>.</span></h2>
+                    <button class="button more-projects-reset" type="button" hidden>Back to all projects</button>
+                </div>
+                <div class="cards more-projects-grid reveal">
+                    <article class="tech-stack-anchor more-project" id="kodikara">
+                        <p class="eyebrow">SPRING BOOT · REACT</p>
+                        <h3 tabindex="-1">Kodikara Bake House</h3>
+                        <p class="more-project-intro">A bakery operations platform for managing products, shops, vehicles, and drivers.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for Kodikara Bake House"
+                            aria-expanded="false" aria-controls="kodikara-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details kodikara-deep" id="kodikara-details"
+                            role="region" aria-label="Kodikara technical deep dive" tabindex="0" hidden>
+                            <nav class="kodikara-jump" aria-label="Kodikara project sections">
+                                <a href="#kodikara-overview">Overview</a>
+                                <a href="#kodikara-architecture">Architecture</a>
+                                <a href="#kodikara-workflows">Workflows</a>
+                                <a href="#kodikara-verification">Testing &amp; deployment</a>
+                            </nav>
+
+                            <section id="kodikara-overview" tabindex="-1" aria-labelledby="kodikara-overview-title">
+                                <h4 id="kodikara-overview-title">What I built</h4>
+                                <p>I built Spring Boot REST modules for products, shops, vehicles, and drivers. I also
+                                    worked on account approval and email-based password recovery, Cypress coverage,
+                                    and deployment of the Dockerized backend.</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>Java 17</li><li>Spring Boot 3.5</li><li>Spring Security</li><li>React</li>
+                                    <li>TypeScript</li><li>MySQL</li><li>Docker</li><li>Cypress</li>
+                                </ul>
+                            </section>
+
+                            <section id="kodikara-architecture" tabindex="-1" aria-labelledby="kodikara-architecture-title">
+                                <h4 id="kodikara-architecture-title">System architecture</h4>
+                                <figure class="kodikara-diagram">
+                                    <a href="media/kodikara-architecture.svg" target="_blank" rel="noopener"
+                                        aria-label="Open the full Kodikara architecture diagram in a new tab">
+                                        <img src="media/kodikara-architecture.svg" width="1000" height="350" loading="lazy"
+                                            alt="React browser interface → Vercel API rewrite → Dockerized Spring Boot on Render → MySQL.">
+                                    </a>
+                                    <figcaption>Vercel forwards <code>/api</code> requests to Render. Spring Boot
+                                        handles sessions and business logic, then uses Spring Data JPA and Hibernate to
+                                        persist records in MySQL.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="kodikara-workflows" tabindex="-1" aria-labelledby="kodikara-workflows-title">
+                                <h4 id="kodikara-workflows-title">How the bakery uses it</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Inventory and master data:</strong> Owners maintain products, prices,
+                                        stock, customer shops, drivers, and vehicles.</li>
+                                    <li><strong>Daily distribution:</strong> Sales staff record shop and fair deliveries,
+                                        quantities sent and returned, payments, and outstanding balances.</li>
+                                    <li><strong>Reporting:</strong> Owners can review distribution activity, sales,
+                                        expenses, and profit reports.</li>
+                                </ul>
+                                <p class="kodikara-decision"><strong>Design decision:</strong> I moved driver–vehicle
+                                    assignments to the delivery record so the same vehicle could be used by different
+                                    drivers on different runs.</p>
+                            </section>
+
+                            <section id="kodikara-verification" tabindex="-1" aria-labelledby="kodikara-verification-title">
+                                <h4 id="kodikara-verification-title">Testing &amp; deployment</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Browser tests:</strong> I added Cypress scenarios for management forms
+                                        and delivery workflows. These use mocked API responses to verify browser
+                                        behavior.</li>
+                                    <li><strong>Cloud deployment:</strong> I containerized the backend for Render,
+                                        tuned JVM memory settings, and worked on health checks and API routing. The
+                                        React frontend deploys on Vercel.</li>
+                                </ul>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project/tree/main/frontend/cypress/e2e">Cypress tests</a>
+                                    <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project/blob/main/frontend/vercel.json">Vercel routing</a>
+                                    <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project/blob/main/backend/Dockerfile">Dockerfile</a>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/Bakery-Management-System-Project">GitHub</a>
+                            <a href="https://bakery-management-system-project.vercel.app">Live demo</a>
+                        </div>
+                    </article>
+                    <article class="tech-stack-anchor more-project" id="brandforge">
+                        <p class="eyebrow">REACT · TYPESCRIPT</p>
+                        <h3 tabindex="-1">BrandForge 2.0</h3>
+                        <p class="more-project-intro">A brand strategy workspace with conversational controls and a live concept canvas.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for BrandForge 2.0"
+                            aria-expanded="false" aria-controls="brandforge-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details kodikara-deep" id="brandforge-details" hidden>
+                            <nav class="kodikara-jump" aria-label="BrandForge 2.0 case study sections">
+                                <a href="#bf-overview">Overview</a>
+                                <a href="#bf-architecture">Architecture</a>
+                                <a href="#bf-features">Workspace</a>
+                                <a href="#bf-delivery">Engineering &amp; live</a>
+                            </nav>
+
+                            <section id="bf-overview" tabindex="-1" aria-labelledby="bf-overview-title">
+                                <h4 id="bf-overview-title">What I built</h4>
+                                <p>I built BrandForge 2.0, a Swiss Functional-Modernist brand strategy workspace in TypeScript, React 18, and Vite 5 (44 commits and 2 merged PRs in BrandForge-app, following 6 commits in the v1 prototype).</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>TypeScript 5.2</li><li>React 18.2</li><li>Vite 5.1</li><li>Context API</li><li>CSS Design Tokens</li><li>Lucide React</li><li>Vercel</li>
+                                </ul>
+                            </section>
+
+                            <section id="bf-architecture" tabindex="-1" aria-labelledby="bf-architecture-title">
+                                <h4 id="bf-architecture-title">Workspace architecture</h4>
+                                <figure class="kodikara-diagram">
+                                    <svg viewBox="0 0 360 112" role="img" aria-labelledby="bf-arch-title bf-arch-desc">
+                                        <title id="bf-arch-title">BrandForge split-pane architecture</title>
+                                        <desc id="bf-arch-desc">BrandContext synchronizes the conversational chat space, draggable split-pane resizer, and live concept canvas.</desc>
+                                        <rect x="65" y="4" width="230" height="28" rx="5" class="node owned"/><text x="180" y="22" class="node-title">BrandContext (Global Kit &amp; Tone)</text>
+                                        <path d="M180 32V44H76V56 M180 44H284V56" class="wire"/>
+                                        <rect x="6" y="56" width="140" height="42" rx="5" class="node owned"/><text x="76" y="74" class="node-title">Live Concept Canvas</text><text x="76" y="88" class="node-sub">Slogans · Type · Logo</text>
+                                        <rect x="155" y="64" width="50" height="26" rx="5" class="node"/><text x="180" y="81" class="node-sub">Resizer</text>
+                                        <rect x="214" y="56" width="140" height="42" rx="5" class="node owned"/><text x="284" y="74" class="node-title">AI Chat Space</text><text x="284" y="88" class="node-sub">Presets · Tone pills</text>
+                                    </svg>
+                                    <figcaption>Single-source <code>BrandContext</code> state keeps brand kits, vision prompts, and active logo selections synchronized across both panes.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="bf-features" tabindex="-1" aria-labelledby="bf-features-title">
+                                <h4 id="bf-features-title">Interactive studio features</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>2-pane studio &amp; resizer:</strong> Built a draggable horizontal split-pane divider backed by a tested <code>calculateSplitPercentage</code> utility, adapting to stacked layouts on mobile.</li>
+                                    <li><strong>Conversational controls:</strong> Added quick vision preset chips (Artisanal Coffee, Eco Luxury, Tech SaaS, Minimalist Studio), real-time voice tone alignment pills, and interactive copy cards.</li>
+                                    <li><strong>Custom design system:</strong> Crafted high-contrast Swiss Modernist typography, grid tokens, and functional teal accents (<code>#14b89c</code>) without heavy component library overhead.</li>
+                                </ul>
+                                <p class="kodikara-decision"><strong>Engineering decision:</strong> Typed <code>ChatMessage</code>, <code>PresetPrompt</code>, and <code>ResizerState</code> interfaces cleanly separate workspace layout math from prompt/brand state.</p>
+                            </section>
+
+                            <section id="bf-delivery" tabindex="-1" aria-labelledby="bf-delivery-title">
+                                <h4 id="bf-delivery-title">Deployment &amp; evidence</h4>
+                                <p>Deployed as a production static SPA on Vercel with keyboard-shortcut workflows and full architecture documentation.</p>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://brand-forge-app.vercel.app" target="_blank" rel="noopener">Live demo</a>
+                                    <a href="https://github.com/MohamedIlzam/BrandForge-app/blob/main/README.md" target="_blank" rel="noopener">Architecture README</a>
+                                    <a href="https://github.com/MohamedIlzam/BrandForge" target="_blank" rel="noopener">v1 Prototype</a>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/BrandForge-app">GitHub</a>
+                            <a href="https://brand-forge-app.vercel.app">Live demo</a>
+                        </div>
+                    </article>
+                    <article class="tech-stack-anchor more-project" id="skillshare">
+                        <p class="eyebrow">JAVA · SPRING DATA JPA</p>
+                        <h3 tabindex="-1">SkillShare</h3>
+                        <p class="more-project-intro">A peer-to-peer platform for finding and exchanging skills.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for SkillShare"
+                            aria-expanded="false" aria-controls="skillshare-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details kodikara-deep" id="skillshare-details" hidden>
+                            <nav class="kodikara-jump" aria-label="SkillShare case study sections">
+                                <a href="#ss-overview">Overview</a>
+                                <a href="#ss-architecture">Architecture</a>
+                                <a href="#ss-workflows">Contributions</a>
+                                <a href="#ss-testing">Testing &amp; QA</a>
+                            </nav>
+
+                            <section id="ss-overview" tabindex="-1" aria-labelledby="ss-overview-title">
+                                <h4 id="ss-overview-title">What I built</h4>
+                                <p>Across this peer-to-peer skill exchange platform (54 commits and 2 merged PRs in the team repo; 87 commits and 12 merged PRs in my fork), I built composable multi-criteria search, responsive mobile/admin UI fixes, and Cypress end-to-end test suites.</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>Spring Data JPA</li><li>Thymeleaf</li><li>MySQL</li><li>Docker</li><li>Cypress</li>
+                                </ul>
+                            </section>
+
+                            <section id="ss-architecture" tabindex="-1" aria-labelledby="ss-architecture-title">
+                                <h4 id="ss-architecture-title">System architecture</h4>
+                                <figure class="kodikara-diagram">
+                                    <svg viewBox="0 0 360 112" role="img" aria-labelledby="ss-arch-title ss-arch-desc">
+                                        <title id="ss-arch-title">SkillShare layered Spring Boot architecture</title>
+                                        <desc id="ss-arch-desc">Thymeleaf responsive UI connects through Spring MVC and Security to composable JPA Specifications and MySQL.</desc>
+                                        <rect x="4" y="34" width="96" height="44" rx="5" class="node owned"/><text x="52" y="53" class="node-title">Thymeleaf UI</text><text x="52" y="67" class="node-sub">Responsive + SW</text>
+                                        <path d="M100 56H122" class="wire"/>
+                                        <rect x="122" y="34" width="116" height="44" rx="5" class="node owned"/><text x="180" y="53" class="node-title">Spring Boot 17</text><text x="180" y="67" class="node-sub">MVC · Security · JPA</text>
+                                        <path d="M238 56H260" class="wire"/>
+                                        <rect x="260" y="34" width="96" height="44" rx="5" class="node owned"/><text x="308" y="53" class="node-title">MySQL</text><text x="308" y="67" class="node-sub">skillshare_db</text>
+                                    </svg>
+                                    <figcaption>Server-rendered Thymeleaf views backed by Spring Security, Hibernate/JPA Specifications, and containerized with a Dockerfile.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="ss-workflows" tabindex="-1" aria-labelledby="ss-workflows-title">
+                                <h4 id="ss-workflows-title">My contributions &amp; workflows</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Composable JPA search:</strong> Built multi-criteria skill filtering using Spring Data JPA Specifications rather than brittle raw SQL string concatenation.</li>
+                                    <li><strong>Responsive &amp; PWA fixes:</strong> Redesigned admin and request pages for mobile, cleaned up invalid Tailwind classes, fixed navbar/bottom-tabbar z-index overlays, and resolved Service Worker offline caching bugs.</li>
+                                    <li><strong>Exchange lifecycle:</strong> Supports offering/requesting skills, accept/reject workflows, direct user-to-user messaging, notifications, and mutual ratings.</li>
+                                </ul>
+                            </section>
+
+                            <section id="ss-testing" tabindex="-1" aria-labelledby="ss-testing-title">
+                                <h4 id="ss-testing-title">Cypress E2E stabilization</h4>
+                                <p class="kodikara-decision"><strong>QA discipline:</strong> Eliminated flaky hardcoded DB dependencies by seeding unique skill names per run, fixing cookie isolation in redirect specs, and testing Sprint 4 messaging at 1280×800 viewports.</p>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://github.com/aruns-ue25/Skill-Share" target="_blank" rel="noopener">Team repository</a>
+                                    <a href="https://github.com/MohamedIlzam/Skill-Share-personal" target="_blank" rel="noopener">Personal fork (87 commits)</a>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/Skill-Share-personal">GitHub</a>
+                        </div>
+                    </article>
+                    <article class="tech-stack-anchor more-project" id="tasklang">
+                        <p class="eyebrow">C · LEX/YACC</p>
+                        <h3 tabindex="-1">TaskLang++</h3>
+                        <p class="more-project-intro">A small coursework language for describing task schedules and automation pipelines.</p>
+                        <button class="more-project-open" type="button" aria-label="Project details for TaskLang++"
+                            aria-expanded="false" aria-controls="tasklang-details" hidden>
+                            <span class="more-project-open-label">Project details</span> <span aria-hidden="true">→</span>
+                        </button>
+                        <div class="more-project-details kodikara-deep" id="tasklang-details" hidden>
+                            <nav class="kodikara-jump" aria-label="TaskLang++ case study sections">
+                                <a href="#tl-overview">Overview</a>
+                                <a href="#tl-pipeline">Pipeline</a>
+                                <a href="#tl-grammar">Language design</a>
+                                <a href="#tl-testing">Build &amp; tests</a>
+                            </nav>
+
+                            <section id="tl-overview" tabindex="-1" aria-labelledby="tl-overview-title">
+                                <h4 id="tl-overview-title">What I built</h4>
+                                <p>I designed and implemented TaskLang++, a Domain-Specific Language compiler (<code>tasklang</code>) for task scheduling and automation across 19 commits and 7 merged PRs for SE2052 Programming Paradigms.</p>
+                                <ul class="tags kodikara-tags" aria-label="Technology stack">
+                                    <li>C</li><li>Flex (Lex)</li><li>Bison (Yacc)</li><li>Makefile</li><li>Bash</li>
+                                </ul>
+                            </section>
+
+                            <section id="tl-pipeline" tabindex="-1" aria-labelledby="tl-pipeline-title">
+                                <h4 id="tl-pipeline-title">Compiler pipeline</h4>
+                                <figure class="kodikara-diagram">
+                                    <svg viewBox="0 0 360 112" role="img" aria-labelledby="tl-arch-title tl-arch-desc">
+                                        <title id="tl-arch-title">TaskLang++ compilation pipeline</title>
+                                        <desc id="tl-arch-desc">Source scripts pass through the Flex lexer and Bison parser into C scheduling structures and validation.</desc>
+                                        <rect x="4" y="34" width="76" height="44" rx="5" class="node"/><text x="42" y="53" class="node-title">DSL Script</text><text x="42" y="67" class="node-sub">.tl source</text>
+                                        <path d="M80 56H98" class="wire"/>
+                                        <rect x="98" y="34" width="76" height="44" rx="5" class="node owned"/><text x="136" y="53" class="node-title">Flex Lexer</text><text x="136" y="67" class="node-sub">lexer.l</text>
+                                        <path d="M174 56H192" class="wire"/>
+                                        <rect x="192" y="34" width="76" height="44" rx="5" class="node owned"/><text x="230" y="53" class="node-title">Bison Parser</text><text x="230" y="67" class="node-sub">parser.y</text>
+                                        <path d="M268 56H286" class="wire"/>
+                                        <rect x="286" y="34" width="70" height="44" rx="5" class="node owned"/><text x="321" y="53" class="node-title">C Binary</text><text x="321" y="67" class="node-sub">tasklang</text>
+                                    </svg>
+                                    <figcaption><code>bison -d -v</code> generates <code>parser.tab.c/h</code>; <code>flex</code> generates <code>lex.yy.c</code>; <code>gcc -Wall -g</code> links the <code>tasklang</code> binary.</figcaption>
+                                </figure>
+                            </section>
+
+                            <section id="tl-grammar" tabindex="-1" aria-labelledby="tl-grammar-title">
+                                <h4 id="tl-grammar-title">Language &amp; grammar design</h4>
+                                <ul class="kodikara-points">
+                                    <li><strong>Lexical &amp; grammar rules:</strong> Authored token rules in <code>src/lexer.l</code>, context-free grammar productions in <code>src/parser.y</code>, and shared C data structures in <code>src/tasklang.h</code>.</li>
+                                    <li><strong>Error handling:</strong> Built explicit validation and edge-case error reporting for malformed schedules, missing fields, and invalid task dependencies.</li>
+                                </ul>
+                            </section>
+
+                            <section id="tl-testing" tabindex="-1" aria-labelledby="tl-testing-title">
+                                <h4 id="tl-testing-title">Automated build &amp; test suite</h4>
+                                <p class="kodikara-decision"><strong>Phased delivery:</strong> Built across 8 PR-reviewed phases, including valid schedule suites (Phase 6), invalid edge-case suites (Phase 7), and an automated Bash runner invoked via <code>make test</code> (Phase 8).</p>
+                                <div class="more-project-links kodikara-evidence">
+                                    <a href="https://github.com/MohamedIlzam/TaskLang-Assignment/blob/main/Makefile" target="_blank" rel="noopener">Makefile</a>
+                                    <a href="https://github.com/MohamedIlzam/TaskLang-Assignment/tree/main/src" target="_blank" rel="noopener">Lexer &amp; Parser src</a>
+                                    <a href="https://github.com/MohamedIlzam/TaskLang-Assignment/tree/main/tests" target="_blank" rel="noopener">Test suite</a>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="more-project-links">
+                            <a href="https://github.com/MohamedIlzam/TaskLang-Assignment">GitHub</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
             <details class="experiments">
                 <summary>Experiments</summary>
                 <ul>
@@ -359,7 +688,7 @@
                         href="https://github.com/voantony/OpenCourtVision/pull/96" target="_blank" rel="noopener">View
                         pull request</a>
                 </article>
-                <article>
+                <article class="tech-stack-anchor" id="pylint">
                     <p class="eyebrow">PYLINT · PR #11834 · OPEN</p>
                     <h3>Pyreverse class diagrams</h3>
                     <p>Added a CLI flag and reverse-inheritance indexing to include direct and indirect subclasses, with
@@ -441,7 +770,7 @@
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=mohammedilzam0@gmail.com&su=Software%20Engineering%20%2F%20AI%20Opportunity%20%E2%80%94%20Portfolio%20Inquiry&body=Hi%20Mohamed%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20opportunity.%0A%0ACompany%20%2F%20Team%3A%20%0ARole%3A%20%0ABest%20time%20to%20chat%3A%20%0A%0ABest%20regards%2C"
                     target="_blank" rel="noopener">Gmail</a><a class="button"
                     href="https://github.com/MohamedIlzam">GitHub</a><a class="button" href="media/resume.pdf"
-                    download>Résumé</a></div>
+                    target="_blank" rel="noopener">Résumé</a></div>
         </div>
     </footer>
     <button class="portfolio-chat-launcher" type="button" aria-haspopup="dialog" aria-controls="portfolio-chat" hidden>
