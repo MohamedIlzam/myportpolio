@@ -52,6 +52,10 @@ async function readBody(request) {
 
 async function ask(request) {
   if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405, { Allow: 'POST' })
+  return json({
+    answer: 'The AI portfolio guide is currently under development. In the meantime, feel free to explore my projects above or reach out via Contact!',
+    sources: []
+  })
   const origin = request.headers.get('origin')
   if (origin && origin !== new URL(request.url).origin) return json({ error: 'Use the portfolio to ask questions.' }, 403)
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') ?? '')) {

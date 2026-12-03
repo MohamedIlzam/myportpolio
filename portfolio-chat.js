@@ -23,45 +23,9 @@ function message(text, className) {
 
 async function send(question) {
   if (!question || pending) return
-  pending = true
-  buttons.forEach(button => { button.disabled = true })
   input.value = ''
   message(question, 'portfolio-chat-question')
-  const reply = message('Looking through my project notes…', 'portfolio-chat-reply')
-  try {
-    const response = await fetch('/api/ask', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question, previousQuestion }),
-      signal: AbortSignal.timeout(25_000)
-    })
-    const result = await response.json()
-    reply.textContent = response.ok ? result.answer : result.error
-    if (response.ok && result.sources.length) {
-      const sources = document.createElement('ul')
-      sources.className = 'portfolio-chat-sources'
-      for (const source of result.sources) {
-        const item = document.createElement('li')
-        const link = document.createElement('a')
-        link.href = source.url
-        link.target = '_blank'
-        link.rel = 'noopener noreferrer'
-        link.textContent = source.label
-        item.append(link)
-        sources.append(item)
-      }
-      reply.after(sources)
-      if (!previousQuestion || !/\b(that|those|them|it|this|there)\b|^\s*(and\b|what about\b)/i.test(question)) {
-        previousQuestion = question
-      }
-    }
-  } catch {
-    reply.textContent = 'The guide couldn’t connect. Please try again.'
-  } finally {
-    pending = false
-    buttons.forEach(button => { button.disabled = false })
-    conversation.scrollTop = conversation.scrollHeight
-  }
+  message('The AI portfolio guide is currently under development. In the meantime, feel free to explore my projects above or reach out via Contact!', 'portfolio-chat-reply')
 }
 
 form.addEventListener('submit', event => {
