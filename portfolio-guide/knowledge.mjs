@@ -10,7 +10,7 @@ export const passages = [
     id: 'profile-education',
     title: 'Education, Leadership & Certifications',
     tags: ['education', 'sliit', 'university', 'degree', 'gpa', 'cgpa', 'school', 'alevel', 'edexcel', 'certifications', 'certs', 'ibm', 'edureka', 'deeplearning', 'prefect', 'leadership'],
-    text: 'Education: BSc (Hons) in Computer Science at SLIIT (Oct 2024 – Jul 2028, CGPA 3.3/4.0; coursework in Systems Design, OOP, Distributed Systems, Parallel Computing, Intelligent Systems, Compilers, and Software Quality). Edexcel International A/Ls (2022–2024, Private Candidate): Mathematics, IT & Physics (BBC). Greenwood College Matale (2020–2022): School Prefect, Public Speaking, Football. Certifications: Python for Data Science & AI: Hands-On Development (IBM, Nov 2026), ASP.NET Core Web Development (Edureka, Aug 2026), and Generative AI for Everyone (DeepLearning.AI, Aug 2026).',
+    text: 'Education: BSc (Hons) in Computer Science at SLIIT (Oct 2024 – Jul 2028, CGPA 3.3/4.0; coursework spanning Systems Design, OOP, Distributed Systems, Parallel Computing, Intelligent Systems, Compilers, and Software Quality). Edexcel International A/Ls (2022–2024, Private Candidate): Mathematics, IT & Physics (BBC). Greenwood College Matale (2020–2022): School Prefect, Public Speaking, Football. Certifications: Python for Data Science & AI: Hands-On Development (IBM, Nov 2026), ASP.NET Core Web Development (Edureka, Aug 2026), and Generative AI for Everyone (DeepLearning.AI, Aug 2026).',
     source: { label: 'Education & Certifications', url: '#about' }
   },
   {
@@ -21,108 +21,136 @@ export const passages = [
     source: { label: 'About Mohamed', url: '#about' }
   },
   {
+    id: 'beyond-tech-learning',
+    title: 'Beyond Tech — Side Hustles, Entrepreneurship & Current Learning',
+    tags: ['beyond', 'outside', 'tech', 'hobbies', 'interests', 'entrepreneurship', 'business', 'side', 'hustle', 'hustles', 'shopify', 'dropshipping', 'print', 'demand', 'pod', 'content', 'automation', 'learning', 'currently', 'openclaw', 'dave', 'ebbelaar', 'ai', 'engineering', 'football', 'speaking'],
+    text: 'Beyond software engineering, I have hands-on side-hustle and digital commerce experience—building and testing Shopify stores, dropshipping, Print-on-Demand (which directly inspired me to build the POD Phrase Risk Checker tool), and content automation. That side taught me how products reach customers rather than just how code compiles. Outside work, I also enjoy public speaking, football, and leadership from my time as a school prefect at Greenwood College Matale. Right now, I am actively using and learning OpenClaw and studying AI Engineering (including Dave Ebbelaar’s AI engineering material) to go deeper on agent workflows and reliable production AI systems.',
+    source: { label: 'About Mohamed', url: '#about' }
+  },
+  {
     id: 'profile-skills',
-    title: 'Core Technical Stack & Tools',
+    title: 'Core Technical Stack & Strengths',
     tags: ['skills', 'stack', 'tech', 'languages', 'frameworks', 'java', 'csharp', 'dotnet', 'typescript', 'javascript', 'python', 'c', 'sql', 'react', 'nextjs', 'nestjs', 'spring', 'docker', 'azure', 'aws', 'kafka', 'mysql', 'postgresql', 'redis', 'figma', 'stitch'],
-    text: 'Languages: Java (11/17/21), C# (.NET 9), TypeScript, JavaScript, Python, C, SQL, HTML5, CSS3. Frameworks: Spring Boot, ASP.NET Core, React 19, Next.js 16, NestJS 11, Node.js, Hibernate/JPA, Prisma, Blazor, Flask, Streamlit. Data & Messaging: PostgreSQL (pgvector), MySQL, Redis, Apache Kafka, Azure Event Hubs, gRPC, HikariCP. Cloud, DevOps & QA: Docker/Compose, GitHub Actions CI/CD, Azure (App Services, Blob Storage), AWS (EC2), Vercel, Render, Selenium, Cypress, Jest, pytest, Jira. Design: Figma, Figma Make, Google Stitch.',
+    text: 'My strongest languages from shipped projects are Java (11/17/21), C# (.NET 9), TypeScript/JavaScript, and SQL (PostgreSQL/pgvector, MySQL), backed by solid hands-on work in Python and C. Frameworks & tools: Spring Boot, Spring Security, Spring Data JPA/Hibernate, NestJS 11, ASP.NET Core, Node.js, React 19, Next.js 16, Blazor, Flask, Streamlit, gRPC/Protobuf, Apache Kafka, Azure Event Hubs, Redis, HikariCP, Docker/Compose, GitHub Actions CI/CD, Azure (App Services, Blob Storage), Vercel, Render, Selenium, Cypress, Jest, pytest, and design tooling (Figma, Figma Make, Google Stitch).',
     source: { label: 'Tech Stack', url: '#tech-stack' }
   },
   {
     id: 'custodian-overview',
-    title: 'Custodian — Distributed Client Lifecycle Platform',
-    tags: ['custodian', 'microservices', 'dotnet', 'csharp', 'net9', 'kafka', 'azure', 'mysql', 'react', 'team', 'agile'],
-    text: 'Custodian is a team-built distributed Client Lifecycle Management platform with 4 independently deployable .NET 9 microservices (Identity, Workflow, Documents, Audit), 4 isolated MySQL 8.0 databases, and a React/TypeScript frontend. Across 4 Agile sprints (91 commits and 21 merged PRs), I developed tenant-scoped engagement and approval workflows, audit flags and archiving, hash-verified PDF reporting, Kafka/Azure Event Hubs integration, and the Selenium E2E CI/CD pipeline.',
+    title: 'Custodian — Distributed Client Lifecycle Platform & Ownership',
+    tags: ['custodian', 'microservices', 'dotnet', 'csharp', 'net9', 'kafka', 'azure', 'mysql', 'react', 'team', 'agile', 'ownership', 'teammates'],
+    text: 'Custodian is a team-built distributed Client Lifecycle Management platform spanning 4 independently deployable .NET 9 microservices (Identity, Workflow, Documents, Audit), 4 isolated MySQL data stores, Azure Blob Storage, and a React/TypeScript frontend. I do not claim solo ownership of the entire platform—within the team codebase I authored 91 default-branch commits and 21 merged PRs, personally owning tenant-scoped engagement, approval, audit-flag, and archive workflows, hash-verified Proof-of-Delivery PDF reporting, Kafka/Azure Event Hubs integration, and the Selenium CI/CD pipeline.',
     source: { label: 'Custodian on Portfolio', url: '#custodian' }
   },
   {
     id: 'custodian-audit-events',
     title: 'Custodian — SHA-256 Audit Chain & Kafka/Azure Event Hubs',
     tags: ['custodian', 'audit', 'hash', 'sha256', 'pdf', 'proof', 'delivery', 'kafka', 'event', 'hubs', 'kraft', 'security'],
-    text: 'In Custodian, I implemented Proof-of-Delivery PDF reporting with SHA-256 hash-chain verification so reviewers can detect any tampering across tenant-scoped approval and archive entries. I also integrated Kafka-compatible messaging with Azure Event Hubs using runtime-configurable authentication while retaining local Apache Kafka (KRaft mode) compatibility via Docker Compose.',
+    text: 'In Custodian, I implemented Proof-of-Delivery reporting with SHA-256 hash-chain verification and PDF export so reviewers can detect any tampering across tenant-scoped approval, flag, and archive entries. For asynchronous events across services, I integrated Kafka-compatible messaging with Azure Event Hubs in the cloud using runtime-configurable authentication while preserving local Apache Kafka (KRaft mode) development via Docker Compose.',
     source: { label: 'Custodian Repository', url: 'https://github.com/Shajeeve567/Custodian---Client-Life-Cycle-Management-Platform' }
   },
   {
     id: 'custodian-testing-ci',
-    title: 'Custodian — Selenium E2E Suite & GitHub Actions CI/CD',
-    tags: ['custodian', 'selenium', 'e2e', 'testing', 'qa', 'ci', 'cd', 'github', 'actions', 'staging', 'deployment'],
-    text: 'I built an 11-test Selenium WebDriver E2E regression suite for Custodian covering authentication, RBAC, document workflows, approvals, and audit integrity. I also contributed to GitHub Actions CI/CD pipelines across QA, staging, and production with GitHub Secrets and deployment validation.',
+    title: 'Custodian — Selenium System Suite & Tiered CI/CD',
+    tags: ['custodian', 'selenium', 'e2e', 'testing', 'qa', 'ci', 'cd', 'github', 'actions', 'staging', 'deployment', 'cors', 'bug'],
+    text: 'For Custodian’s quality and delivery pipeline, I contributed the xUnit Selenium WebDriver system-test suite (11 tests covering authentication, RBAC, document workflows, approvals, and audit integrity; 12 methods currently live in the repo) and worked on tiered GitHub Actions CI/CD across QA, staging, and production (13 workflow files total), diagnosing real environment, GitHub Secrets, and CORS deployment failures across Azure App Services and Vercel.',
     source: { label: 'Custodian Live Demo', url: 'https://custodian-client-life-cycle-managem.vercel.app/' }
   },
   {
     id: 'caltrack-overview',
-    title: 'CalTrack — AI-Enabled Sri Lankan Nutrition Tracker',
-    tags: ['caltrack', 'nutrition', 'calorie', 'sri lankan', 'nextjs', 'nestjs', 'react', 'typescript', 'postgresql', 'redis', 'prisma', 'vercel', 'render', 'neon', 'upstash'],
-    text: 'CalTrack is my solo-owned, mobile-first Sri Lankan calorie and weight tracking app (144 commits, 33 merged PRs). It supports Sinhala, Tamil, and English food aliases, local portion units (like plates and hoppers), and WHO South Asian BMI targets. The cloud stack runs Next.js 16 on Vercel, NestJS 11 on Render, Neon PostgreSQL with pgvector, and Upstash Redis with JWT authentication and Redis rate limiting.',
-    source: { label: 'CalTrack Live Staging', url: 'https://caltrack-staging-web.vercel.app/' }
+    title: 'CalTrack — AI-Enabled Sri Lankan Nutrition Platform',
+    tags: ['caltrack', 'nutrition', 'calorie', 'sri lankan', 'nextjs', 'nestjs', 'react', 'typescript', 'postgresql', 'redis', 'vercel', 'render', 'neon', 'upstash'],
+    text: 'CalTrack is my owner-led, mobile-first Sri Lankan calorie and weight tracking platform (144 default-branch commits, 33 merged PRs). It supports composite Sri Lankan meals, Sinhala/Tamil/English food aliases, local serving units (like plates and hoppers), and WHO South Asian BMI targets. I deployed the full cloud stack across Next.js 16 + React 19 on Vercel, NestJS 11 on Render, Neon PostgreSQL with pgvector, and Upstash Redis with JWT/Passport auth and Redis-backed rate limiting.',
+    source: { label: 'CalTrack Live Staging', url: '#caltrack' }
   },
   {
     id: 'caltrack-ai-rag',
-    title: 'CalTrack — Grounded Gemini RAG & Deterministic Math',
+    title: 'CalTrack — Grounded Gemini RAG, Deterministic Math & Verification',
     tags: ['caltrack', 'ai', 'gemini', 'rag', 'pgvector', 'minilm', 'embeddings', 'hallucination', 'tool', 'function', 'calling', 'privacy', 'testing', 'jest'],
-    text: 'To prevent LLM math hallucinations in CalTrack, I kept all calorie and macro calculations deterministic on the server using PostgreSQL food records and gram-based serving conversions. The CalTrack Intelligence Engine (CIE) uses Gemini function-calling with authenticated read-only backend tools, local 384-dim all-MiniLM-L6-v2 ONNX embeddings, pgvector cosine retrieval, explicit user consent/privacy gates, response provenance, and 37+ backend Jest/Supertest and frontend regression check files.',
+    text: 'In CalTrack, I separate language orchestration from factual nutrition math so the LLM cannot hallucinate calories: Gemini function-calling only invokes authenticated backend tools, while all calorie and macro math runs deterministically on the server over PostgreSQL records and gram conversions. The CalTrack Intelligence Engine includes seed-nutrition-rag.ts, local 384-dim all-MiniLM-L6-v2 embeddings, pgvector retrieval, response provenance, explicit privacy gates, bounded orchestration, and 37 repository-level verification files (23 backend Jest specs including cie-coach.service.spec.ts and gemini-coach-orchestration.spec.ts, plus 14 frontend .mjs verification scripts).',
     source: { label: 'CalTrack Repository', url: 'https://github.com/MohamedIlzam/CalTrack' }
   },
   {
     id: 'ds-messaging-overview',
     title: 'Distributed Messaging System — 3-Node Java/gRPC Cluster',
-    tags: ['distributed', 'messaging', 'ds', 'java', 'grpc', 'protobuf', 'raft', 'hlc', 'cluster', 'fault', 'tolerant', 'render'],
-    text: 'Distributed Messaging System is a fault-tolerant 3-node Java 11 / gRPC messaging cluster featuring Raft-based leader election, Hybrid Logical Clocks (HLC), quorum replication, and an interactive web dashboard deployed on Render. As a core contributor (13 commits, 2 merged PRs), I owned the data replication, tunable consistency, async read repair, durable MySQL persistence, caching, and integration verification layer.',
-    source: { label: 'DS Messaging Live Demo', url: 'https://ds-messaging-system.onrender.com/' }
+    tags: ['distributed', 'messaging', 'ds', 'java', 'grpc', 'protobuf', 'raft', 'hlc', 'cluster', 'fault', 'tolerant', 'render', 'ownership', 'teammates'],
+    text: 'Distributed Messaging System is a team-built fault-tolerant 3-node Java 11 / gRPC messaging cluster with Raft-style leader election, Hybrid Logical Clocks (HLC), and a live web dashboard on Render. Within the team cluster, my attributable contributions (13 default-branch commits, 2 merged PRs) focused on tunable replication consistency, asynchronous active read repair, pooled MySQL durability, idempotency, caching, and integration verification.',
+    source: { label: 'DS Messaging Live Demo', url: '#messaging' }
   },
   {
     id: 'ds-messaging-replication',
     title: 'Distributed Messaging — Quorums, Read Repair, MySQL & LRU Cache',
-    tags: ['quorum', 'consistency', 'one', 'all', 'read', 'repair', 'mysql', 'hikaricp', 'lru', 'cache', 'idempotency', 'integration', 'test'],
-    text: 'In Distributed Messaging (PRs #6 and #7), I implemented per-request write consistency levels (ONE, QUORUM, ALL), asynchronous read repair comparing replica commit versions with session-version checks, HikariCP-pooled MySQL persistence for messages and idempotency records, a bounded in-memory LRU recent-message cache, and a 10-scenario integration test harness with metrics collection.',
+    tags: ['quorum', 'consistency', 'one', 'all', 'read', 'repair', 'mysql', 'hikaricp', 'lru', 'cache', 'idempotency', 'integration', 'test', 'cap'],
+    text: 'In Distributed Messaging, I implemented per-request consistency levels (ONE, QUORUM, ALL) trading off latency/availability vs consistency, plus asynchronous active read repair that reconciles stale replicas using Hybrid Logical Clock ordering and session-version checks. I also migrated message and idempotency storage to HikariCP-pooled MySQL to prevent duplicate writes on retry, added a bounded in-memory L1 LRU cache, and built integration scenarios, metrics, and dashboard controls.',
     source: { label: 'DS Messaging Repository', url: 'https://github.com/aruns-ue25/DS-Messaging-System' }
   },
   {
     id: 'override-overview',
-    title: 'OVERRIDE — Unity 6 URP 3D FPS & Expectimax AI',
+    title: 'OVERRIDE — Unity 6 URP 3D FPS, Expectimax AI & Testable Design',
     tags: ['override', 'game', 'unity', 'urp', 'csharp', 'expectimax', 'ai', 'laplace', 'blender', '3d', 'sensor', 'vision', 'hearing', 'warden'],
-    text: 'OVERRIDE is a team-built 3D sci-fi FPS in Unity 6.3 LTS (URP) where rogue AI units adapt using distinct algorithms (43 commits, 2 PRs by me). I implemented the Warden enemy’s pure C# Depth-2 Expectimax decision tree (scoring Hold, Peek & Fire, Advance, Flank, Retreat against Peek, Push, Hide responses) with online Laplace-smoothed player modeling, built reusable 3D VisionSensor and HearingSensor components (39+ Edit Mode tests), and modeled/textured 5 Blender PBR assets (Refined Warden at 5,064 tris, Wisp, Rifle, Terminal, Seeker) with 2x weak-point colliders.',
-    source: { label: 'OVERRIDE Repository', url: 'https://github.com/Shajeeve567/OVERRIDE' }
+    text: 'OVERRIDE is a team-built 3D sci-fi FPS in Unity 6 URP where I authored 43 commits (1 merged PR, 1 open). I kept the Warden enemy’s pure C# depth-2 Expectimax decision brain decoupled from Unity scene objects via data/command contracts so it can be unit-tested in Edit Mode tests—scoring Hold, Peek & Fire, Advance, Flank, and Retreat against Peek, Push, and Hide using a Laplace-smoothed online player model with sequence validation. I also built reusable FOV/raycast/obstruction VisionSensor and HearingSensor components and modeled/textured 5 Blender PBR assets with weak-point hitboxes.',
+    source: { label: 'OVERRIDE Repository', url: '#override' }
   },
   {
     id: 'kodikara-bakery',
-    title: 'Kodikara Bake House — Full-Stack Bakery ERP',
-    tags: ['kodikara', 'bakery', 'spring', 'boot', 'java', 'react', 'typescript', 'mysql', 'aiven', 'docker', 'jvm', 'cypress', 'render', 'vercel'],
-    text: 'Kodikara Bake House is a full-stack bakery operations and sales distribution platform (39 commits, 11 merged PRs) built with Java 17 Spring Boot 3.5.6, Spring Security (BCrypt, owner approval, email password recovery), React/TypeScript, and MySQL on Aiven. I built the Product, Shop, Vehicle, and Driver REST modules, redesigned driver–vehicle assignments per delivery, wrote Cypress E2E tests, and containerized the backend with JVM memory tuning (-XX:+UseSerialGC -XX:MaxRAM=350m) to run reliably inside Render’s 512MB tier.',
+    title: 'Kodikara Bake House — Spring Boot ERP & Production Debugging',
+    tags: ['kodikara', 'bakery', 'spring', 'boot', 'java', 'react', 'typescript', 'mysql', 'aiven', 'docker', 'jvm', 'cypress', 'render', 'vercel', 'bug', 'debugging', 'memory', 'cors'],
+    text: 'Kodikara Bake House is a full-stack bakery operations platform (39 commits, 11 merged PRs in my main repo) built with Java 17 Spring Boot 3.5, Spring Security (BCrypt, owner approval, email password recovery), React/TypeScript, and Aiven MySQL. Beyond building the Product, Shop, Vehicle, and Driver REST modules with DTO mapping and redesigning per-delivery driver–vehicle assignments, a major engineering highlight was debugging split cloud deployment failures—tuning the Dockerized JVM with -XX:+UseSerialGC -XX:MaxRAM=350m to run cleanly inside Render’s 512MB container limit and fixing startup, health-check, CORS, and API routing bugs, alongside Cypress E2E checks.',
     source: { label: 'Kodikara Live Demo', url: 'https://bakery-management-system-project.vercel.app' }
   },
   {
-    id: 'brandforge-skillshare',
-    title: 'BrandForge 2.0 & SkillShare',
-    tags: ['brandforge', 'skillshare', 'react', 'typescript', 'vite', 'split', 'pane', 'spring', 'jpa', 'specifications', 'thymeleaf', 'cypress'],
-    text: 'BrandForge 2.0 (44 commits, live on Vercel) is a Swiss Modernist 2-pane brand strategy workspace in TypeScript, React 18, and Vite 5 with a draggable horizontal split-pane resizer and Context API state. SkillShare (54 team / 87 personal commits) is a Java 17 Spring Boot & Thymeleaf peer-to-peer skill exchange where I built multi-criteria search using composable Spring Data JPA Specifications, responsive/Service Worker fixes, and stabilized Cypress E2E suites.',
+    id: 'brandforge-workspace',
+    title: 'BrandForge 2.0 — Typed React Split-Pane Workspace',
+    tags: ['brandforge', 'react', 'typescript', 'vite', 'split', 'pane', 'frontend', 'ui', 'ux', 'vercel'],
+    text: 'BrandForge 2.0 (44 commits, 2 merged PRs, live on Vercel) is a Swiss Modernist two-pane brand strategy concept workspace built with React 18, TypeScript, Vite 5, Context API, and custom CSS design tokens. It focuses on frontend engineering craft: a custom draggable horizontal split-pane resizer, typed interaction state, conversational presets, and a live visual canvas preview.',
     source: { label: 'BrandForge Live Demo', url: 'https://brand-forge-app.vercel.app' }
   },
   {
-    id: 'tasklang-systems',
-    title: 'TaskLang++, Parallel Computing (OpenMP/MPI/CUDA) & Python Tools',
-    tags: ['tasklang', 'compiler', 'dsl', 'c', 'lex', 'flex', 'yacc', 'bison', 'parallel', 'openmp', 'mpi', 'cuda', 'dna', 'knapsack', 'genetic', 'deap', 'phone', 'transfer', 'flask', 'pod', 'streamlit'],
-    text: 'Systems & experiments: TaskLang++ (19 commits, 7 PRs)—a custom task-scheduling DSL compiler in C, Flex, and Bison with an automated Bash test runner; Pairwise DNA Sequence Distance Matrix parallelized in Serial C, OpenMP 4.5, Open MPI, and CUDA 12; Genetic Algorithms for 0/1 Knapsack in Python/DEAP; Phone Transfer (Python/Flask QR-code LAN file sharing); and POD Phrase Risk Checker (Streamlit, OpenAI API, rapidfuzz rules engine).',
+    id: 'skillshare-platform',
+    title: 'SkillShare — Spring Boot JPA Search & Cypress Stabilization',
+    tags: ['skillshare', 'spring', 'boot', 'java', 'jpa', 'specifications', 'thymeleaf', 'mysql', 'cypress', 'qa', 'testing', 'service worker'],
+    text: 'SkillShare is a Java 17 Spring Boot/MVC/Security, Thymeleaf, and MySQL peer-to-peer skill exchange spanning a team repo (54 authored commits, 4 merged PRs) and a personal development repo (87 commits, 15 merged PRs). My core work included building multi-criteria search with composable Spring Data JPA Specifications, responsive/admin UI and service-worker cache fixes, and stabilizing flaky Cypress E2E flows via controlled test data, cookie isolation, and viewport coverage.',
+    source: { label: 'GitHub Profile', url: 'https://github.com/MohamedIlzam' }
+  },
+  {
+    id: 'tasklang-parallel',
+    title: 'TaskLang++ DSL & Parallel DNA Computing (OpenMP/MPI/CUDA)',
+    tags: ['tasklang', 'compiler', 'dsl', 'c', 'lex', 'flex', 'yacc', 'bison', 'parallel', 'openmp', 'mpi', 'cuda', 'dna'],
+    text: 'On the low-level systems side: TaskLang++ (19 commits, 7 merged PRs) is a custom task-scheduling domain-specific language in C, Flex/Lex, and Bison/Yacc with grammar validation, C data structures, error paths, and automated positive/negative tests via make test. I also implemented a Pairwise DNA Sequence Distance Matrix in coursework comparing serial C (correctness baseline), OpenMP triangular scheduling, MPI cyclic row distribution, and a CUDA kernel—validating every parallel output against the serial reference checksum.',
+    source: { label: 'TaskLang++ Repository', url: 'https://github.com/MohamedIlzam/TaskLang-Assignment' }
+  },
+  {
+    id: 'python-c-utilities',
+    title: 'Python Applied Tools & C Algorithms (POD Checker, Phone Transfer, GA, Yahtzee)',
+    tags: ['pod', 'phrase', 'streamlit', 'openai', 'rapidfuzz', 'phone', 'transfer', 'flask', 'qr', 'genetic', 'deap', 'knapsack', 'yahtzee', 'c', 'python'],
+    text: 'Other focused tools and coursework: POD Phrase Risk Checker (Python/Streamlit, RapidFuzz, cached search evidence, rate/cost limits, and OpenAI rewrite suggestions combining deterministic rules with AI assistance); Phone Transfer (Python/Flask local-network file sharing with QR pairing and zero cloud dependency); Genetic Algorithm 0/1 Knapsack study (Python/DEAP evaluating selection, crossover, mutation, and feasibility on a Pisinger benchmark); and a CLI Yahtzee game written in pure C with a heuristic opponent.',
     source: { label: 'All Projects on GitHub', url: 'https://github.com/MohamedIlzam' }
   },
   {
     id: 'oss-opencourtv-wso2',
-    title: 'Open Source — OpenCourtVision (Merged) & WSO2 Carbon Identity (Open)',
+    title: 'Open Source — OpenCourtVision #96 (Merged) & WSO2 #8480 (Open)',
     tags: ['open', 'source', 'oss', 'pr', 'pull', 'request', 'opencourtvision', 'merged', 'mutation', 'wso2', 'carbon', 'identity', 'api', 'manager', 'soap', 'audit'],
-    text: 'Open-source contributions: 1) OpenCourtVision PR #96 (Merged)—implemented regression tests protecting human-corrected scores during AI rescoring, validating input immutability and model-write restrictions through mutation testing. 2) WSO2 Carbon Identity Framework PR #8480 (Open)—fixed role-membership audit logging in API Manager 4.6.0 with username masking, validated via 8 regression tests and live SOAP requests.',
+    text: 'Open-source PRs: 1) OpenCourtVision PR #96 (Merged)—implemented regression tests protecting human-corrected scores during AI rescoring, validating input immutability and model-write restrictions through mutation testing. 2) WSO2 Carbon Identity Framework PR #8480 (Open / submitted)—fixed role-membership audit logging in API Manager 4.6.0 with username masking, verified with 8 regression tests and live SOAP requests.',
     source: { label: 'OpenCourtVision PR #96', url: 'https://github.com/voantony/OpenCourtVision/pull/96' }
   },
   {
     id: 'oss-pylint-cognee',
-    title: 'Open Source — Pylint & Cognee Community',
-    tags: ['open', 'source', 'oss', 'pr', 'pylint', 'pyreverse', 'python', 'ast', 'cognee', 'nuclino', 'dlt', 'connector', 'rag'],
-    text: 'Additional upstream Python PRs: 1) pylint-dev/pylint PR #11834 (Open on 5.7k-star repo)—added the --all-derived (-D) flag to Pyreverse class diagrams using reverse-inheritance indexing for cross-module and diamond inheritance, verified with 205 passing Pyreverse tests and new regression tests. 2) topoteretes/cognee-community PR #196 (Open)—built a Nuclino data-source connector with incremental sync via lastUpdatedAt and DLT hard-delete tombstones.',
+    title: 'Open Source — Pylint #11834 (Open) & Cognee Community #196 (Open)',
+    tags: ['open', 'source', 'oss', 'pr', 'pylint', 'pyreverse', 'python', 'ast', 'cognee', 'nuclino', 'dlt', 'connector', 'rag', 'merged'],
+    text: 'Submitted upstream Python PRs (both currently open, not yet merged): 1) pylint-dev/pylint PR #11834 (+485/-5 across 9 files on a 5.7k-star repo)—added the opt-in --all-derived (-D) CLI flag to Pyreverse class diagrams with reverse-inheritance indexing for cross-module, multiple, and diamond inheritance, reporting 205 Pyreverse tests passing locally plus new CLI/regression cases. 2) topoteretes/cognee-community PR #196—built a Nuclino data-source connector with workspace discovery, incremental sync via lastUpdatedAt, DLT hard-delete tombstones, and mocked integration tests.',
     source: { label: 'Pylint PR #11834', url: 'https://github.com/pylint-dev/pylint/pull/11834' }
   },
   {
+    id: 'role-fit-breakdown',
+    title: 'Role Fit, Teamwork & Engineering Mindset',
+    tags: ['role', 'fit', 'backend', 'fullstack', 'full-stack', 'ai', 'genai', 'qa', 'sdet', 'devops', 'testing', 'strongest', 'strengths', 'intern', 'teamwork', 'ownership', 'debugging', 'bug'],
+    text: 'By role fit, my strongest evidence is in Backend & Distributed Systems (DS Messaging consistency/read repair/MySQL, Custodian .NET microservices & events, Kodikara Spring Boot) and Full-Stack Software Engineering (CalTrack Next.js/NestJS/PostgreSQL, Custodian, Kodikara, BrandForge). For Applied AI, I focus on practical AI engineering—tool calling, pgvector RAG, provenance, privacy gates, and deterministic guardrails—rather than training ML models from scratch. For QA/SDET and DevOps, I write E2E and unit tests early (Selenium, Cypress, Jest, pytest) and debug real cloud container, CORS, and CI/CD issues.',
+    source: { label: 'GitHub Profile', url: 'https://github.com/MohamedIlzam' }
+  },
+  {
     id: 'recruiter-hiring-fit',
-    title: 'Why Hire Mohamed — Role Fit & Engineering Differentiators',
+    title: 'Why Hire Mohamed — Differentiators & Summary',
     tags: ['hire', 'why', 'fit', 'strengths', 'standout', 'recruiter', 'hr', 'interview', 'backend', 'fullstack', 'ai', 'devops', 'qa', 'best', 'projects'],
-    text: 'What sets me apart as an intern candidate is shipping production-deployed systems beyond basic CRUD: a 4-microservice .NET 9 platform with SHA-256 audit chains and 11 Selenium E2E CI tests (Custodian), a pgvector RAG + Gemini tool-calling app with deterministic server math (CalTrack), a 3-node Java/gRPC Raft cluster with async read repair (DS Messaging), and real upstream open-source PRs including a merged mutation-testing PR in OpenCourtVision plus PRs to WSO2, Pylint, and Cognee. I onboard quickly into large existing codebases and write automated tests from day one.',
+    text: 'What sets me apart as an intern candidate is shipping inspectable, failure-aware systems beyond basic CRUD: tunable quorums and async read repair in a 3-node Java/gRPC cluster (DS Messaging), SHA-256 audit chains and Kafka/Event Hubs across 4 .NET 9 microservices (Custodian), deterministic server math paired with Gemini RAG in CalTrack, real upstream open-source work (OpenCourtVision PR #96 merged, plus open PRs to Pylint, Cognee Community, and WSO2), and the habit of pairing features with automated tests and container debugging.',
     source: { label: 'GitHub Profile', url: 'https://github.com/MohamedIlzam' }
   }
 ]
