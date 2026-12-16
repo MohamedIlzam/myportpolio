@@ -786,17 +786,18 @@
             <form method="dialog"><button class="portfolio-chat-close" type="submit" aria-label="Close guide">×</button></form>
         </header>
         <div class="portfolio-chat-body" aria-label="Conversation" role="log" aria-relevant="additions text">
-            <p>Hi! I can tell you about my work on Custodian.</p>
+            <p>Hi! Ask me anything about my projects, tech stack, open-source work, or experience.</p>
         </div>
         <div class="portfolio-chat-starters" aria-label="Suggested questions">
+            <button type="button">Why should we hire you?</button>
+            <button type="button">Tell me about CalTrack’s AI</button>
             <button type="button">What did you build on Custodian?</button>
-            <button type="button">How did you verify the audit trail?</button>
         </div>
         <form class="portfolio-chat-form">
             <label for="portfolio-question">Your question</label>
             <div>
-                <input id="portfolio-question" type="text" maxlength="300" required autocomplete="off"
-                    placeholder="Ask about Custodian" autofocus>
+                <input id="portfolio-question" type="text" maxlength="350" required autocomplete="off"
+                    placeholder="Ask about my projects, stack, or experience..." autofocus>
                 <button type="submit">Send</button>
             </div>
         </form>

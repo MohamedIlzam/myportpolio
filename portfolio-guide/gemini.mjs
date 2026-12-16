@@ -7,10 +7,14 @@ export async function gemini(key, model, operation, body) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(10_000)
+      signal: AbortSignal.timeout(18_000)
     }
   )
-  if (!response.ok) throw new Error(`Gemini ${operation} returned ${response.status}`)
+  if (!response.ok) {
+    const err = new Error(`Gemini ${operation} returned ${response.status}`)
+    err.status = response.status
+    throw err
+  }
   return response.json()
 }
 

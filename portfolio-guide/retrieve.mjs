@@ -1,50 +1,71 @@
-import index from './index.mjs'
-import { embed, embeddingModel } from './gemini.mjs'
+import { passages } from './knowledge.mjs'
 
-const stopWords = new Set('about and are can could did do does for how into made me more my on show tell that the their this what when where which why will with work would you your custodian'.split(' '))
-const followUp = /\b(that|those|them|it|this|there)\b|^\s*(and\b|what about\b)/i
+const stopWords = new Set(
+  'a about all am an and any are as at be been being built but by can could did do does for from get had has have he her him his how i if in into is it its just me more most my of on or our out please really say she should show some tell than that the their them then there these they this those to too up us very want was we were what when where which who why will with work would you your'.split(' ')
+)
 
-function terms(text) {
-  return new Set((text.toLowerCase().match(/[a-z0-9]+/g) ?? [])
-    .filter(word => word.length > 2 && !stopWords.has(word))
-    .map(word => word === 'built' ? 'build' : word.replace(/(?:ies|ing|ed|s)$/, suffix => suffix === 'ies' ? 'y' : '')))
+function tokenize(text) {
+  return [...new Set(
+    (String(text || '').toLowerCase().match(/[a-z0-9#+]+/g) ?? [])
+      .filter(word => word.length > 1 && !stopWords.has(word))
+      .map(word => word.replace(/(?:ies|ing|ed|s)$/, suffix => suffix === 'ies' ? 'y' : ''))
+  )]
 }
 
-function similarity(left, right) {
-  let dot = 0
-  let leftNorm = 0
-  let rightNorm = 0
-  for (let i = 0; i < left.length; i++) {
-    dot += left[i] * right[i]
-    leftNorm += left[i] ** 2
-    rightNorm += right[i] ** 2
-  }
-  return dot / (Math.sqrt(leftNorm * rightNorm) || 1)
-}
+const BROAD_IDS = [
+  'recruiter-hiring-fit',
+  'profile-about',
+  'custodian-overview',
+  'caltrack-overview',
+  'ds-messaging-overview',
+  'oss-opencourtv-wso2'
+]
 
-export async function retrieve(question, previousQuestion, key) {
-  const context = previousQuestion && followUp.test(question) ? previousQuestion : ''
-  const queryTerms = terms(question)
-  const contextTerms = terms(context)
-  const semantic = index.embeddingModel === embeddingModel
-  const queryVector = semantic
-    ? await embed(key, [question, context].filter(Boolean).join(' | Context: '), 'RETRIEVAL_QUERY')
-    : null
+export function retrieve(question, history = []) {
+  const recentUser = history
+    .filter(m => m.role === 'user')
+    .slice(-2)
+    .map(m => m.content)
+    .join(' ')
 
-  return index.passages.map(passage => {
-    const titleTerms = terms(passage.title)
-    const passageTerms = terms(passage.text)
-    const lexical = [...queryTerms].reduce((score, word) =>
-      score + (titleTerms.has(word) ? 4 : passageTerms.has(word) ? 2 : 0), 0)
-    const related = [...contextTerms].some(word => passageTerms.has(word)) ? 1 : 0
-    const vectorScore = queryVector ? similarity(queryVector, passage.vector) : 0
-    const overview = /\bcustodian\b/i.test(question) && queryTerms.size === 0 &&
-      (passage.id === 'my-contribution' || passage.id === 'services-and-data')
-    return { passage, score: lexical + related + Number(overview) + vectorScore * 8,
-      relevant: lexical > 0 || related > 0 || overview || vectorScore > 0.56 }
+  const qTerms = tokenize(question)
+  const ctxTerms = tokenize(recentUser)
+
+  const isBroad = /\b(hire|standout|strength|best|summary|overview|tell me about (yourself|him|mohamed|ilzam)|who are you|hello|hi|hey)\b/i.test(question)
+
+  const scored = passages.map(p => {
+    const titleTerms = new Set(tokenize(p.title))
+    const tagTerms = new Set(p.tags.flatMap(t => tokenize(t)))
+    const textTerms = new Set(tokenize(p.text))
+
+    let score = 0
+    for (const term of qTerms) {
+      if (tagTerms.has(term)) score += 6
+      else if (titleTerms.has(term)) score += 5
+      else if (textTerms.has(term)) score += 2
+    }
+    for (const term of ctxTerms) {
+      if (tagTerms.has(term) || titleTerms.has(term)) score += 1.5
+    }
+    return { passage: p, score }
   })
-    .filter(result => result.relevant)
-    .sort((left, right) => right.score - left.score)
-    .slice(0, 3)
-    .map(result => result.passage)
+
+  const matched = scored
+    .filter(item => item.score >= 2)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5)
+    .map(item => item.passage)
+
+  if (isBroad || matched.length === 0) {
+    const byId = new Map(passages.map(p => [p.id, p]))
+    const broad = BROAD_IDS.map(id => byId.get(id)).filter(Boolean)
+    const merged = [...matched]
+    for (const p of broad) {
+      if (merged.length >= 6) break
+      if (!merged.some(m => m.id === p.id)) merged.push(p)
+    }
+    return merged
+  }
+
+  return matched
 }
