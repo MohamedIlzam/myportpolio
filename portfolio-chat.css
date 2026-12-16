@@ -14,33 +14,55 @@
 }
 .portfolio-chat-launcher > span:last-child { position: relative; }
 .portfolio-mascot {
-  position: absolute;
-  z-index: -1;
-  width: 2.9rem;
-  height: 2.75rem;
-  right: .25rem;
-  top: -1.8rem;
-  border: 2px solid var(--accent);
-  border-radius: 45% 52% 43% 50%;
-  background: #233b30;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 26;
   opacity: 0;
-  transform: translate(2rem, 1.65rem) rotate(25deg);
-  transition: opacity .35s, transform .45s cubic-bezier(.2,.7,.2,1);
+  transition: opacity .15s;
 }
-.portfolio-mascot::after {
-  content: '';
-  position: absolute;
-  top: .65rem;
-  left: .65rem;
-  width: .3rem;
-  height: .42rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: .85rem 0 var(--accent);
-}
-.portfolio-chat-launcher.peek .portfolio-mascot {
+.portfolio-chat-launcher.dropped .portfolio-mascot {
   opacity: 1;
-  transform: translateY(-.35rem) rotate(12deg);
+}
+.portfolio-mascot-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.mascot-rope {
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-dasharray: 4 2;
+  opacity: .75;
+}
+.mascot-limb, .mascot-leg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mascot-torso, .mascot-head, .mascot-skin {
+  fill: #233b30;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+}
+.mascot-boot, .mascot-hair, .mascot-eye {
+  fill: var(--accent);
+}
+.mascot-harness {
+  fill: none;
+  stroke: var(--panel);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: .85;
+}
+.mascot-smile {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  stroke-linecap: round;
 }
 .portfolio-chat {
   width: min(25rem, calc(100% - 2rem));
