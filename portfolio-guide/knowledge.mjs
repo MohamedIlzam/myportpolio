@@ -2,8 +2,8 @@ export const passages = [
   {
     id: 'profile-about',
     title: 'About Mohamed Ilzam & Contact',
-    tags: ['about', 'who', 'bio', 'contact', 'email', 'linkedin', 'github', 'intern', 'internship', 'sri lanka', 'resume'],
-    text: 'Mohamed Ilzam is a BSc (Hons) Computer Science undergraduate at SLIIT in Sri Lanka (Oct 2024 – Jul 2028, CGPA 3.3/4.0) targeting Software Engineering, Backend, Full-Stack, Applied AI, or QA/DevOps internships. He can be reached via email at mohammedilzam0@gmail.com, on LinkedIn (ilzam-ibrahim), or on GitHub (MohamedIlzam). For specific internship start dates, duration, or compensation details, recruiters can email him directly.',
+    tags: ['about', 'who', 'bio', 'contact', 'email', 'linkedin', 'github', 'intern', 'internship', 'sri lanka', 'malabe', 'age', 'resume', 'relocation', 'australia', 'international'],
+    text: 'Mohamed Ilzam (Ilzam M.I.M) is a 20-year-old BSc (Hons) Computer Science undergraduate at SLIIT based in the Malabe area, Sri Lanka (Oct 2024 – Jul 2028, CGPA 3.3/4.0), targeting Software Engineering, Backend, Full-Stack, Applied AI, or QA/DevOps internships. He is also open to international opportunities and exploring relocation paths (including Australia) for postgraduate study or career growth. He can be reached via email at mohammedilzam0@gmail.com, on LinkedIn (ilzam-ibrahim), or on GitHub (MohamedIlzam). For specific internship start dates, duration, or compensation details, recruiters can email him directly.',
     source: { label: 'About & Contact', url: '#about' }
   },
   {
@@ -23,8 +23,22 @@ export const passages = [
   {
     id: 'beyond-tech-learning',
     title: 'Beyond Tech — Side Hustles, Entrepreneurship & Current Learning',
-    tags: ['beyond', 'outside', 'tech', 'hobbies', 'interests', 'entrepreneurship', 'business', 'side', 'hustle', 'hustles', 'shopify', 'dropshipping', 'print', 'demand', 'pod', 'content', 'automation', 'learning', 'currently', 'openclaw', 'dave', 'ebbelaar', 'ai', 'engineering', 'football', 'speaking'],
-    text: 'Beyond software engineering, I have hands-on side-hustle and digital commerce experience—building and testing Shopify stores, dropshipping, Print-on-Demand (which directly inspired me to build the POD Phrase Risk Checker tool), and content automation. That side taught me how products reach customers rather than just how code compiles. Outside work, I also enjoy public speaking, football, and leadership from my time as a school prefect at Greenwood College Matale. Right now, I am actively using and learning OpenClaw and studying AI Engineering (including Dave Ebbelaar’s AI engineering material) to go deeper on agent workflows and reliable production AI systems.',
+    tags: ['beyond', 'outside', 'tech', 'hobbies', 'interests', 'entrepreneurship', 'entrepreneurial', 'business', 'side', 'hustle', 'hustles', 'llc', 'ein', 'appereliumwear', 'teepublic', 'shopify', 'dropshipping', 'print', 'demand', 'pod', 'content', 'automation', 'b2b', 'learning', 'currently', 'openclaw', 'dave', 'ebbelaar', 'ai', 'engineering', 'football', 'speaking'],
+    text: 'Outside university coursework, I test lean real-world business models to see how products go from idea to market: in 2026 I formed a US-registered LLC with an EIN for digital ventures and international payments, launched AppereliumWear (a TeePublic print-on-demand storefront with minimalist, cat-themed, and sarcastic typography designs built in Figma and Canva—which also inspired POD Phrase Risk Checker), experimented with Shopify stores and dropshipping, and ran automated AI and History content pipelines alongside small B2B tool experiments, favoring fast validation over over-planning. Outside work, I also enjoy public speaking, football, and leadership from being a school prefect at Greenwood College Matale. Currently, I am actively using and learning OpenClaw and studying AI Engineering (including Dave Ebbelaar’s material) to sharpen agent workflows and reliable production AI systems.',
+    source: { label: 'About Mohamed', url: '#about' }
+  },
+  {
+    id: 'work-style-mindset',
+    title: 'Work Style, Personality & Team Fit',
+    tags: ['work', 'style', 'mindset', 'personality', 'intp', 'culture', 'fit', 'team', 'collaboration', 'values', 'feedback', 'communication', 'environment', 'relocation', 'international', 'australia', 'age', 'strengths'],
+    text: 'As an INTP, I am introspective, analytical, independent, and direct. I prefer plain-spoken truth, clear reasoning, and actionable feedback over corporate fluff or sugar-coating—if something is flawed, I want to hear why directly so I can fix it. Across engineering and logistics, I am optimization-driven and lean: I look for bottlenecks, automate repetitive work, and prefer building from fundamentals under tight constraints rather than waiting for step-by-step instructions. In small teams and open-source PR reviews, I take full ownership of my modules and value clear scope, substance over hype, and growth-oriented teams that reward curiosity and independence.',
+    source: { label: 'About Mohamed', url: '#about' }
+  },
+  {
+    id: 'personal-interests-taste',
+    title: 'Creative Interests, Fitness, Tinkering & Entertainment Taste',
+    tags: ['hobbies', 'hobby', 'interests', 'outside', 'free', 'time', 'fun', 'icebreaker', 'watch', 'tv', 'series', 'shows', 'movies', 'film', 'fitness', 'nutrition', 'design', 'canva', 'figma', 'history', 'car', 'van', 'toyota', 'noah', 'dark', 'from', 'chernobyl', 'boys'],
+    text: 'Outside coding, I design minimalist, cat-themed, and sarcastic typography graphics in Figma and Canva, follow both history and emerging tech media, and take a structured, analytical approach to fitness by consistently tracking daily nutrition, calories, and protein toward strength goals. I also like practical hardware setups and keeping older gear running well (I drive a 2001 Toyota Noah manual diesel van). For entertainment, I’m into dark mystery/thrillers like Dark and From, grounded historical drama like Chernobyl, and sharp satire like The Boys, as well as character-driven dramas and coming-of-age stories like The Summer I Turned Pretty, the Culpa trilogy, One Day, and The Idea of You (skipping cliché love triangles).',
     source: { label: 'About Mohamed', url: '#about' }
   },
   {
