@@ -106,127 +106,37 @@ button.addEventListener('click', () => {
   button.textContent = repaired ? 'Reset simulation' : 'Run quorum read'
 })
 
-const stackMarquee = document.querySelector('.tech-stack-marquee')
-const stackTrack = document.querySelector('.tech-stack-track')
-const stackGroup = document.querySelector('.tech-stack-group')
-const stackPrev = document.querySelector('.stack-prev')
-const stackNext = document.querySelector('.stack-next')
+const stackTabs = document.querySelectorAll('.stack-tab')
+const stackTiles = document.querySelectorAll('.stack-tile')
 
-if (stackMarquee && stackTrack && stackGroup) {
-  const mobileStack = matchMedia('(max-width: 740px), (hover: none) and (pointer: coarse)')
-  let paused = false
-  let resumeTimer = 0
-  let holdUntil = 0
-  let autoDir = 1
-  let lastTs = 0
-  let offset = 0
-
-  const getMax = () => Math.max(0, stackGroup.scrollWidth - stackMarquee.clientWidth)
-
-  const applyOffset = (next, smooth = false) => {
-    if (mobileStack.matches) {
-      stackTrack.style.transform = ''
-      return
+if (stackTabs.length && stackTiles.length) {
+  const applyStackFilter = (filter, animate = true) => {
+    for (const tab of stackTabs) {
+      const active = tab.dataset.filter === filter
+      tab.classList.toggle('is-active', active)
+      tab.setAttribute('aria-selected', String(active))
     }
-    const maxOffset = getMax()
-    offset = Math.max(0, Math.min(maxOffset, next))
-    stackTrack.classList.toggle('is-auto', !smooth)
-    stackTrack.style.transform = `translate3d(${-offset}px, 0, 0)`
-    if (stackPrev) stackPrev.disabled = offset <= 1
-    if (stackNext) stackNext.disabled = offset >= maxOffset - 1
-  }
-
-  const pauseBriefly = () => {
-    paused = true
-    clearTimeout(resumeTimer)
-    resumeTimer = setTimeout(() => { paused = false }, 2400)
-  }
-
-  const stepMarquee = (ts) => {
-    if (!mobileStack.matches) {
-      const maxOffset = getMax()
-      if (!paused && !reducedMotion.matches && maxOffset > 2) {
-        if (!lastTs) lastTs = ts
-        const dt = Math.min(ts - lastTs, 64)
-        lastTs = ts
-        if (ts >= holdUntil) {
-          const next = offset + autoDir * ((dt * 30) / 1000)
-          if (next >= maxOffset) {
-            applyOffset(maxOffset, false)
-            autoDir = -1
-            holdUntil = ts + 1800
-          } else if (next <= 0) {
-            applyOffset(0, false)
-            autoDir = 1
-            holdUntil = ts + 1800
-          } else {
-            applyOffset(next, false)
-          }
-        }
+    let idx = 0
+    for (const tile of stackTiles) {
+      const cats = (tile.dataset.cats || '').split(/\s+/)
+      const show = cats.includes(filter)
+      tile.hidden = !show
+      tile.classList.remove('is-entering')
+      if (show && animate && !reducedMotion.matches) {
+        tile.style.animationDelay = `${Math.min(idx * 22, 240)}ms`
+        void tile.offsetWidth
+        tile.classList.add('is-entering')
+        idx++
       } else {
-        lastTs = 0
+        tile.style.animationDelay = ''
       }
-    } else {
-      lastTs = 0
     }
-    requestAnimationFrame(stepMarquee)
-  }
-  applyOffset(0, false)
-  requestAnimationFrame(stepMarquee)
-
-  const nudge = (dir) => {
-    if (mobileStack.matches) return
-    pauseBriefly()
-    autoDir = dir
-    const card = stackGroup.querySelector('.tech-stack-card')
-    const step = (card?.offsetWidth || 260) + 16
-    applyOffset(offset + dir * step, !reducedMotion.matches)
   }
 
-  let touchStartX = 0
-  let touchStartOffset = 0
-  stackMarquee.addEventListener('touchstart', (e) => {
-    if (mobileStack.matches) return
-    pauseBriefly()
-    touchStartX = e.touches[0].clientX
-    touchStartOffset = offset
-  }, { passive: true })
-  stackMarquee.addEventListener('touchmove', (e) => {
-    if (mobileStack.matches) return
-    const dx = touchStartX - e.touches[0].clientX
-    applyOffset(touchStartOffset + dx, false)
-  }, { passive: true })
-
-  stackPrev?.addEventListener('click', () => nudge(-1))
-  stackNext?.addEventListener('click', () => nudge(1))
-  for (const card of stackGroup.querySelectorAll('.tech-stack-card')) {
-    card.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse') return
-      const viewW = stackMarquee.clientWidth
-      const expandedW = Math.min(560, Math.max(410, window.innerWidth * 0.44))
-      const pad = 28
-      const cardLeft = card.offsetLeft
-      const visibleLeft = cardLeft - offset
-      const projectedRight = visibleLeft + expandedW
-      if (visibleLeft < pad) {
-        applyOffset(cardLeft - pad, true)
-      } else if (projectedRight > viewW - pad) {
-        applyOffset(cardLeft + expandedW - viewW + pad, true)
-      }
-    })
-    card.addEventListener('click', () => {
-      if (matchMedia('(hover: none)').matches) {
-        card.classList.toggle('is-expanded')
-      }
-    })
+  for (const tab of stackTabs) {
+    tab.addEventListener('click', () => applyStackFilter(tab.dataset.filter, true))
   }
-  stackMarquee.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'mouse') { paused = true; clearTimeout(resumeTimer) }
-  })
-  stackMarquee.addEventListener('pointerleave', (e) => {
-    if (e.pointerType === 'mouse') paused = false
-  })
-  window.addEventListener('resize', () => applyOffset(offset, false))
+  applyStackFilter('core', false)
 }
 
 for (const btn of document.querySelectorAll('.see-more-btn')) {
@@ -236,9 +146,12 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
   const video = card?.querySelector('video')
   if (!card || !copy || !deep) continue
 
-  btn.addEventListener('click', () => {
+  const isFullDeep = ['custodian', 'caltrack', 'messaging', 'override'].includes(card.id)
+  const backBtn = deep.querySelector('.cust-back-btn')
+
+  const toggleDeep = () => {
     const desktop = window.innerWidth > 740 && !reducedMotion.matches
-    const firstLeft = desktop ? copy.getBoundingClientRect().left : 0
+    const firstLeft = desktop && !isFullDeep ? copy.getBoundingClientRect().left : 0
     const nextDeep = !card.classList.contains('is-deep')
 
     card.classList.toggle('is-deep', nextDeep)
@@ -248,6 +161,7 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
       deep.inert = !nextDeep
       const art = card.querySelector('.feature-art')
       if (art) { art.inert = nextDeep; art.setAttribute('aria-hidden', String(nextDeep)) }
+      if (isFullDeep) { copy.inert = nextDeep; copy.setAttribute('aria-hidden', String(nextDeep)) }
       if (nextDeep) deep.scrollTop = 0
     }
     btn.innerHTML = nextDeep
@@ -256,7 +170,7 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
 
     if (nextDeep && video && !video.paused) video.pause()
 
-    if (desktop) {
+    if (desktop && !isFullDeep) {
       const dx = firstLeft - copy.getBoundingClientRect().left
       copy.style.transition = 'none'
       copy.style.transform = `translateX(${dx}px)`
@@ -264,6 +178,12 @@ for (const btn of document.querySelectorAll('.see-more-btn')) {
       copy.style.transition = 'transform .48s cubic-bezier(.22, 1, .36, 1)'
       copy.style.transform = 'translateX(0)'
     }
+  }
+
+  btn.addEventListener('click', toggleDeep)
+  backBtn?.addEventListener('click', () => {
+    toggleDeep()
+    btn.focus({ preventScroll: true })
   })
 }
 
@@ -275,7 +195,9 @@ for (const custodianPanel of document.querySelectorAll('#custodian-deep, #caltra
       if (!target || !custodianPanel.contains(target)) return
       event.preventDefault()
       const offset = target.getBoundingClientRect().top - custodianPanel.getBoundingClientRect().top
-      custodianPanel.scrollTo({ top: custodianPanel.scrollTop + offset - 12, behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+      const stickyBar = custodianPanel.querySelector('.cust-sticky-bar')
+      const pad = stickyBar ? stickyBar.offsetHeight + 18 : 12
+      custodianPanel.scrollTo({ top: custodianPanel.scrollTop + offset - pad, behavior: reducedMotion.matches ? 'auto' : 'smooth' })
     })
   }
 }
