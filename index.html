@@ -774,33 +774,122 @@
                 </ul>
             </details>
         </section>
-        <section class="wrap section" id="open-source">
-            <div class="section-head">
-                <h2>Open source<span>.</span></h2>
-            </div>
-            <div class="cards reveal">
-                <article>
-                    <p class="eyebrow">OPENCOURTVISION · PR #96 · MERGED</p>
-                    <h3>AI scoring immutability</h3>
-                    <p>Implemented regression tests protecting human-corrected scores during AI rescoring, validating
-                        input immutability and model-write restrictions through mutation testing.</p><a
-                        href="https://github.com/voantony/OpenCourtVision/pull/96" target="_blank" rel="noopener">View
-                        pull request</a>
-                </article>
-                <article class="tech-stack-anchor" id="pylint">
-                    <p class="eyebrow">PYLINT · PR #11834 · OPEN</p>
-                    <h3>Pyreverse class diagrams</h3>
-                    <p>Added a CLI flag and reverse-inheritance indexing to include direct and indirect subclasses, with
-                        regression tests.</p><a href="https://github.com/pylint-dev/pylint/pull/11834" target="_blank"
-                        rel="noopener">View pull request</a>
-                </article>
-                <article>
-                    <p class="eyebrow">COGNEE COMMUNITY · PR #196 · OPEN</p>
-                    <h3>Nuclino connector</h3>
-                    <p>Added workspace discovery, incremental content synchronization, and deletion propagation for a
-                        Nuclino data source.</p><a href="https://github.com/topoteretes/cognee-community/pull/196"
-                        target="_blank" rel="noopener">View pull request</a>
-                </article>
+        <section class="wrap section oss-section reveal" id="open-source" aria-labelledby="oss-title">
+            <div class="oss-grid">
+                <div class="oss-intro">
+                    <h2 id="oss-title">Open <span class="oss-break">source<span>.</span></span></h2>
+                    <p class="oss-lead">Pull requests I’ve worked on across testing, developer tooling, and integrations.</p>
+                </div>
+                <div class="oss-panel">
+                    <div class="oss-toolbar">
+                        <div class="oss-filters" role="group" aria-label="Filter pull requests">
+                            <button type="button" class="oss-filter is-active" data-oss-filter="all" aria-pressed="true">All</button>
+                            <button type="button" class="oss-filter" data-oss-filter="merged" aria-pressed="false">Merged</button>
+                            <button type="button" class="oss-filter" data-oss-filter="open" aria-pressed="false">Open</button>
+                        </div>
+                        <p class="oss-count" aria-live="polite">05 PRs</p>
+                    </div>
+                    <div class="oss-scroll" role="region" aria-label="Open-source pull requests" tabindex="0">
+                        <ol class="oss-list">
+                            <li class="oss-item" data-status="merged">
+                                <article class="oss-row tech-stack-anchor" id="openclaw">
+                                    <span class="oss-index" aria-hidden="true">01</span>
+                                    <div class="oss-body">
+                                        <p class="oss-repo">OpenClaw <span class="oss-num">#229292</span></p>
+                                        <h3>Scoped auth-profile credential lookup</h3>
+                                        <p class="oss-desc">Diagnosed a missing-credential crash in agent-directory scopes and co-authored the regression test that landed in the fix.</p>
+                                    </div>
+                                    <div class="oss-logo" aria-hidden="true">
+                                        <img src="media/logos/openclaw.svg" alt="" width="34" height="34" loading="lazy">
+                                    </div>
+                                    <div class="oss-meta">
+                                        <p class="oss-status"><span class="oss-dot is-merged" aria-hidden="true"></span>Merged</p>
+                                        <div class="oss-links">
+                                            <a class="oss-link" href="https://github.com/openclaw/openclaw/pull/229292" target="_blank" rel="noopener" aria-label="View OpenClaw pull request #229292 (opens in a new tab)">View PR <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                                            <a class="oss-link is-secondary" href="https://github.com/openclaw/openclaw/pull/226249" target="_blank" rel="noopener" aria-label="Original OpenClaw pull request #226249 (opens in a new tab)">Original PR <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </li>
+                            <li class="oss-item" data-status="open">
+                                <article class="oss-row tech-stack-anchor" id="wso2">
+                                    <span class="oss-index" aria-hidden="true">02</span>
+                                    <div class="oss-body">
+                                        <p class="oss-repo">WSO2 Gateway Controllers <span class="oss-num">#498</span></p>
+                                        <h3>Sentence-count guardrail validation</h3>
+                                        <p class="oss-desc">Fixed whitespace-only segments between punctuation marks being counted as phantom sentences in Go request and non-streamed response validation, with regression tests.</p>
+                                    </div>
+                                    <div class="oss-logo is-avatar" aria-hidden="true">
+                                        <img src="media/logos/wso2.png" alt="" width="40" height="40" loading="lazy">
+                                    </div>
+                                    <div class="oss-meta">
+                                        <p class="oss-status"><span class="oss-dot" aria-hidden="true"></span>Open</p>
+                                        <div class="oss-links">
+                                            <a class="oss-link" href="https://github.com/wso2/gateway-controllers/pull/498" target="_blank" rel="noopener" aria-label="View WSO2 Gateway Controllers pull request #498 (opens in a new tab)">View PR <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </li>
+                            <li class="oss-item" data-status="merged">
+                                <article class="oss-row">
+                                    <span class="oss-index" aria-hidden="true">03</span>
+                                    <div class="oss-body">
+                                        <p class="oss-repo">OpenCourtVision <span class="oss-num">#96</span></p>
+                                        <h3>AI scoring immutability</h3>
+                                        <p class="oss-desc">Protected human-corrected scores during AI rescoring with regression tests for input immutability and model-write restrictions.</p>
+                                    </div>
+                                    <div class="oss-logo" aria-hidden="true">
+                                        <img src="media/logos/opencourtvision.svg" alt="" width="34" height="34" loading="lazy">
+                                    </div>
+                                    <div class="oss-meta">
+                                        <p class="oss-status"><span class="oss-dot is-merged" aria-hidden="true"></span>Merged</p>
+                                        <div class="oss-links">
+                                            <a class="oss-link" href="https://github.com/voantony/OpenCourtVision/pull/96" target="_blank" rel="noopener" aria-label="View OpenCourtVision pull request #96 (opens in a new tab)">View PR <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </li>
+                            <li class="oss-item" data-status="open">
+                                <article class="oss-row tech-stack-anchor" id="pylint">
+                                    <span class="oss-index" aria-hidden="true">04</span>
+                                    <div class="oss-body">
+                                        <p class="oss-repo">Pylint <span class="oss-num">#11834</span></p>
+                                        <h3>Pyreverse class diagrams</h3>
+                                        <p class="oss-desc">Added a CLI flag and reverse-inheritance indexing so class diagrams can show both direct and indirect subclasses.</p>
+                                    </div>
+                                    <div class="oss-logo is-avatar" aria-hidden="true">
+                                        <img src="media/logos/pylint.png" alt="" width="40" height="40" loading="lazy">
+                                    </div>
+                                    <div class="oss-meta">
+                                        <p class="oss-status"><span class="oss-dot" aria-hidden="true"></span>Open</p>
+                                        <div class="oss-links">
+                                            <a class="oss-link" href="https://github.com/pylint-dev/pylint/pull/11834" target="_blank" rel="noopener" aria-label="View Pylint pull request #11834 (opens in a new tab)">View PR <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </li>
+                            <li class="oss-item" data-status="open">
+                                <article class="oss-row">
+                                    <span class="oss-index" aria-hidden="true">05</span>
+                                    <div class="oss-body">
+                                        <p class="oss-repo">Cognee Community <span class="oss-num">#196</span></p>
+                                        <h3>Nuclino connector</h3>
+                                        <p class="oss-desc">Added workspace discovery, incremental content sync, and deletion propagation for a Nuclino data source.</p>
+                                    </div>
+                                    <div class="oss-logo is-avatar" aria-hidden="true">
+                                        <img src="media/logos/cognee.png" alt="" width="40" height="40" loading="lazy">
+                                    </div>
+                                    <div class="oss-meta">
+                                        <p class="oss-status"><span class="oss-dot" aria-hidden="true"></span>Open</p>
+                                        <div class="oss-links">
+                                            <a class="oss-link" href="https://github.com/topoteretes/cognee-community/pull/196" target="_blank" rel="noopener" aria-label="View Cognee Community pull request #196 (opens in a new tab)">View PR <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                                        </div>
+                                    </div>
+                                </article>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="wrap section about" id="about">

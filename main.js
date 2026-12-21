@@ -262,3 +262,56 @@ for (const projectCard of document.querySelectorAll('.more-project')) {
     })
   })
 }
+
+const ossSection = document.querySelector('#open-source')
+if (ossSection) {
+  const ossButtons = [...ossSection.querySelectorAll('.oss-filter')]
+  const ossItems = [...ossSection.querySelectorAll('.oss-item')]
+  const ossCount = ossSection.querySelector('.oss-count')
+  const ossScroll = ossSection.querySelector('.oss-scroll')
+
+  const syncOssFade = () => {
+    if (!ossScroll) return
+    const { scrollTop, clientHeight, scrollHeight } = ossScroll
+    const remaining = Math.max(0, scrollHeight - clientHeight - scrollTop)
+    const topFade = scrollTop > 2 ? Math.min(34, Math.round(scrollTop)) : 0
+    const bottomFade = remaining > 2 ? Math.min(92, Math.round(remaining)) : 0
+    ossScroll.style.setProperty('--oss-top-stop', topFade > 0 ? 'transparent' : '#000')
+    ossScroll.style.setProperty('--oss-fade-top', `${topFade}px`)
+    ossScroll.style.setProperty('--oss-bottom-stop', bottomFade > 0 ? 'transparent' : '#000')
+    ossScroll.style.setProperty('--oss-fade-bottom', `${bottomFade}px`)
+  }
+
+  const applyOssFilter = (filter) => {
+    for (const btn of ossButtons) {
+      const active = btn.dataset.ossFilter === filter
+      btn.classList.toggle('is-active', active)
+      btn.setAttribute('aria-pressed', String(active))
+    }
+    let shown = 0
+    for (const item of ossItems) {
+      const match = filter === 'all' || item.dataset.status === filter
+      item.hidden = !match
+      if (match) shown++
+    }
+    if (ossCount) {
+      ossCount.textContent = `${String(shown).padStart(2, '0')} ${shown === 1 ? 'PR' : 'PRs'}`
+    }
+    if (ossScroll) ossScroll.scrollTop = 0
+    syncOssFade()
+  }
+
+  for (const btn of ossButtons) {
+    btn.addEventListener('click', () => applyOssFilter(btn.dataset.ossFilter || 'all'))
+  }
+
+  if (ossScroll) {
+    ossScroll.addEventListener('scroll', syncOssFade, { passive: true })
+    window.addEventListener('resize', syncOssFade, { passive: true })
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(syncOssFade).observe(ossScroll)
+    }
+    syncOssFade()
+    requestAnimationFrame(syncOssFade)
+  }
+}

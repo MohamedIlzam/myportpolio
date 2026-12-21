@@ -24,7 +24,7 @@ export const passages = [
     id: 'beyond-tech-learning',
     title: 'Beyond Tech — Side Hustles, Entrepreneurship & Current Learning',
     tags: ['beyond', 'outside', 'tech', 'hobbies', 'interests', 'entrepreneurship', 'entrepreneurial', 'business', 'side', 'hustle', 'hustles', 'llc', 'ein', 'appereliumwear', 'teepublic', 'shopify', 'dropshipping', 'print', 'demand', 'pod', 'content', 'automation', 'b2b', 'learning', 'currently', 'openclaw', 'dave', 'ebbelaar', 'ai', 'engineering', 'football', 'speaking'],
-    text: 'Outside university coursework, I test lean real-world business models to see how products go from idea to market: in 2026 I formed a US-registered LLC with an EIN for digital ventures and international payments, launched AppereliumWear (a TeePublic print-on-demand storefront with minimalist, cat-themed, and sarcastic typography designs built in Figma and Canva—which also inspired POD Phrase Risk Checker), experimented with Shopify stores and dropshipping, and ran automated AI and History content pipelines alongside small B2B tool experiments, favoring fast validation over over-planning. Outside work, I also enjoy public speaking, football, and leadership from being a school prefect at Greenwood College Matale. Currently, I am actively using and learning OpenClaw and studying AI Engineering (including Dave Ebbelaar’s material) to sharpen agent workflows and reliable production AI systems.',
+    text: 'Outside university coursework, I test lean real-world business models to see how products go from idea to market: in 2026 I formed a US-registered LLC with an EIN for digital ventures and international payments, launched AppereliumWear (a TeePublic print-on-demand storefront with minimalist, cat-themed, and sarcastic typography designs built in Figma and Canva—which also inspired POD Phrase Risk Checker), experimented with Shopify stores and dropshipping, and ran automated AI and History content pipelines alongside small B2B tool experiments, favoring fast validation over over-planning. Outside work, I also enjoy public speaking, football, and leadership from being a school prefect at Greenwood College Matale. Currently, I am actively using and learning OpenClaw (and co-authored a merged upstream bug fix on OpenClaw, PR #229292) alongside studying AI Engineering (including Dave Ebbelaar’s material) to sharpen agent workflows and reliable production AI systems.',
     source: { label: 'About Mohamed', url: '#about' }
   },
   {
@@ -44,8 +44,8 @@ export const passages = [
   {
     id: 'profile-skills',
     title: 'Core Technical Stack & Strengths',
-    tags: ['skills', 'stack', 'tech', 'languages', 'frameworks', 'java', 'csharp', 'dotnet', 'typescript', 'javascript', 'python', 'c', 'sql', 'react', 'nextjs', 'nestjs', 'spring', 'docker', 'azure', 'aws', 'kafka', 'mysql', 'postgresql', 'redis', 'figma', 'stitch'],
-    text: 'My strongest languages from shipped projects are Java (11/17/21), C# (.NET 9), TypeScript/JavaScript, and SQL (PostgreSQL/pgvector, MySQL), backed by solid hands-on work in Python and C. Frameworks & tools: Spring Boot, Spring Security, Spring Data JPA/Hibernate, NestJS 11, ASP.NET Core, Node.js, React 19, Next.js 16, Blazor, Flask, Streamlit, gRPC/Protobuf, Apache Kafka, Azure Event Hubs, Redis, HikariCP, Docker/Compose, GitHub Actions CI/CD, Azure (App Services, Blob Storage), Vercel, Render, Selenium, Cypress, Jest, pytest, and design tooling (Figma, Figma Make, Google Stitch).',
+    tags: ['skills', 'stack', 'tech', 'languages', 'frameworks', 'java', 'csharp', 'dotnet', 'typescript', 'javascript', 'python', 'c', 'go', 'sql', 'react', 'nextjs', 'nestjs', 'spring', 'docker', 'azure', 'aws', 'kafka', 'mysql', 'postgresql', 'redis', 'figma', 'stitch'],
+    text: 'My strongest languages from shipped projects are Java (11/17/21), C# (.NET 9), TypeScript/JavaScript, and SQL (PostgreSQL/pgvector, MySQL), backed by hands-on work in Python, C, and Go (upstream WSO2 gateway policy fix). Frameworks & tools: Spring Boot, Spring Security, Spring Data JPA/Hibernate, NestJS 11, ASP.NET Core, Node.js, React 19, Next.js 16, Blazor, Flask, Streamlit, gRPC/Protobuf, Apache Kafka, Azure Event Hubs, Redis, HikariCP, Docker/Compose, GitHub Actions CI/CD, Azure (App Services, Blob Storage), Vercel, Render, Selenium, Cypress, Jest, pytest, and design tooling (Figma, Figma Make, Google Stitch).',
     source: { label: 'Tech Stack', url: '#tech-stack' }
   },
   {
@@ -140,10 +140,24 @@ export const passages = [
     source: { label: 'All Projects on GitHub', url: 'https://github.com/MohamedIlzam' }
   },
   {
-    id: 'oss-opencourtv-wso2',
-    title: 'Open Source — OpenCourtVision #96 (Merged) & WSO2 #8480 (Open)',
-    tags: ['open', 'source', 'oss', 'pr', 'pull', 'request', 'opencourtvision', 'merged', 'mutation', 'wso2', 'carbon', 'identity', 'api', 'manager', 'soap', 'audit'],
-    text: 'Open-source PRs: 1) OpenCourtVision PR #96 (Merged)—implemented regression tests protecting human-corrected scores during AI rescoring, validating input immutability and model-write restrictions through mutation testing. 2) WSO2 Carbon Identity Framework PR #8480 (Open / submitted)—fixed role-membership audit logging in API Manager 4.6.0 with username masking, verified with 8 regression tests and live SOAP requests.',
+    id: 'oss-openclaw',
+    title: 'Open Source — OpenClaw PR #229292 (Merged, Co-authored) & PR #226249',
+    tags: ['openclaw', 'open', 'source', 'oss', 'pr', 'contribution', 'merged', 'coauthor', 'co-authored', 'typescript', 'auth', 'profiles', 'credentials', '229292', '226249', '226056', '213920', 'regression', 'test', 'stand', 'standout', 'out', 'why', 'hire', 'maintainer', 'cli', 'security', 'invariant', 'repro', 'inheritedpath', 'obviyus'],
+    text: 'OpenClaw (TypeScript agent runtime) — Merged, co-authored PR #229292 (landed on main as commit 9aa860b on 2026-12-21, Co-authored-by: MohamedIlzam). I diagnosed issue #226056 and submitted PR #226249 fixing a security-sensitive missing persisted-credential lookup crash inside legacy-main agent-directory scopes ("Auth profile read requested an uncaptured shared owner"). I proved the bug end-to-end on the compiled CLI (openclaw agent exec calling image_generate list) using isolated synthetic state and wrote the credential-authority.test.ts regression test. Maintainer obviyus refactored the owner resolution one level lower into the prepared reader (inheritedPath()) in PR #229292, incorporated my regression test, and credited me as co-author on main. I also filed an independent Windows 11 stall/telemetry reproduction on OpenClaw issue #213920. Why this stands out: navigating a large, unfamiliar production codebase, preserving strict security/ownership invariants instead of taking shortcuts, supplying reproducible CLI before/after evidence, and earning maintainer co-author credit on main.',
+    source: { label: 'OpenClaw PR #229292', url: 'https://github.com/openclaw/openclaw/pull/229292' }
+  },
+  {
+    id: 'oss-wso2',
+    title: 'Open Source — WSO2 Upstream PRs (#498 Go, #8480 & #14075 Java — Open)',
+    tags: ['open', 'source', 'oss', 'pr', 'pull', 'request', 'contribution', 'wso2', 'gateway', 'controllers', 'guardrail', 'sentence', 'whitespace', 'go', '498', '4600', 'carbon', 'identity', 'apimgt', 'api', 'manager', 'mcp', 'soap', 'audit', 'security', 'java', '8480', '14075', 'standout', 'stand', 'out'],
+    text: 'Submitted upstream WSO2 PRs (all currently open, not merged): 1) wso2/gateway-controllers PR #498 (Go, wso2/api-platform#4600)—fixed whitespace-only segments between punctuation marks being counted as phantom sentences in the sentence-count-guardrail policy (v1.1.0 to v1.1.1) using strings.TrimSpace(s) != "", aligning request and non-streamed response validation with streaming counting plus RED/GREEN unit tests. 2) wso2/carbon-identity-framework PR #8480 (Java, wso2/api-manager#5353)—fixed missing deleted users in role-membership audit logs while preserving username masking, verified with 8 new regression scenarios and live SOAP reproduction on API Manager 4.6.0. 3) wso2/carbon-apimgt PR #14075 (Java, wso2/api-manager#5351)—fixed an HTTP 500 ClassCastException in MCP server endpoint-security updates, adding object/string customParameters normalization, credential validation/encryption safeguards (rejecting legacy undecryptable secrets instead of silent migration), and 13 regression tests (72/72 targeted fork CI tests passing). Engineering signal: minimal-diff discipline, cross-language debugging across Go and enterprise Java, and security-aware credential/masking handling.',
+    source: { label: 'WSO2 Gateway Controllers PR #498', url: 'https://github.com/wso2/gateway-controllers/pull/498' }
+  },
+  {
+    id: 'oss-opencourtvision',
+    title: 'Open Source — OpenCourtVision PR #96 (Merged)',
+    tags: ['open', 'source', 'oss', 'pr', 'pull', 'request', 'contribution', 'opencourtvision', 'merged', 'mutation', 'testing', 'immutability', 'ai', 'scoring', 'regression', '96'],
+    text: 'OpenCourtVision PR #96 (Merged)—implemented regression tests protecting human-corrected scores during AI rescoring, validating input immutability and model-write restrictions through mutation testing so model runs cannot overwrite human edits.',
     source: { label: 'OpenCourtVision PR #96', url: 'https://github.com/voantony/OpenCourtVision/pull/96' }
   },
   {
@@ -163,8 +177,8 @@ export const passages = [
   {
     id: 'recruiter-hiring-fit',
     title: 'Why Hire Mohamed — Differentiators & Summary',
-    tags: ['hire', 'why', 'fit', 'strengths', 'standout', 'recruiter', 'hr', 'interview', 'backend', 'fullstack', 'ai', 'devops', 'qa', 'best', 'projects'],
-    text: 'What sets me apart as an intern candidate is shipping inspectable, failure-aware systems beyond basic CRUD: tunable quorums and async read repair in a 3-node Java/gRPC cluster (DS Messaging), SHA-256 audit chains and Kafka/Event Hubs across 4 .NET 9 microservices (Custodian), deterministic server math paired with Gemini RAG in CalTrack, real upstream open-source work (OpenCourtVision PR #96 merged, plus open PRs to Pylint, Cognee Community, and WSO2), and the habit of pairing features with automated tests and container debugging.',
+    tags: ['hire', 'why', 'fit', 'strengths', 'standout', 'stand', 'out', 'differentiat', 'unique', 'open', 'source', 'oss', 'openclaw', 'wso2', 'recruiter', 'hr', 'interview', 'backend', 'fullstack', 'ai', 'devops', 'qa', 'best', 'projects'],
+    text: 'What makes me stand out as an undergraduate intern candidate is shipping inspectable, failure-aware systems beyond basic CRUD: tunable quorums and async read repair in a 3-node Java/gRPC cluster (DS Messaging), SHA-256 audit chains and Kafka/Event Hubs across 4 .NET 9 microservices (Custodian), and deterministic server math paired with Gemini RAG in CalTrack. I also back that up with real upstream open-source work across 4 languages (TypeScript, Go, Java, Python): a co-authored merged fix on OpenClaw (PR #229292), a merged mutation-tested PR on OpenCourtVision (PR #96), and submitted open PRs to WSO2 (#498 in Go, #8480 and #14075 in Java), Pylint (#11834), and Cognee Community (#196). The core habits behind it: reproducing bugs end-to-end before patching, preserving security and ownership invariants, writing focused regression/E2E tests, and reporting exact scope and test status honestly without inflating claims.',
     source: { label: 'GitHub Profile', url: 'https://github.com/MohamedIlzam' }
   }
 ]

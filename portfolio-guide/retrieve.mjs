@@ -15,10 +15,10 @@ function tokenize(text) {
 const BROAD_IDS = [
   'recruiter-hiring-fit',
   'profile-about',
+  'oss-openclaw',
   'custodian-overview',
   'caltrack-overview',
-  'ds-messaging-overview',
-  'oss-opencourtv-wso2'
+  'oss-wso2'
 ]
 
 export function retrieve(question, history = []) {
@@ -31,7 +31,7 @@ export function retrieve(question, history = []) {
   const qTerms = tokenize(question)
   const ctxTerms = tokenize(recentUser)
 
-  const isBroad = /\b(hire|standout|strength|best|summary|overview|tell me about (yourself|him|mohamed|ilzam)|who are you|hello|hi|hey)\b/i.test(question)
+  const isBroad = /\b(hire|stand\s*out|strength|best|summary|overview|differentiat|unique|tell me about (yourself|him|mohamed|ilzam)|who are you|hello|hi|hey)\b/i.test(question)
 
   const scored = passages.map(p => {
     const titleTerms = new Set(tokenize(p.title))
