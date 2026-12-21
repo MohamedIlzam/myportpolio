@@ -177,7 +177,7 @@ export const passages = [
   {
     id: 'recruiter-hiring-fit',
     title: 'Why Hire Mohamed — Differentiators & Summary',
-    tags: ['hire', 'why', 'fit', 'strengths', 'standout', 'stand', 'out', 'differentiat', 'unique', 'open', 'source', 'oss', 'openclaw', 'wso2', 'recruiter', 'hr', 'interview', 'backend', 'fullstack', 'ai', 'devops', 'qa', 'best', 'projects'],
+    tags: ['hire', 'why', 'fit', 'strengths', 'standout', 'stand', 'out', 'differentiat', 'unique', 'better', 'compare', 'different', 'pick', 'choose', 'edge', 'advantage', 'value', 'bring', 'apart', 'open', 'source', 'oss', 'openclaw', 'wso2', 'recruiter', 'hr', 'interview', 'backend', 'fullstack', 'ai', 'devops', 'qa', 'best', 'projects'],
     text: 'What makes me stand out as an undergraduate intern candidate is shipping inspectable, failure-aware systems beyond basic CRUD: tunable quorums and async read repair in a 3-node Java/gRPC cluster (DS Messaging), SHA-256 audit chains and Kafka/Event Hubs across 4 .NET 9 microservices (Custodian), and deterministic server math paired with Gemini RAG in CalTrack. I also back that up with real upstream open-source work across 4 languages (TypeScript, Go, Java, Python): a co-authored merged fix on OpenClaw (PR #229292), a merged mutation-tested PR on OpenCourtVision (PR #96), and submitted open PRs to WSO2 (#498 in Go, #8480 and #14075 in Java), Pylint (#11834), and Cognee Community (#196). The core habits behind it: reproducing bugs end-to-end before patching, preserving security and ownership invariants, writing focused regression/E2E tests, and reporting exact scope and test status honestly without inflating claims.',
     source: { label: 'GitHub Profile', url: 'https://github.com/MohamedIlzam' }
   }
