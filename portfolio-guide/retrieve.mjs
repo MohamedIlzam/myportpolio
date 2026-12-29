@@ -1,7 +1,7 @@
 import { passages } from './knowledge.mjs'
 
 const stopWords = new Set(
-  'a about all am an and any anyone are as at be been being better but by can could compared did do does else everyone for from get had has have he her him his how i if in instead into is it its just make makes me more most my of on or other others our out people please really say she should show some someone tell than that the their them then there these they thing things this those to too up us very versus want was we were what when where which who why will with work would you your'.split(' ')
+  'a about all am an and any anyone are as at be been being better but by can candidate candidates could compared did do does else everyone for from get had has have he her him his how i if in instead into is it its just make makes me more most my of on or other others our out people please really say she should show some someone tell than that the their them then there these they thing things this those to too up us very versus want was we were what when where which who why will with work would you your'.split(' ')
 )
 
 function tokenize(text) {
@@ -15,12 +15,12 @@ function tokenize(text) {
 
 const BROAD_IDS = [
   'recruiter-hiring-fit',
-  'custodian-overview',
-  'caltrack-overview',
-  'ds-messaging-overview',
   'oss-openclaw',
   'oss-wso2',
-  'profile-about'
+  'custodian-overview',
+  'caltrack-overview',
+  'beyond-tech-learning',
+  'ds-messaging-overview'
 ]
 
 export function retrieve(question, history = []) {
@@ -42,9 +42,11 @@ export function retrieve(question, history = []) {
 
     let score = 0
     for (const term of qTerms) {
-      if (tagTerms.has(term)) score += 6
-      else if (titleTerms.has(term)) score += 5
-      else if (textTerms.has(term)) score += 2
+      const inTags = tagTerms.has(term)
+      const inTitle = titleTerms.has(term)
+      if (inTags) score += 6
+      if (inTitle) score += 4
+      if (!inTags && !inTitle && textTerms.has(term)) score += 2
     }
     for (const term of ctxTerms) {
       if (tagTerms.has(term) || titleTerms.has(term)) score += 1.5
